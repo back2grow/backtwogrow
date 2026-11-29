@@ -5,11 +5,12 @@ export function whatsapp(message: string) {
 }
 
 export const WA = {
-  general: whatsapp("Hola BACK2GROW, quiero que manejen mi publicidad."),
-  activa: whatsapp("Hola BACK2GROW, quiero el plan Publicidad Digital Activa."),
-  premium: whatsapp("Hola BACK2GROW, quiero el plan Estrategia + Publicidad Digital."),
-  oferta: whatsapp("Hola BACK2GROW, quiero la oferta con la activación incluida."),
-  dudas: whatsapp("Hola BACK2GROW, tengo unas dudas antes de contratar."),
+  general: whatsapp("Hola BACK2GROW, quiero agendar mi diagnóstico de 20 minutos."),
+  diagnostico: whatsapp("Hola BACK2GROW, quiero agendar mi diagnóstico de 20 minutos."),
+  resultados: whatsapp("Hola BACK2GROW, quiero agendar mi diagnóstico para el plan Pauta a Resultados."),
+  activa: whatsapp("Hola BACK2GROW, quiero agendar mi diagnóstico para el plan Publicidad Digital Activa."),
+  estrategico: whatsapp("Hola BACK2GROW, quiero agendar mi diagnóstico para el Plan Estratégico."),
+  dudas: whatsapp("Hola BACK2GROW, tengo unas dudas antes de agendar mi diagnóstico."),
 };
 
 /** Lunes 30 de noviembre de 2026, 11:59 p. m. hora Colombia (UTC-5) */

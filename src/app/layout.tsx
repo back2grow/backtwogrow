@@ -15,9 +15,9 @@ const redHat = Red_Hat_Display({
   weight: ["500", "700", "900"],
 });
 
-const title = "BACK2GROW · Publicidad que mueve negocios";
+const title = "BACK2GROW · Ganamos cuando tú vendes";
 const description =
-  "Lanzamos, medimos y optimizamos tus campañas en Meta, Google, TikTok y Pinterest. Tú no tienes que aprender las plataformas. Agencia de publicidad digital en Colombia.";
+  "Agencia de publicidad digital, estrategia e IA en Colombia. Un modelo en el que nuestro ingreso crece cuando crecen tus ventas, con ventas medidas venta por venta. Agenda tu diagnóstico de 20 minutos.";
 
 export const metadata: Metadata = {
   title,

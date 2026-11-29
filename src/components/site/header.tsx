@@ -7,9 +7,9 @@ import { WA } from "@/lib/site";
 import type { ReactNode } from "react";
 
 const LINKS = [
-  { href: "#plataformas", label: "Plataformas" },
   { href: "#metodo", label: "Método" },
   { href: "#planes", label: "Planes" },
+  { href: "#transparencia", label: "Cómo medimos" },
   { href: "#preguntas", label: "Preguntas" },
 ];
 
@@ -44,12 +44,12 @@ export function Header({ logo }: { logo: ReactNode }) {
 
         <div className="flex items-center gap-2">
           <a
-            href={WA.general}
+            href={WA.diagnostico}
             target="_blank"
             rel="noopener noreferrer"
             className="press hidden h-11 items-center rounded-full border border-lime/60 px-5 text-sm font-medium text-lime hover:bg-lime hover:text-[#141414] sm:inline-flex"
           >
-            Hablemos por WhatsApp
+            Agendar diagnóstico
           </a>
 
           <SheetPrimitive.Root open={open} onOpenChange={setOpen}>
@@ -92,12 +92,12 @@ export function Header({ logo }: { logo: ReactNode }) {
                   </ul>
                 </nav>
                 <a
-                  href={WA.general}
+                  href={WA.diagnostico}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="press mt-auto inline-flex h-12 items-center justify-center rounded-full bg-lime px-6 font-medium text-[#141414]"
                 >
-                  Hablemos por WhatsApp
+                  Agendar diagnóstico
                 </a>
               </SheetPrimitive.Content>
             </SheetPrimitive.Portal>
