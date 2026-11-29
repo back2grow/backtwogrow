@@ -100,7 +100,7 @@ export function IncentiveChart() {
       >
         <title id="incentive-title">Lo que gana la agencia según tus ventas</title>
         <desc id="incentive-desc">
-          La agencia tradicional gana lo mismo aunque tus ventas suban o bajen. Con Pauta a Resultados, nuestro ingreso
+          La agencia tradicional gana lo mismo aunque tus ventas suban o bajen. Con el Plan Basic, nuestro ingreso
           empieza más bajo y solo sube cuando tus ventas suben.
         </desc>
 
@@ -166,11 +166,11 @@ export function IncentiveChart() {
           viewport={{ once: true }}
           transition={{ delay: reduce ? 0 : 1.6, duration: 0.4 }}
         >
-          BACK2GROW · Pauta a Resultados
+          BACK2GROW · Plan Basic
         </motion.text>
       </svg>
       <figcaption className="mt-6 max-w-2xl text-muted-foreground">
-        Con fee fijo, la agencia gana lo mismo vendas o no. Con Pauta a Resultados empezamos con un fee base bajo, y
+        Con fee fijo, la agencia gana lo mismo vendas o no. Con el Plan Basic empezamos con un fee base bajo, y
         nuestro ingreso solo sube cuando suben tus ventas. Gráfica ilustrativa, sin escala.
       </figcaption>
     </figure>
