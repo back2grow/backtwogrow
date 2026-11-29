@@ -1,0 +1,202 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, type ReactNode } from "react";
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+/* ---------- Hero: headline rises word by word on load ---------- */
+
+export function HeroHeadline({ lead, accent }: { lead: string; accent: string }) {
+  const reduce = useReducedMotion();
+  const words = [
+    ...lead.split(" ").map((w) => ({ w, accent: false })),
+    ...accent.split(" ").map((w) => ({ w, accent: true })),
+  ];
+
+  return (
+    <h1
+      aria-label={`${lead} ${accent}`}
+      className="text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.035em] text-foreground"
+    >
+      {words.map(({ w, accent: isAccent }, i) => (
+        <span key={`${w}-${i}`} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <motion.span
+            className={`inline-block ${isAccent ? "text-lime" : ""}`}
+            initial={reduce ? { opacity: 0 } : { transform: "translateY(105%)" }}
+            animate={reduce ? { opacity: 1 } : { transform: "translateY(0%)" }}
+            transition={{ duration: reduce ? 0.3 : 0.8, delay: 0.15 + i * 0.09, ease: EASE_OUT }}
+          >
+            {w}
+          </motion.span>
+          {i < words.length - 1 && " "}
+        </span>
+      ))}
+    </h1>
+  );
+}
+
+/* ---------- Method: rail fills as the visitor scrolls the steps ---------- */
+
+export function ProgressRail({ children, className }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLOListElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const scaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  return (
+    <ol ref={ref} className={`relative ${className ?? ""}`}>
+      <span className="absolute bottom-6 left-[23px] top-6 w-px bg-border" aria-hidden />
+      <motion.span
+        className="absolute bottom-6 left-[23px] top-6 w-px origin-top bg-gradient-to-b from-lime to-mint"
+        style={reduce ? undefined : { scaleY }}
+        aria-hidden
+      />
+      {children}
+    </ol>
+  );
+}
+
+/* ---------- Difference: who earns what as your sales grow ---------- */
+
+export function IncentiveChart() {
+  const reduce = useReducedMotion();
+  const draw = (delay: number) => ({
+    initial: reduce ? { opacity: 0 } : { pathLength: 0 },
+    whileInView: reduce ? { opacity: 1 } : { pathLength: 1 },
+    viewport: { once: true, margin: "0px 0px -15% 0px" },
+    transition: { duration: reduce ? 0.3 : 1.4, delay, ease: EASE_OUT },
+  });
+
+  return (
+    <figure className="rounded-[28px] border border-border bg-card p-6 sm:p-10">
+      <svg
+        viewBox="0 0 600 300"
+        className="h-auto w-full"
+        role="img"
+        aria-labelledby="incentive-title incentive-desc"
+      >
+        <title id="incentive-title">Lo que gana la agencia según tus ventas</title>
+        <desc id="incentive-desc">
+          La agencia tradicional gana lo mismo aunque tus ventas suban o bajen. Con Pauta a Resultados, nuestro ingreso
+          empieza más bajo y solo sube cuando tus ventas suben.
+        </desc>
+
+        {/* axes */}
+        <line x1="40" y1="260" x2="580" y2="260" className="stroke-border" strokeWidth="1" />
+        <line x1="40" y1="20" x2="40" y2="260" className="stroke-border" strokeWidth="1" />
+        <text x="580" y="288" textAnchor="end" className="fill-muted-foreground text-[13px]">
+          Tus ventas
+        </text>
+        <text x="40" y="12" className="fill-muted-foreground text-[13px]">
+          Lo que gana la agencia
+        </text>
+
+        {/* traditional: flat */}
+        <motion.path
+          d="M40 120 L580 120"
+          fill="none"
+          strokeWidth="3"
+          strokeDasharray="8 8"
+          className="stroke-muted-foreground"
+          {...draw(0)}
+        />
+        <motion.text
+          x="574"
+          y="108"
+          textAnchor="end"
+          className="fill-muted-foreground text-[14px]"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: reduce ? 0 : 1.1, duration: 0.4 }}
+        >
+          Agencia tradicional
+        </motion.text>
+
+        {/* B2G: low base, rises with sales */}
+        <motion.path
+          d="M40 215 C 200 205, 360 150, 580 60"
+          fill="none"
+          strokeWidth="4"
+          strokeLinecap="round"
+          className="stroke-lime"
+          {...draw(0.35)}
+        />
+        <motion.circle
+          cx="580"
+          cy="60"
+          r="7"
+          className="fill-lime"
+          initial={{ opacity: 0, scale: 0 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: reduce ? 0 : 1.6, duration: 0.4, ease: EASE_OUT }}
+          style={{ transformOrigin: "580px 60px" }}
+        />
+        <motion.text
+          x="560"
+          y="44"
+          textAnchor="end"
+          className="fill-lime text-[14px] font-medium"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: reduce ? 0 : 1.6, duration: 0.4 }}
+        >
+          BACK2GROW · Pauta a Resultados
+        </motion.text>
+      </svg>
+      <figcaption className="mt-6 max-w-2xl text-muted-foreground">
+        Con fee fijo, la agencia gana lo mismo vendas o no. Con Pauta a Resultados empezamos con un fee base bajo, y
+        nuestro ingreso solo sube cuando suben tus ventas. Gráfica ilustrativa, sin escala.
+      </figcaption>
+    </figure>
+  );
+}
+
+/* ---------- Transparency: the four attribution steps light up in order ---------- */
+
+export function AttributionSteps({ steps }: { steps: { title: string; text: string }[] }) {
+  const reduce = useReducedMotion();
+  const STEP = 0.35;
+
+  return (
+    <motion.ol
+      className="relative grid gap-4 md:grid-cols-2 lg:grid-cols-4"
+      initial="off"
+      whileInView="on"
+      viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+    >
+      {/* connector on wide screens */}
+      <span className="absolute left-[12%] right-[12%] top-[44px] hidden h-px bg-border lg:block" aria-hidden />
+      <motion.span
+        className="absolute left-[12%] right-[12%] top-[44px] hidden h-px origin-left bg-lime lg:block"
+        variants={{ off: { scaleX: reduce ? 1 : 0 }, on: { scaleX: 1 } }}
+        transition={{ duration: reduce ? 0 : STEP * (steps.length - 1), ease: "linear" }}
+        aria-hidden
+      />
+      {steps.map((a, i) => (
+        <li key={a.title} className="relative rounded-2xl border border-border bg-background p-6">
+          <motion.span
+            className="flex size-10 items-center justify-center rounded-full border font-display font-bold"
+            variants={{
+              off: { backgroundColor: "rgba(0,0,0,0)", color: "var(--brand-lime)", borderColor: "var(--border)" },
+              on: { backgroundColor: "var(--brand-lime)", color: "#141414", borderColor: "var(--brand-lime)" },
+            }}
+            transition={{ duration: 0.3, delay: reduce ? 0 : i * STEP }}
+          >
+            {i + 1}
+          </motion.span>
+          <motion.div
+            variants={{ off: { opacity: reduce ? 1 : 0.35 }, on: { opacity: 1 } }}
+            transition={{ duration: 0.4, delay: reduce ? 0 : i * STEP }}
+          >
+            <h3 className="mt-5 text-lg font-medium">{a.title}</h3>
+            <p className="mt-2 text-muted-foreground">{a.text}</p>
+          </motion.div>
+        </li>
+      ))}
+    </motion.ol>
+  );
+}

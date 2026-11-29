@@ -3,6 +3,7 @@ import { Header } from "@/components/site/header";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
+import { AttributionSteps, HeroHeadline, IncentiveChart, ProgressRail } from "@/components/site/motion-pieces";
 import { WA } from "@/lib/site";
 
 /* ---------- content ---------- */
@@ -283,14 +284,10 @@ export default function Home() {
                     Publicidad digital · Estrategia · IA
                   </p>
                 </Reveal>
-                <Reveal delay={0.06}>
-                  <h1 className="text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.035em] text-foreground">
-                    Ganamos cuando <span className="text-lime">tú vendes.</span>
-                  </h1>
-                </Reveal>
+                <HeroHeadline lead="Ganamos cuando" accent="tú vendes." />
               </div>
 
-              <Reveal delay={0.14} className="max-w-md lg:justify-self-end">
+              <Reveal delay={0.55} className="max-w-md lg:justify-self-end">
                 <p className="text-lg leading-relaxed text-foreground/80">
                   Un modelo de agencia en el que nuestro ingreso crece cuando crecen tus ventas. Medimos tu pauta en
                   ventas, venta por venta, no en likes.
@@ -419,8 +416,7 @@ export default function Home() {
               </div>
             </Reveal>
 
-            <ol className="relative">
-              <span className="absolute bottom-6 left-[23px] top-6 w-px bg-gradient-to-b from-lime via-mint/50 to-transparent" aria-hidden />
+            <ProgressRail>
               {STEPS.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={i * 0.05} className="relative grid grid-cols-[48px_1fr] gap-6 pb-10 last:pb-0">
                   <span className="relative z-10 flex size-12 items-center justify-center rounded-full border border-lime/50 bg-background font-display font-bold text-lime">
@@ -432,7 +428,7 @@ export default function Home() {
                   </div>
                 </Reveal>
               ))}
-            </ol>
+            </ProgressRail>
           </div>
         </section>
 
@@ -552,6 +548,9 @@ export default function Home() {
               </table>
             </div>
           </Reveal>
+          <Reveal className="mt-10">
+            <IncentiveChart />
+          </Reveal>
         </section>
 
         {/* TRANSPARENCY */}
@@ -561,17 +560,7 @@ export default function Home() {
               <Eyebrow>Transparencia</Eyebrow>
               <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Así sabemos qué venta vino de nuestras campañas.</h2>
             </Reveal>
-            <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-              {ATTRIBUTION.map((a, i) => (
-                <Reveal as="li" key={a.title} delay={i * 0.05} className="rounded-2xl border border-border bg-background p-6">
-                  <span className="flex size-10 items-center justify-center rounded-full border border-lime/50 font-display font-bold text-lime">
-                    {i + 1}
-                  </span>
-                  <h3 className="mt-5 text-lg font-medium">{a.title}</h3>
-                  <p className="mt-2 text-muted-foreground">{a.text}</p>
-                </Reveal>
-              ))}
-            </ol>
+            <AttributionSteps steps={ATTRIBUTION} />
             <p className="mt-8 text-sm text-muted-foreground">
               Los clientes que ya te compraban antes de la campaña no cuentan. Aplica al plan Pauta a Resultados.
             </p>
