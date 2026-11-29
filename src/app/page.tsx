@@ -3,23 +3,31 @@ import { Header } from "@/components/site/header";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
-import { AttributionSteps, HeroHeadline, IncentiveChart, ProgressRail } from "@/components/site/motion-pieces";
-import { WA } from "@/lib/site";
+import { AttributionSteps, FloatingCta, HeroHeadline, IncentiveChart, ProgressRail } from "@/components/site/motion-pieces";
+import { WA, WHATSAPP_NUMBER } from "@/lib/site";
 
 /* ---------- content ---------- */
 
 const PROBLEMS = [
   {
+    quote: "Le meto plata a la pauta cada mes y no sé cuánto me devuelve.",
     title: "Reportes que no venden",
-    text: "Alcance, clics y seguidores llenan el informe, pero nadie te dice cuánto vendiste gracias a la pauta.",
+    text: "El informe llega lleno de alcance, clics y seguidores. Lo único que no dice es cuánto vendiste gracias a la pauta.",
   },
   {
+    quote: "Me escriben muchos, preguntan el precio y desaparecen.",
+    title: "Mensajes que no son clientes",
+    text: "Si nadie mide qué conversación terminó en compra, las campañas se optimizan para conseguir mensajes, no ventas.",
+  },
+  {
+    quote: "A la agencia le pago lo mismo, venda o no venda.",
     title: "Una mensualidad que no cambia",
-    text: "La agencia cobra lo mismo si tu negocio vende mucho, poco o nada.",
+    text: "Tu negocio asume todo el riesgo. La agencia cobra igual si vendes mucho, poco o nada.",
   },
   {
-    title: "Promesas de “todo incluido”",
-    text: "Contenido, web, CRM y pauta en un solo paquete que nadie alcanza a ejecutar bien.",
+    quote: "Me vendieron un “todo incluido” y nada quedó bien hecho.",
+    title: "Promesas que nadie alcanza a cumplir",
+    text: "Contenido, web, CRM y pauta en un solo paquete. Al final tú terminas haciendo de gerente, vendedor y supervisor de la agencia.",
   },
 ];
 
@@ -91,13 +99,11 @@ const PLAN_RESULTADOS = [
   "Reunión mensual de resultados",
 ];
 
-const PLAN_ACTIVA = [
-  "Administración de anuncios en 1 plataforma",
-  "Hasta 3 campañas activas a la vez",
-  "Segmentación de públicos y zonas",
-  "Pruebas de anuncios y públicos",
-  "Optimización semanal",
-  "Informe mensual con recomendaciones",
+const ESTRATEGICO_WHEN = [
+  "Prefieres un costo fijo, sin comisión sobre ventas",
+  "Vas a lanzar un producto, un mercado o un canal nuevo",
+  "Necesitas investigación antes de invertir en pauta",
+  "Tus ventas se cierran fuera de canales medibles",
 ];
 
 const PLAN_ESTRATEGICO = [
@@ -136,26 +142,18 @@ const ATTRIBUTION = [
 
 const FOR_YOU = [
   "Tu producto o servicio ya se vende.",
-  "Puedes invertir en pauta cada mes, aparte de nuestros honorarios.",
+  "Puedes invertir desde $1.500.000 al mes en pauta.",
+  "Tu margen bruto es de 30% o más.",
   "Respondes a tus clientes en menos de 1 hora.",
-  "Registras tus ventas en un CRM, Excel o WhatsApp Business.",
-  "Quieres un aliado estratégico, no solo un proveedor de anuncios.",
+  "Registras tus ventas en un CRM o en WhatsApp Business.",
 ];
 
-const NOT_FOR_YOU = [
-  "Todavía estás con la idea y no has vendido.",
-  "No piensas invertir en publicidad.",
-  "Nadie en tu equipo atiende los mensajes a tiempo.",
-  "Buscas un curso para aprender a hacer anuncios.",
-  "Esperas ventas garantizadas solo por anunciar.",
-];
-
-const IS_ISNT: [string, string][] = [
-  ["Un equipo que administra tu publicidad con objetivos de venta", "Un curso ni una formación"],
-  ["Medición de ventas atribuidas, venta por venta", "Reportes de likes y seguidores"],
-  ["Optimización semanal con capacidad de trabajo definida", "Campañas, cambios o solicitudes ilimitados"],
-  ["Copy de anuncios y guion de creativos", "Grabación y edición de video, ni contenido orgánico diario"],
-  ["Recomendaciones para conectar la pauta con tu proceso comercial", "Atención de tus mensajes ni cierre de tus ventas"],
+const NOT_INCLUDED = [
+  "La inversión en pauta: la pagas directo a la plataforma",
+  "Grabación y edición de video",
+  "Contenido orgánico diario",
+  "Atención de mensajes o cierre de ventas",
+  "CRM, web o tienda online",
 ];
 
 const FAQ = [
@@ -164,28 +162,32 @@ const FAQ = [
     a: "Una agencia de publicidad digital, estrategia e inteligencia artificial. Trabajamos con empresas que ya venden y quieren un aliado estratégico que mida su pauta en ventas, no en likes.",
   },
   {
-    q: "¿Cómo cobran?",
-    a: "Depende del plan. Pauta a Resultados combina un fee base bajo con una comisión sobre las ventas que lleguen por nuestras campañas. Publicidad Digital Activa y el Plan Estratégico tienen fee fijo, sin comisión. En el diagnóstico te damos la propuesta con cifras y por escrito.",
+    q: "¿El 9% no es mucho?",
+    a: "Es solo sobre ventas que llegaron por nuestras campañas, ventas que antes no tenías. Con una agencia de fee fijo pagas lo mismo aunque no vendas nada.",
   },
   {
     q: "¿Cómo saben qué venta vino de sus campañas?",
-    a: "Cada anuncio lleva un código o enlace propio, tu equipo etiqueta el chat en WhatsApp Business o en tu CRM, y solo cuentan las ventas pagadas dentro de los 30 días desde el primer contacto. Te mostramos la lista venta por venta antes de facturar. Los clientes que ya te compraban antes de la campaña no cuentan.",
+    a: "Cada anuncio lleva un código o enlace propio, tu equipo etiqueta el chat en WhatsApp Business o en tu CRM, y solo cuentan las ventas pagadas dentro de los 30 días desde el primer contacto. Te enviamos la lista venta por venta y tienes 5 días para objetar antes de facturar.",
   },
   {
     q: "¿Quién paga la pauta?",
-    a: "Tú, directo a Meta, Google, TikTok o Pinterest con tu tarjeta. Nunca la mezclamos con nuestros honorarios.",
+    a: "Tú, directo a Meta o Google con tu tarjeta. Nunca la mezclamos con nuestros honorarios.",
+  },
+  {
+    q: "¿Cuánto dura el contrato?",
+    a: "Mínimo 4 meses. El primer mes es de aprendizaje del algoritmo y de ajuste de tu oferta.",
   },
   {
     q: "¿Garantizan resultados?",
-    a: "No. Garantizamos método, medición y trabajo semanal. Las ventas también dependen de tu oferta, tu precio y tu atención. Por eso, en Pauta a Resultados, parte de nuestro ingreso depende de que vendas.",
+    a: "No. Garantizamos método, medición y trabajo semanal. Por eso parte de nuestro ingreso depende de tus ventas.",
   },
   {
-    q: "¿Cuál plan me conviene?",
-    a: "Si ya vendes, inviertes en pauta y puedes medir tus ventas, Pauta a Resultados. Si quieres empezar con una sola plataforma y fee fijo, Publicidad Digital Activa. Si vas a lanzar algo nuevo o necesitas investigación antes de invertir, el Plan Estratégico. En el diagnóstico te lo decimos con números.",
+    q: "¿Cuál de los dos planes me conviene?",
+    a: "Si ya vendes, inviertes en pauta y puedes registrar tus ventas, Pauta a Resultados. Si prefieres un costo fijo o necesitas estrategia e investigación antes de escalar, el Plan Estratégico. En el diagnóstico te lo decimos con números.",
   },
   {
     q: "¿Qué pasa en el diagnóstico de 20 minutos?",
-    a: "Revisamos tu oferta y tu pauta por videollamada, y te decimos con números si tiene sentido trabajar juntos y con qué plan. No tiene costo.",
+    a: "Revisamos tu oferta y tu pauta por videollamada, y te decimos con números si el Plan 2 tiene sentido para tu negocio. No tiene costo.",
   },
   {
     q: "Tengo otras dudas.",
@@ -281,16 +283,16 @@ export default function Home() {
                 <Reveal>
                   <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1.5 text-xs font-medium text-pale">
                     <span className="size-1.5 rounded-full bg-lime" aria-hidden />
-                    Publicidad digital · Estrategia · IA
+                    Ganamos cuando tú vendes
                   </p>
                 </Reveal>
-                <HeroHeadline lead="Ganamos cuando" accent="tú vendes." />
+                <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
               </div>
 
               <Reveal delay={0.55} className="max-w-md lg:justify-self-end">
                 <p className="text-lg leading-relaxed text-foreground/80">
-                  Un modelo de agencia en el que nuestro ingreso crece cuando crecen tus ventas. Medimos tu pauta en
-                  ventas, venta por venta, no en likes.
+                  Un modelo de agencia en el que nuestro ingreso crece solo cuando crecen tus ventas. Medimos tu pauta
+                  en ventas, venta por venta, no en likes.
                 </p>
                 <div className="mt-8 flex flex-col gap-3">
                   <CtaPrimary href={WA.diagnostico}>Agenda tu diagnóstico de 20 minutos</CtaPrimary>
@@ -326,22 +328,43 @@ export default function Home() {
         </section>
 
         {/* PROBLEM */}
-        <section className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 sm:py-32 lg:px-14">
-          <Reveal className="mb-12 max-w-3xl">
-            <Eyebrow>El problema</Eyebrow>
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
-              Pagas pauta. Recibes likes. <span className="text-muted-foreground">¿Y las ventas?</span>
-            </h2>
-          </Reveal>
-          <div className="grid gap-4 md:grid-cols-3">
-            {PROBLEMS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.06} className="rounded-[28px] border border-border bg-card p-7 sm:p-8">
-                <span className="font-display text-sm text-muted-foreground">0{i + 1}</span>
-                <h3 className="mt-4 text-xl font-medium">{p.title}</h3>
-                <p className="mt-2 text-muted-foreground">{p.text}</p>
-              </Reveal>
-            ))}
+        <section aria-labelledby="problema" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 sm:py-32 lg:px-14">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-24 lg:self-start">
+              <Eyebrow>El problema</Eyebrow>
+              <h2 id="problema" className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
+                Pagas pauta. Recibes likes. <span className="text-muted-foreground">¿Y las ventas?</span>
+              </h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/80">
+                Si tienes un negocio y ya probaste con publicidad, seguro alguna de estas frases te suena.
+              </p>
+            </Reveal>
+
+            <ul className="border-t border-border">
+              {PROBLEMS.map((p, i) => (
+                <Reveal as="li" key={p.title} delay={i * 0.05} className="border-b border-border py-8 sm:py-10">
+                  <blockquote className="text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.02em]">
+                    <span className="text-lime" aria-hidden>“</span>
+                    {p.quote}
+                    <span className="text-lime" aria-hidden>”</span>
+                  </blockquote>
+                  <p className="mt-4 max-w-xl text-muted-foreground">
+                    <span className="font-medium text-foreground">{p.title}.</span> {p.text}
+                  </p>
+                </Reveal>
+              ))}
+            </ul>
           </div>
+
+          <Reveal className="mt-16 rounded-[28px] border border-lime/30 bg-lime/[0.06] p-7 sm:p-10">
+            <p className="max-w-3xl text-[clamp(1.375rem,2.4vw,2rem)] font-medium leading-[1.2] tracking-[-0.02em]">
+              La publicidad sí funciona. El problema es pagarla sin medirla en lo único que le importa a tu negocio:{" "}
+              <span className="text-lime">ventas.</span>
+            </p>
+            <div className="mt-8">
+              <CtaGhost href="#planes">Ver cómo trabajamos distinto</CtaGhost>
+            </div>
+          </Reveal>
         </section>
 
         {/* WHO WE ARE */}
@@ -436,80 +459,69 @@ export default function Home() {
         <section id="planes" className="mx-auto max-w-[1400px] px-6 pb-24 sm:px-10 sm:pb-32 lg:px-14">
           <Reveal className="mb-12 max-w-2xl">
             <Eyebrow>Nuestros planes</Eyebrow>
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Tres formas de crecer con nosotros.</h2>
+            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Dos formas de crecer con nosotros.</h2>
             <p className="mt-6 text-lg text-muted-foreground">
               En el diagnóstico te decimos cuál tiene sentido para tu negocio y te damos la propuesta con cifras, por
               escrito.
             </p>
           </Reveal>
 
-          {/* Pauta a Resultados */}
-          <Reveal className="relative overflow-hidden rounded-[28px] bg-lime p-7 text-[#141414] sm:p-10 lg:p-14">
-            <Isotype className="pointer-events-none absolute -bottom-16 -right-16 block w-72 text-[#141414]/[0.07] [&_svg]:h-auto [&_svg]:w-full" />
-            <div className="relative grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-              <div className="flex flex-col">
-                <span className="inline-flex w-fit rounded-full bg-[#141414] px-3 py-1 text-xs font-bold uppercase tracking-[0.15em] text-lime">
-                  Recomendado
+          <div className="grid gap-4 lg:grid-cols-[1.25fr_1fr]">
+            {/* Plan 2 · Pauta a Resultados */}
+            <Reveal className="relative flex flex-col overflow-hidden rounded-[28px] bg-lime p-7 text-[#141414] sm:p-10">
+              <Isotype className="pointer-events-none absolute -bottom-16 -right-16 block w-72 text-[#141414]/[0.07] [&_svg]:h-auto [&_svg]:w-full" />
+              <div className="relative flex flex-wrap items-center gap-3">
+                <span className="inline-flex rounded-full bg-[#141414] px-3 py-1 text-xs font-bold text-lime">
+                  Plan 2 · Recomendado
                 </span>
-                <h3 className="mt-5 text-3xl font-medium tracking-tight sm:text-5xl">Pauta a Resultados</h3>
-                <p className="mt-4 max-w-md text-lg text-[#141414]/80">
-                  Estrategia y gestión de publicidad digital con un fee base bajo y una comisión solo sobre lo que vendas
-                  por nuestras campañas.
-                </p>
-                <p className="mt-4 max-w-md text-[#141414]/75">
-                  Si tus campañas venden más, ganamos más. Si no venden, solo pagas el fee base.
-                </p>
-                <p className="mt-6 max-w-md text-sm text-[#141414]/70">
-                  Para negocios que ya venden, invierten en pauta, responden rápido a sus clientes y pueden registrar
-                  sus ventas.
-                </p>
-                <a
-                  href={WA.resultados}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="press mt-8 inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-3 font-medium text-lime hover:bg-[#262626]"
-                >
-                  Agendar diagnóstico
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </a>
               </div>
-              <PlanList items={PLAN_RESULTADOS} dark />
-            </div>
-          </Reveal>
-
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
-            {/* Activa */}
-            <Reveal className="flex flex-col rounded-[28px] border border-border bg-card p-7 sm:p-10">
-              <span className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">Fee fijo</span>
-              <h3 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Publicidad Digital Activa</h3>
-              <p className="mt-3 max-w-md text-muted-foreground">
-                Para negocios que ya tienen contenido y quieren empezar a anunciarse en una plataforma.
+              <h3 className="relative mt-5 text-3xl font-medium tracking-tight sm:text-5xl">Pauta a Resultados</h3>
+              <p className="relative mt-4 max-w-lg text-lg text-[#141414]/80">
+                Estrategia y gestión de publicidad digital. Fee base bajo y una comisión solo sobre lo que vendas por
+                nuestras campañas.
               </p>
-              <PlanList items={PLAN_ACTIVA} />
-              <div className="mt-auto pt-10">
-                <CtaGhost href={WA.activa}>Agendar diagnóstico</CtaGhost>
+              <div className="relative">
+                <PlanList items={PLAN_RESULTADOS} dark />
               </div>
+              <p className="relative mt-8 max-w-lg text-[#141414]/75">
+                Si tus campañas venden más, ganamos más. Si no venden, solo pagas el fee base. La inversión en pauta la
+                pagas directo a la plataforma.
+              </p>
+              <a
+                href={WA.resultados}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press relative mt-8 inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-full bg-[#141414] px-6 py-3 font-medium text-lime hover:bg-[#262626]"
+              >
+                Agendar diagnóstico
+                <ArrowUpRight className="size-4" aria-hidden />
+              </a>
             </Reveal>
 
-            {/* Estratégico */}
+            {/* Plan Estratégico */}
             <Reveal delay={0.08} className="flex flex-col rounded-[28px] border border-border bg-card p-7 sm:p-10">
-              <span className="text-xs font-medium uppercase tracking-[0.15em] text-muted-foreground">Fee fijo</span>
-              <h3 className="mt-3 text-3xl font-medium tracking-tight sm:text-4xl">Plan Estratégico</h3>
+              <span className="w-fit rounded-full border border-border px-3 py-1 text-xs font-medium text-muted-foreground">
+                Fee fijo, sin comisión
+              </span>
+              <h3 className="mt-5 text-3xl font-medium tracking-tight sm:text-4xl">Plan Estratégico</h3>
               <p className="mt-3 max-w-md text-muted-foreground">
-                Para negocios que van a lanzar un producto, un mercado o un canal nuevo, o necesitan investigación antes
-                de invertir en pauta.
+                Estrategia integral + pauta. Para negocios que necesitan una estrategia completa antes de escalar.
               </p>
               <PlanList items={PLAN_ESTRATEGICO} />
+              <h4 className="mt-8 font-medium">Cuándo elegirlo</h4>
+              <ul className="mt-3 grid gap-2 text-muted-foreground">
+                {ESTRATEGICO_WHEN.map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-lime" aria-hidden />
+                    {t}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-auto pt-10">
                 <CtaGhost href={WA.estrategico}>Agendar diagnóstico</CtaGhost>
               </div>
             </Reveal>
           </div>
-
-          <p className="mt-8 text-sm text-muted-foreground">
-            En todos los planes la inversión en pauta la pagas directo a la plataforma. Grabación y edición de video,
-            contenido orgánico diario, CRM, web o tienda online se cotizan aparte.
-          </p>
         </section>
 
         {/* DIFFERENCE */}
@@ -569,13 +581,13 @@ export default function Home() {
 
         {/* FIT */}
         <section className="mx-auto max-w-[1400px] px-6 pb-24 sm:px-10 sm:pb-32 lg:px-14">
-          <Reveal className="mb-12 max-w-2xl">
-            <Eyebrow>Antes de agendar</Eyebrow>
+          <Reveal className="mb-12 max-w-3xl">
+            <Eyebrow>Para quién es</Eyebrow>
             <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Trabajamos con pocos negocios, los que pueden crecer con este modelo.</h2>
           </Reveal>
           <div className="grid gap-4 md:grid-cols-2">
             <Reveal className="rounded-[28px] border border-lime/30 bg-card p-7 sm:p-10">
-              <h3 className="text-xl font-medium text-lime">Es para ti si…</h3>
+              <h3 className="text-xl font-medium text-lime">Es para ti si</h3>
               <ul className="mt-6 grid gap-4">
                 {FOR_YOU.map((t) => (
                   <li key={t} className="flex gap-3">
@@ -588,9 +600,9 @@ export default function Home() {
               </ul>
             </Reveal>
             <Reveal delay={0.06} className="rounded-[28px] border border-border p-7 sm:p-10">
-              <h3 className="text-xl font-medium text-muted-foreground">No es para ti si…</h3>
+              <h3 className="text-xl font-medium text-muted-foreground">No incluye</h3>
               <ul className="mt-6 grid gap-4">
-                {NOT_FOR_YOU.map((t) => (
+                {NOT_INCLUDED.map((t) => (
                   <li key={t} className="flex gap-3 text-muted-foreground">
                     <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border border-border">
                       <X className="size-3.5" aria-hidden />
@@ -599,35 +611,9 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm text-muted-foreground">Estos servicios se cotizan aparte si los necesitas.</p>
             </Reveal>
           </div>
-        </section>
-
-        {/* IS / ISN'T */}
-        <section className="mx-auto max-w-[1400px] px-6 pb-24 sm:px-10 sm:pb-32 lg:px-14">
-          <Reveal className="mb-10 max-w-2xl">
-            <Eyebrow>Sin letra pequeña</Eyebrow>
-            <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Qué sí es y qué no es</h2>
-          </Reveal>
-          <Reveal>
-            <table className="w-full table-fixed border-collapse text-left">
-              <caption className="sr-only">Qué incluye y qué no incluye BACK2GROW</caption>
-              <thead>
-                <tr className="border-b border-border">
-                  <th scope="col" className="pb-4 pr-4 text-sm font-medium uppercase tracking-[0.15em] text-lime">Sí es</th>
-                  <th scope="col" className="pb-4 pl-4 text-sm font-medium uppercase tracking-[0.15em] text-muted-foreground">No es</th>
-                </tr>
-              </thead>
-              <tbody>
-                {IS_ISNT.map(([yes, no]) => (
-                  <tr key={yes} className="border-b border-border align-top">
-                    <td className="py-5 pr-4 text-foreground sm:text-lg">{yes}</td>
-                    <td className="py-5 pl-4 text-muted-foreground sm:text-lg">{no}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
         </section>
 
         {/* FAQ */}
@@ -635,7 +621,7 @@ export default function Home() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
             <Reveal className="lg:sticky lg:top-24 lg:self-start">
               <Eyebrow>Preguntas frecuentes</Eyebrow>
-              <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Lo que nos preguntan antes de empezar</h2>
+              <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Lo que nos preguntan antes de empezar.</h2>
             </Reveal>
             <Reveal delay={0.06}>
               <Faq items={FAQ} />
@@ -653,7 +639,7 @@ export default function Home() {
                 Agenda tu diagnóstico <span className="text-lime">de 20 minutos.</span>
               </h2>
               <p className="mt-6 max-w-xl text-lg text-foreground/80">
-                Revisamos tu oferta y tu pauta, y te decimos con números qué plan tiene sentido para tu negocio.
+                Revisamos tu oferta y tu pauta, y te decimos con números si el Plan 2 tiene sentido para tu negocio.
               </p>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row">
                 <CtaPrimary href={WA.diagnostico}>Agendar mi diagnóstico</CtaPrimary>
@@ -667,34 +653,102 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="mx-auto w-full max-w-[1400px] px-6 pb-8 pt-16 sm:px-10 lg:px-14">
-        <div className="flex flex-col gap-10 border-b border-border pb-10 md:flex-row md:items-end md:justify-between">
+<SiteFooter />
+
+      <FloatingCta href={WA.diagnostico} label="Agendar diagnóstico" />
+    </>
+  );
+}
+
+/* ---------- footer ---------- */
+
+const FOOTER_COMMITMENTS = [
+  "Propuesta y alcance por escrito antes de empezar",
+  "Tu pauta se paga directo a la plataforma, nunca a nosotros",
+  "Revisas cada venta 5 días antes de que facturemos",
+  "Reporte de ventas atribuidas, venta por venta",
+];
+
+function SiteFooter() {
+  const phone = `+${WHATSAPP_NUMBER.slice(0, 2)} ${WHATSAPP_NUMBER.slice(2, 5)} ${WHATSAPP_NUMBER.slice(5, 8)} ${WHATSAPP_NUMBER.slice(8)}`;
+  return (
+    <footer className="mt-24 border-t border-border bg-[#101010]">
+      <div className="mx-auto w-full max-w-[1400px] px-6 pb-32 pt-16 sm:px-10 sm:pb-28 lg:px-14">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
           <div>
             <Wordmark className="block w-40 text-foreground [&_svg]:h-auto [&_svg]:w-full" />
-            <p className="mt-4 max-w-xs text-muted-foreground">Publicidad digital · Estrategia · IA. Ganamos cuando tú vendes.</p>
+            <p className="mt-5 max-w-xs text-lg leading-snug text-foreground">Publicidad que mueve negocios.</p>
+            <p className="mt-3 max-w-xs text-muted-foreground">
+              Agencia de publicidad digital, estrategia e inteligencia artificial en Colombia. Ganamos cuando tú vendes.
+            </p>
           </div>
-          <div className="flex flex-col gap-2 md:items-end">
-            <p className="text-sm uppercase tracking-[0.15em] text-muted-foreground">Escríbenos</p>
-            <a
-              href={WA.general}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="press font-display text-2xl font-bold text-foreground hover:text-lime"
-            >
-              +57 323 374 1770
-            </a>
+
+          <nav aria-label="Pie de página">
+            <h2 className="text-sm font-medium text-foreground">Explora</h2>
+            <ul className="mt-4 grid gap-3 text-muted-foreground">
+              {[
+                ["#metodo", "Cómo trabajamos"],
+                ["#planes", "Planes"],
+                ["#transparencia", "Cómo medimos tus ventas"],
+                ["#preguntas", "Preguntas frecuentes"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} className="hover:text-foreground focus-visible:text-foreground">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="text-sm font-medium text-foreground">Publicidad en</h2>
+            <ul className="mt-4 grid gap-3 text-muted-foreground">
+              {["Meta Ads", "Google Ads", "TikTok Ads", "Pinterest Ads"].map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-medium text-foreground">Nuestro compromiso</h2>
+            <ul className="mt-4 grid gap-3 text-muted-foreground">
+              {FOOTER_COMMITMENTS.map((t) => (
+                <li key={t} className="flex gap-3">
+                  <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
+                  {t}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-2 pt-6 text-sm text-muted-foreground sm:flex-row sm:justify-between">
-          <p>© 2026 BACK2GROW. Los resultados de clientes no son una garantía para tu negocio.</p>
-          <p>
-            Hecho con Claude Web Builder de{" "}
-            <a href="https://tododeia.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
-              Tododeia
-            </a>
+
+        <div className="mt-14 grid gap-6 rounded-[24px] border border-border p-6 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8">
+          <div>
+            <p className="font-medium">¿Hablamos de tu negocio?</p>
+            <p className="mt-1 text-muted-foreground">
+              Escríbenos por WhatsApp. Te responde una persona del equipo, no un bot.
+            </p>
+          </div>
+          <a
+            href={WA.general}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press font-display text-2xl font-bold text-foreground hover:text-lime sm:text-right"
+          >
+            {phone}
+          </a>
+        </div>
+
+        <div className="mt-10 grid gap-4 border-t border-border pt-6 text-sm text-muted-foreground lg:grid-cols-[1fr_auto] lg:gap-10">
+          <p className="max-w-3xl">
+            Meta, Facebook, Instagram, Google, TikTok y Pinterest son marcas de sus propietarios. BACK2GROW no está
+            afiliado a estas plataformas ni es respaldado por ellas. Los ejemplos y resultados son ilustrativos y no
+            garantizan resultados para tu negocio.
           </p>
+          <p className="lg:text-right">© 2026 BACK2GROW. Todos los derechos reservados.</p>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 }

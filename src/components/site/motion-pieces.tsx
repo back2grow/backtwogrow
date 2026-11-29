@@ -7,16 +7,14 @@ const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /* ---------- Hero: headline rises word by word on load ---------- */
 
-export function HeroHeadline({ lead, accent }: { lead: string; accent: string }) {
+export function HeroHeadline({ parts }: { parts: { text: string; accent?: boolean }[] }) {
   const reduce = useReducedMotion();
-  const words = [
-    ...lead.split(" ").map((w) => ({ w, accent: false })),
-    ...accent.split(" ").map((w) => ({ w, accent: true })),
-  ];
+  const words = parts.flatMap((p) => p.text.split(" ").map((w) => ({ w, accent: !!p.accent })));
+  const label = parts.map((p) => p.text).join(" ");
 
   return (
     <h1
-      aria-label={`${lead} ${accent}`}
+      aria-label={label}
       className="text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.035em] text-foreground"
     >
       {words.map(({ w, accent: isAccent }, i) => (
@@ -29,10 +27,34 @@ export function HeroHeadline({ lead, accent }: { lead: string; accent: string })
           >
             {w}
           </motion.span>
-          {i < words.length - 1 && " "}
+          {i < words.length - 1 && "\u00a0"}
         </span>
       ))}
     </h1>
+  );
+}
+
+/* ---------- Floating CTA: always on screen ---------- */
+
+export function FloatingCta({ href, label }: { href: string; label: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} por WhatsApp`}
+      className="press fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-50 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-lime px-6 py-3 font-medium text-[#141414] shadow-[0_10px_40px_-8px_rgba(110,232,39,0.55)] hover:bg-pale focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:left-auto sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
+      initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px)" }}
+      animate={reduce ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px)" }}
+      transition={{ duration: 0.5, delay: reduce ? 0 : 1.4, ease: EASE_OUT }}
+    >
+      <span className="relative flex size-2.5" aria-hidden>
+        {!reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#141414]/40" />}
+        <span className="relative inline-flex size-2.5 rounded-full bg-[#141414]" />
+      </span>
+      {label}
+    </motion.a>
   );
 }
 
