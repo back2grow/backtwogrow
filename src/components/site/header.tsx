@@ -7,9 +7,9 @@ import { WA } from "@/lib/site";
 import type { ReactNode } from "react";
 
 const LINKS = [
+  { href: "#plataformas", label: "Plataformas" },
   { href: "#metodo", label: "Método" },
   { href: "#planes", label: "Planes" },
-  { href: "#transparencia", label: "Cómo medimos" },
   { href: "#preguntas", label: "Preguntas" },
 ];
 

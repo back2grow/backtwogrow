@@ -3,7 +3,7 @@ import { Header } from "@/components/site/header";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
-import { AttributionSteps, FloatingCta, HeroHeadline, IncentiveChart, ProgressRail } from "@/components/site/motion-pieces";
+import { FloatingCta, HeroHeadline, IncentiveChart, ProgressRail } from "@/components/site/motion-pieces";
 import { WA } from "@/lib/site";
 
 /* ---------- content ---------- */
@@ -98,25 +98,6 @@ const DIFFERENCE: [string, string, string][] = [
   ["Si no vendes", "Pagas la mensualidad completa", "Pagas solo el fee base"],
   ["Qué te reporta", "Alcance, clics y seguidores", "Ventas atribuidas, venta por venta"],
   ["Su incentivo", "Mantener el contrato", "Que vendas más"],
-];
-
-const ATTRIBUTION = [
-  {
-    title: "Anuncio con código",
-    text: "Cada anuncio lleva un código o enlace propio que identifica de dónde llega el cliente.",
-  },
-  {
-    title: "Chat etiquetado",
-    text: "Tu equipo marca ese chat en WhatsApp Business o en tu CRM como “Pauta B2G”.",
-  },
-  {
-    title: "Venta en 30 días",
-    text: "Cuenta la venta neta pagada dentro de los 30 días desde el primer contacto.",
-  },
-  {
-    title: "Tú revisas",
-    text: "Te enviamos la lista venta por venta y tienes 5 días para objetar antes de facturar.",
-  },
 ];
 
 const FOR_YOU = [
@@ -259,23 +240,24 @@ export default function Home() {
 
             <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end">
               <div>
-                <Reveal>
-                  <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1.5 text-xs font-medium text-pale">
-                    <span className="size-1.5 rounded-full bg-lime" aria-hidden />
+                <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
+                <Reveal delay={0.45}>
+                  <p className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-lime/40 bg-lime/10 px-4 py-2 text-sm font-medium text-pale sm:text-base">
+                    <span className="size-2 rounded-full bg-lime" aria-hidden />
                     Ganamos cuando tú vendes
                   </p>
                 </Reveal>
-                <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
               </div>
 
               <Reveal delay={0.55} className="max-w-md lg:justify-self-end">
                 <p className="text-lg leading-relaxed text-foreground/80">
-                  Un modelo de agencia en el que nuestro ingreso crece solo cuando crecen tus ventas. Medimos tu pauta
-                  en ventas, venta por venta, no en likes.
+                  Tu negocio puede ser el mejor, pero si nadie lo ve, nadie lo compra. Con publicidad digital paga
+                  ponemos tu marca frente a las personas que sí te van a comprar, y la medimos en lo que importa:
+                  ventas.
                 </p>
                 <div className="mt-8 flex flex-col gap-3">
                   <CtaPrimary href={WA.diagnostico}>Agenda tu diagnóstico de 20 minutos</CtaPrimary>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-center text-sm text-muted-foreground">
                     Sin costo · Trabajamos con pocos negocios a la vez
                   </p>
                 </div>
@@ -316,8 +298,11 @@ export default function Home() {
           </Reveal>
           <Reveal className="mt-12 rounded-[28px] border border-lime/30 bg-lime/[0.06] p-7 shadow-[0_24px_80px_-32px_rgba(110,232,39,0.45)] sm:p-12">
             <p className="max-w-4xl text-[clamp(1.5rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-              La publicidad sí funciona. El problema es pagarla sin medirla en lo único que le importa a tu negocio:{" "}
-              <span className="text-lime">ventas.</span>
+              Publicas, inviertes, te esfuerzas… y sientes que <span className="text-lime">nadie ve tu marca.</span>
+            </p>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">
+              No es que tu producto no sea bueno. Es que tu mensaje no le está llegando a gente real, la que sí te
+              compraría. La publicidad paga, bien hecha y medida en ventas, cambia eso.
             </p>
             <div className="mt-8">
               <CtaGhost href="#planes">Ver cómo trabajamos distinto</CtaGhost>
@@ -331,13 +316,15 @@ export default function Home() {
             <Reveal>
               <Eyebrow>Quiénes somos</Eyebrow>
               <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">
-                Una agencia de publicidad digital y estrategia que usa herramientas de IA.{" "}
-                <span className="text-muted-foreground">Un aliado, no un proveedor de anuncios.</span>
+                Somos tu equipo de publicidad digital.
               </h2>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/80">
-                Trabajamos con empresas que ya venden y quieren crecer con un equipo que piense su pauta en ventas. Usamos
-                herramientas de inteligencia artificial para investigar tu mercado, analizar tus campañas y optimizarlas más
-                rápido, siempre con criterio humano.
+              <p className="mt-6 max-w-xl text-[clamp(1.25rem,2vw,1.625rem)] font-medium leading-snug text-lime">
+                Más gente viendo tu marca. Más clientes escribiéndote. Ventas que puedes medir.
+              </p>
+              <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/80">
+                En BACK2GROW creamos y manejamos tu publicidad en internet para que tu negocio llegue a quien le va a
+                comprar. Tú te enfocas en vender; nosotros, en que te encuentren. Usamos herramientas de IA y criterio
+                humano para hacerlo mejor y más rápido.
               </p>
             </Reveal>
             <Reveal delay={0.08} className="flex flex-col justify-end">
@@ -568,7 +555,7 @@ export default function Home() {
           <Reveal>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] table-fixed border-collapse text-left">
-                <caption className="sr-only">Agencia tradicional frente al Plan Basic de BACK2GROW</caption>
+                <caption className="sr-only">Agencia tradicional frente a BACK2GROW</caption>
                 <thead>
                   <tr className="border-b border-border">
                     <th scope="col" className="w-[24%] pb-4 pr-4"><span className="sr-only">Aspecto</span></th>
@@ -576,7 +563,7 @@ export default function Home() {
                       Agencia tradicional
                     </th>
                     <th scope="col" className="pb-4 pl-4 text-sm font-medium uppercase tracking-[0.15em] text-lime">
-                      BACK2GROW · Plan Basic
+                      BACK2GROW
                     </th>
                   </tr>
                 </thead>
@@ -595,20 +582,6 @@ export default function Home() {
           <Reveal className="mt-10">
             <IncentiveChart />
           </Reveal>
-        </section>
-
-        {/* TRANSPARENCY */}
-        <section id="transparencia" className="mx-auto max-w-[1400px] px-6 pb-24 sm:px-10 sm:pb-32 lg:px-14">
-          <div className="rounded-[28px] bg-card p-6 sm:rounded-[36px] sm:p-10 lg:p-14">
-            <Reveal className="mb-12 max-w-3xl">
-              <Eyebrow>Transparencia</Eyebrow>
-              <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">Así sabemos qué venta vino de nuestras campañas.</h2>
-            </Reveal>
-            <AttributionSteps steps={ATTRIBUTION} />
-            <p className="mt-8 text-sm text-muted-foreground">
-              Los clientes que ya te compraban antes de la campaña no cuentan. Aplica al Plan Basic.
-            </p>
-          </div>
         </section>
 
         {/* FIT */}
@@ -720,7 +693,6 @@ function SiteFooter() {
               {[
                 ["#metodo", "Cómo trabajamos"],
                 ["#planes", "Planes"],
-                ["#transparencia", "Cómo medimos tus ventas"],
                 ["#preguntas", "Preguntas frecuentes"],
               ].map(([href, label]) => (
                 <li key={href}>

@@ -166,7 +166,7 @@ export function IncentiveChart() {
           viewport={{ once: true }}
           transition={{ delay: reduce ? 0 : 1.6, duration: 0.4 }}
         >
-          BACK2GROW · Plan Basic
+          BACK2GROW
         </motion.text>
       </svg>
       <figcaption className="mt-6 max-w-2xl text-muted-foreground">
