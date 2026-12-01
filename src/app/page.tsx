@@ -4,7 +4,8 @@ import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
 import { FloatingCta, HeroHeadline } from "@/components/site/motion-pieces";
-import { Mascot } from "@/components/site/mascot";
+import { Mascot3D } from "@/components/site/mascot-3d";
+import { DotField } from "@/components/site/dot-field";
 import { CreativesMarquee } from "@/components/site/creatives";
 import { WA } from "@/lib/site";
 
@@ -222,7 +223,7 @@ export default function Home() {
               <span className="calm-blob b1" />
               <span className="calm-blob b2" />
               <span className="calm-blob b3" />
-              <span className="calm-dots" />
+              <DotField className="absolute inset-0 h-full w-full opacity-60 [mask-image:radial-gradient(120%_90%_at_70%_40%,#000_35%,transparent_80%)]" />
             </div>
 
             <div className="relative z-10 grid min-h-[78svh] items-center gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
@@ -250,7 +251,7 @@ export default function Home() {
                 <p className="bubble-in absolute -top-2 left-0 z-10 max-w-[200px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-sm text-foreground shadow-lg backdrop-blur sm:left-2 sm:top-4">
                   ¡Hola! Tú vendes, yo me encargo de tus anuncios.
                 </p>
-                <Mascot className="h-auto w-full" />
+                <Mascot3D />
               </div>
             </div>
           </div>
