@@ -3,15 +3,15 @@ import { Check, Star } from "lucide-react";
 
 /**
  * "Creativos que venden" — ad mock-ups in the style of high-converting social ads:
- * photoreal product photo (AI-generated, unbranded), headline, benefit chips,
- * a customer-style review bubble and a rating line. Niches: salud y bienestar, hogar, mascotas.
+ * photoreal product or service photo (AI-generated, unbranded), headline, benefit chips,
+ * a customer-style review bubble and a rating line. Niches: salud y bienestar, estética, hogar, mascotas.
  * Text lives in HTML (not baked into the image) so it stays sharp and editable.
  */
 
 type Creative = {
   img: string;
   alt: string;
-  niche: "Salud y bienestar" | "Hogar" | "Mascotas";
+  niche: "Salud y bienestar" | "Hogar" | "Mascotas" | "Estética";
   headline: string;
   chips: string[];
   review: { name: string; text: string };
@@ -61,13 +61,13 @@ const ROW_A: Creative[] = [
     tone: "dark",
   },
   {
-    img: "/creatives/hogar-vajilla.webp",
-    alt: "Vajilla de gres moteado hecha a mano sobre un mesón de mármol con pan y limones",
-    niche: "Hogar",
-    headline: "Hecha a mano, para todos los días",
-    chips: ["Apta lavavajillas", "Set de 12 piezas"],
-    review: { name: "Sofía", text: "Cada plato es único. Mi mesa se ve divina." },
-    proof: "+700 mesas renovadas",
+    img: "/creatives/estetica-facial.webp",
+    alt: "Esteticista con guantes realizando un tratamiento facial a una mujer relajada en una camilla",
+    niche: "Estética",
+    headline: "Tu piel, en manos expertas",
+    chips: ["Limpieza profunda", "Hidratación", "Valoración incluida"],
+    review: { name: "Natalia", text: "Salí con la piel radiante y súper relajada." },
+    proof: "+800 pacientes atendidas",
     tone: "dark",
   },
 ];
@@ -84,13 +84,13 @@ const ROW_B: Creative[] = [
     tone: "dark",
   },
   {
-    img: "/creatives/mascotas-comedero.webp",
-    alt: "Gato atigrado gris comiendo de un comedero doble de cerámica con base de bambú",
-    niche: "Mascotas",
-    headline: "Come a la altura correcta",
-    chips: ["Cerámica", "Base de bambú"],
-    review: { name: "Julián", text: "Mi gata come más tranquila y sin regar." },
-    proof: "+600 gatos lo prefieren",
+    img: "/creatives/estetica-led.webp",
+    alt: "Mujer recibiendo terapia de luz LED roja en una cabina de estética",
+    niche: "Estética",
+    headline: "Luz LED para una piel renovada",
+    chips: ["Sin dolor", "Sesiones de 20 min", "Agenda hoy"],
+    review: { name: "Paula", text: "Desde la tercera sesión noté el cambio." },
+    proof: "+500 sesiones este mes",
     tone: "dark",
   },
   {

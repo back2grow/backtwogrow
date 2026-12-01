@@ -1,4 +1,17 @@
-import { ArrowUpRight, Check, MessageCircle, Search, Infinity as InfinityIcon, Music2 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Check,
+  ClipboardList,
+  Clock,
+  Infinity as InfinityIcon,
+  MessageCircle,
+  Music2,
+  Search,
+  ShoppingBag,
+  TrendingUp,
+  Wallet,
+  X,
+} from "lucide-react";
 import { Header } from "@/components/site/header";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
@@ -59,7 +72,7 @@ const PLANS: Plan[] = [
     key: "basic",
     label: "PLAN BÁSICO",
     sub: "Solo Pauta Digital",
-    pay: "Fee fijo accesible",
+    pay: "Fee base accesible",
     badge: "Para empezar",
     href: WA.activa,
     cta: "Elige Básico",
@@ -98,19 +111,22 @@ const PLANS: Plan[] = [
   },
 ];
 
-const DIFFERENCE: [string, string, string][] = [
-  ["Cómo cobra", "Una mensualidad fija alta", "Fee base bajo + %"],
-  ["Si no vendes", "Pagas la mensualidad completa", "Pagas solo el fee base"],
-  ["Qué te reporta", "Alcance, clics y seguidores", "Ventas atribuidas, venta por venta"],
-  ["Su incentivo", "Mantener el contrato", "Que vendas más"],
+const DIFFERENCE: { label: string; them: string; us: string }[] = [
+  { label: "Antes de cobrarte", them: "Te venden un paquete sin conocer tu negocio.", us: "Diagnóstico de 20 minutos, sin costo." },
+  { label: "La propuesta", them: "Planes genéricos, iguales para todos.", us: "Propuesta y alcance por escrito, hechos para ti." },
+  { label: "Los creativos", them: "Plantillas recicladas y pocas piezas al mes.", us: "Creativos con IA cada mes, revisados por personas." },
+  { label: "Tu dinero en pauta", them: "Lo manejan ellos y no sabes en qué se gastó.", us: "Se paga directo a la plataforma, desde tu cuenta." },
+  { label: "Las campañas", them: "Las lanzan y las dejan correr solas.", us: "Las ajustamos cada semana." },
+  { label: "Los reportes", them: "Likes, alcance y seguidores.", us: "Mensajes, clientes y ventas: lo que te importa." },
+  { label: "La atención", them: "Un ejecutivo que responde días después.", us: "El equipo, directo por WhatsApp." },
 ];
 
 const FOR_YOU = [
-  "Tu producto o servicio ya se vende.",
-  "Puedes invertir desde $1.500.000 al mes en pauta.",
-  "Tu margen bruto es de 30% o más.",
-  "Respondes a tus clientes en menos de 1 hora.",
-  "Registras tus ventas en un CRM o en WhatsApp Business.",
+  { text: "Tu producto o servicio ya se vende.", Icon: ShoppingBag },
+  { text: "Puedes invertir desde $1.000.000 al mes en pauta.", Icon: Wallet },
+  { text: "Tu margen bruto es de 30% o más.", Icon: TrendingUp },
+  { text: "Respondes a tus clientes en menos de 1 hora.", Icon: Clock },
+  { text: "Registras tus ventas en un CRM o en WhatsApp Business.", Icon: ClipboardList },
 ];
 
 const FAQ = [
@@ -345,31 +361,60 @@ export default function Home() {
         <section className={SEC}>
           <SectionHead
             eyebrow="Por qué BACK2GROW"
-            title={<>No somos otra agencia más. <span className="text-muted-foreground">Ganamos cuando tú vendes.</span></>}
+            title={<>No somos otra agencia más. <span className="text-muted-foreground">Compara y decide.</span></>}
           />
-          <Reveal>
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] table-fixed border-collapse text-left">
-                <caption className="sr-only">Agencia tradicional frente a BACK2GROW</caption>
-                <thead>
-                  <tr className="border-b border-border">
-                    <th scope="col" className="w-[24%] pb-4 pr-4"><span className="sr-only">Aspecto</span></th>
-                    <th scope="col" className="px-4 pb-4 text-sm font-medium text-muted-foreground">Agencia tradicional</th>
-                    <th scope="col" className="pb-4 pl-4 text-sm font-medium text-lime">BACK2GROW</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DIFFERENCE.map(([label, them, us]) => (
-                    <tr key={label} className="border-b border-border align-top">
-                      <th scope="row" className="py-5 pr-4 text-sm font-medium text-muted-foreground">{label}</th>
-                      <td className="px-4 py-5 text-muted-foreground sm:text-lg">{them}</td>
-                      <td className="py-5 pl-4 text-foreground sm:text-lg">{us}</td>
-                    </tr>
+          <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
+            <Reveal className="h-full">
+              <article className="h-full rounded-[28px] border border-white/5 bg-[#151515] p-6 sm:p-8">
+                <header className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
+                    <X className="size-5" aria-hidden />
+                  </span>
+                  <h3 className="text-xl font-medium text-muted-foreground">Agencia tradicional</h3>
+                </header>
+                <dl className="mt-6 divide-y divide-white/5">
+                  {DIFFERENCE.map((d) => (
+                    <div key={d.label} className="py-4">
+                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground/60">{d.label}</dt>
+                      <dd className="mt-1.5 flex gap-2.5 text-muted-foreground">
+                        <X className="mt-1 size-4 shrink-0 text-[#F0705A]/80" aria-hidden />
+                        <span>{d.them}</span>
+                      </dd>
+                    </div>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
+                </dl>
+              </article>
+            </Reveal>
+
+            <span
+              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#141414] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
+              aria-hidden
+            >
+              VS
+            </span>
+
+            <Reveal delay={0.08} className="h-full">
+              <article className="glow-ring h-full rounded-[28px] bg-[#1b2414] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
+                <header className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
+                    <Check className="size-5" aria-hidden />
+                  </span>
+                  <h3 className="text-xl font-medium text-lime">BACK2GROW</h3>
+                </header>
+                <dl className="mt-6 divide-y divide-lime/15">
+                  {DIFFERENCE.map((d) => (
+                    <div key={d.label} className="py-4">
+                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime/70">{d.label}</dt>
+                      <dd className="mt-1.5 flex gap-2.5 text-foreground sm:text-lg">
+                        <Check className="mt-1 size-4 shrink-0 text-lime" aria-hidden />
+                        <span className="font-medium">{d.us}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </Reveal>
+          </div>
         </section>
 
         {/* PLANS */}
@@ -425,29 +470,28 @@ export default function Home() {
             ))}
           </div>
 
-          <Reveal className="mx-auto mt-10 max-w-[880px]">
-            <p className="text-sm font-medium text-foreground">Es para ti si:</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {FOR_YOU.map((t) => (
-                <li key={t} className="rounded-full border border-border px-3.5 py-1.5 text-sm text-muted-foreground">
-                  {t}
-                </li>
-              ))}
-            </ul>
+          <Reveal className="mx-auto mt-12 max-w-[880px]">
+            <div className="overflow-hidden rounded-[28px] border border-lime/25 bg-gradient-to-br from-lime/[0.08] via-card to-card">
+              <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[0.9fr_1.4fr] md:items-center">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Antes de agendar</p>
+                  <h3 className="mt-3 text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Es para ti si…</h3>
+                  <p className="mt-3 text-muted-foreground">Si cumples estos puntos, en el diagnóstico armamos tu plan con números.</p>
+                </div>
+                <ul className="grid gap-3">
+                  {FOR_YOU.map(({ text, Icon }) => (
+                    <li key={text} className="flex items-center gap-4 rounded-2xl border border-border bg-[#141414]/70 px-4 py-3.5 transition-colors duration-200 hover:border-lime/40">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime/12 text-lime">
+                        <Icon className="size-5" aria-hidden />
+                      </span>
+                      <span className="text-foreground/90">{text}</span>
+                      <Check className="ml-auto size-5 shrink-0 text-lime" aria-hidden />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </Reveal>
-        </section>
-
-        {/* FAQ */}
-        <section id="preguntas" className={SEC}>
-          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-            <Reveal className="lg:sticky lg:top-24 lg:self-start">
-              <Eyebrow>Preguntas</Eyebrow>
-              <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">¿Tienes alguna pregunta?</h2>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <Faq items={FAQ} />
-            </Reveal>
-          </div>
         </section>
 
         {/* FINAL CTA */}
@@ -465,6 +509,19 @@ export default function Home() {
                 <CtaPrimary href={WA.diagnostico}>Agendar mi diagnóstico</CtaPrimary>
                 <p className="text-sm text-muted-foreground">20 minutos · Sin costo</p>
               </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="preguntas" className={`${SEC} pt-24 sm:pt-32`}>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+            <Reveal className="lg:sticky lg:top-24 lg:self-start">
+              <Eyebrow>Preguntas</Eyebrow>
+              <h2 className="text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.05] tracking-[-0.03em]">¿Tienes alguna pregunta?</h2>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <Faq items={FAQ} />
             </Reveal>
           </div>
         </section>
