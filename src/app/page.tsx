@@ -94,7 +94,7 @@ const PLAN_ESTRATEGICO = [
 ];
 
 const DIFFERENCE: [string, string, string][] = [
-  ["Cómo cobra", "Una mensualidad fija alta", "Fee base bajo + comisión sobre ventas atribuidas"],
+  ["Cómo cobra", "Una mensualidad fija alta", "Fee base bajo + %"],
   ["Si no vendes", "Pagas la mensualidad completa", "Pagas solo el fee base"],
   ["Qué te reporta", "Alcance, clics y seguidores", "Ventas atribuidas, venta por venta"],
   ["Su incentivo", "Mantener el contrato", "Que vendas más"],
@@ -122,10 +122,6 @@ const FAQ = [
     a: "Una agencia de publicidad digital y estrategia que usa herramientas de inteligencia artificial. Trabajamos con empresas que ya venden y quieren un aliado estratégico que mida su pauta en ventas, no en likes.",
   },
   {
-    q: "¿El 9% no es mucho?",
-    a: "Aplica al Plan Basic y es solo sobre ventas que llegaron por nuestras campañas, ventas que antes no tenías. Con una agencia de fee fijo pagas lo mismo aunque no vendas nada.",
-  },
-  {
     q: "¿Cómo saben qué venta vino de sus campañas?",
     a: "Cada anuncio lleva un código o enlace propio, tu equipo etiqueta el chat en WhatsApp Business o en tu CRM, y solo cuentan las ventas pagadas dentro de los 30 días desde el primer contacto. Te enviamos la lista venta por venta y tienes 5 días para objetar antes de facturar.",
   },
@@ -135,7 +131,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto dura el contrato?",
-    a: "Mínimo 4 meses. El primer mes es de aprendizaje del algoritmo y de ajuste de tu oferta.",
+    a: "Todos nuestros contratos son de 3 meses. El primer mes es de aprendizaje del algoritmo y de ajuste de tu oferta.",
   },
   {
     q: "¿Garantizan resultados?",
@@ -251,9 +247,8 @@ export default function Home() {
 
               <Reveal delay={0.55} className="max-w-md lg:justify-self-end">
                 <p className="text-lg leading-relaxed text-foreground/80">
-                  Tu negocio puede ser el mejor, pero si nadie lo ve, nadie lo compra. Con publicidad digital paga
-                  ponemos tu marca frente a las personas que sí te van a comprar, y la medimos en lo que importa:
-                  ventas.
+                  Si la gente no ve tu negocio, no te compra. Hacemos publicidad en internet para que te encuentren las
+                  personas indicadas, y te mostramos cuántas ventas te trajo.
                 </p>
                 <div className="mt-8 flex flex-col gap-3">
                   <CtaPrimary href={WA.diagnostico}>Agenda tu diagnóstico de 20 minutos</CtaPrimary>
@@ -430,23 +425,16 @@ export default function Home() {
                 Recomendado
               </span>
 
-              <p className="relative text-sm font-medium text-[#141414]/70">Pauta a Resultados</p>
+              <p className="relative text-sm font-medium text-[#141414]/70">Pauta Digital a Resultados</p>
               <h3 className="relative mt-2 text-[clamp(1.875rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-tight">
-                Pagas poco fijo. Ganamos con tus ventas.
+                Empieza con poco. Crecemos juntos.
               </h3>
 
               <div className="relative mt-6 rounded-2xl bg-[#141414] p-5 text-foreground">
                 <p className="text-sm text-muted-foreground">Cómo pagas</p>
-                <p className="mt-1 text-xl font-medium text-lime sm:text-2xl">Fee base bajo + comisión solo sobre lo que vendas</p>
+                <p className="mt-1 text-2xl font-medium text-lime sm:text-3xl">Fee base bajo + %</p>
               </div>
 
-              <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="Lo más importante">
-                {["Fee base bajo", "Comisión solo si vendes", "Ventas medidas venta por venta", "Hasta 2 plataformas"].map((t) => (
-                  <li key={t} className="rounded-full border border-[#141414]/25 bg-[#141414]/[0.06] px-4 py-2 text-sm font-semibold">
-                    {t}
-                  </li>
-                ))}
-              </ul>
 
               <div className="relative">
                 <PlanList items={PLAN_RESULTADOS} dark />
@@ -463,6 +451,9 @@ export default function Home() {
                 Agendar diagnóstico para el Plan Basic
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
+              <p className="relative mt-4 inline-flex w-fit rounded-full border border-[#141414]/15 px-3 py-1 text-xs text-[#141414]/55">
+                La inversión en pauta va aparte.
+              </p>
             </Reveal>
 
             {/* PLAN PREMIUM */}
@@ -477,23 +468,16 @@ export default function Home() {
                 <ArrowUpRight className="size-4" aria-hidden />
               </a>
 
-              <p className="text-sm font-medium text-muted-foreground">Estrategia integral + pauta</p>
+              <p className="text-sm font-medium text-muted-foreground">Estrategia + Pauta Digital</p>
               <h3 className="mt-2 text-[clamp(1.875rem,3.4vw,3rem)] font-medium leading-[1.05] tracking-tight">
                 Estrategia completa antes de escalar.
               </h3>
 
               <div className="mt-6 rounded-2xl border border-border bg-background p-5">
                 <p className="text-sm text-muted-foreground">Cómo pagas</p>
-                <p className="mt-1 text-xl font-medium text-pale sm:text-2xl">Fee fijo mensual, sin comisión sobre ventas</p>
+                <p className="mt-1 text-2xl font-medium text-pale sm:text-3xl">Fee base alto</p>
               </div>
 
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Lo más importante">
-                {["Fee fijo", "Sin comisión", "Investigación de mercado", "Herramientas de IA ampliadas"].map((t) => (
-                  <li key={t} className="rounded-full border border-pale/25 bg-pale/[0.06] px-4 py-2 text-sm font-semibold text-pale">
-                    {t}
-                  </li>
-                ))}
-              </ul>
 
               <PlanList items={PLAN_ESTRATEGICO} />
               <h4 className="mt-8 font-medium">Cuándo elegirlo</h4>
@@ -507,6 +491,9 @@ export default function Home() {
               </ul>
               <div className="mt-auto pt-10">
                 <CtaGhost href={WA.estrategico}>Agendar diagnóstico para el Plan Premium</CtaGhost>
+                <p className="mt-4 inline-flex w-fit rounded-full border border-border px-3 py-1 text-xs text-muted-foreground/70">
+                La inversión en pauta va aparte.
+                </p>
               </div>
             </Reveal>
           </div>
@@ -535,8 +522,9 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-3 lg:items-end">
                 <CtaPrimary href={WA.activa}>Quiero solo pauta digital</CtaPrimary>
-                <p className="text-sm text-muted-foreground lg:text-right">
-                  Te contamos el precio por WhatsApp. La inversión en pauta va aparte.
+                <p className="text-sm text-muted-foreground lg:text-right">Te contamos el precio por WhatsApp.</p>
+                <p className="inline-flex w-fit rounded-full border border-border px-3 py-1 text-xs text-muted-foreground/70">
+                  La inversión en pauta va aparte.
                 </p>
               </div>
             </div>
