@@ -225,38 +225,33 @@ export default function Home() {
               <DotField className="absolute inset-0 h-full w-full opacity-60 [mask-image:radial-gradient(120%_90%_at_70%_40%,#000_35%,transparent_80%)]" />
             </div>
 
-            <div className="relative z-10 grid min-h-[78svh] items-center gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
-              <div className="order-2 lg:order-1">
-                <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
-                <Reveal delay={0.45}>
-                  <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
-                    BACK2GROW crea campañas completas para Meta Ads, Google Ads y TikTok Ads.
-                  </p>
-                </Reveal>
-                <Reveal delay={0.6}>
-                  <div className="mt-8 flex w-full flex-col gap-3 sm:w-fit">
-                    <CtaPrimary href={WA.diagnostico}>Agenda tu diagnóstico de 20 minutos</CtaPrimary>
-                    <p className="text-center text-sm text-muted-foreground">Sin costo · Pocos negocios a la vez</p>
-                  </div>
-                  <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-lime/40 bg-lime/10 px-4 py-2 text-sm font-medium text-pale">
-                    <span className="size-2 rounded-full bg-lime" aria-hidden />
-                    Ganamos cuando tú vendes
-                  </p>
-                </Reveal>
-              </div>
+            <div className="relative z-10 flex min-h-[78svh] flex-col items-center justify-center text-center">
+              <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
 
-              <div className="relative order-1 mx-auto w-full max-w-[300px] pt-24 sm:max-w-[380px] sm:pt-0 lg:order-2 lg:max-w-[480px]">
-                <p className="bubble-in absolute left-0 top-0 z-10 sm:-top-6 max-w-[230px] sm:-left-6 lg:-left-16 lg:-top-4 rounded-2xl rounded-br-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-sm text-foreground shadow-lg backdrop-blur">
-                  ¡Hola! Montamos anuncios a las redes sociales. Tú vendes, yo me encargo de tus anuncios.
+              <div className="relative mx-auto mt-4 w-full max-w-[210px] pt-16 sm:max-w-[240px] sm:pt-0 lg:max-w-[260px]">
+                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
+                  ¡Hola! Montamos anuncios a las redes sociales.
                 </p>
                 <Mascot3D />
               </div>
+
+              <Reveal delay={0.45}>
+                <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
+                  Backtwogrow crea campañas completas para Meta Ads, Google Ads y TikTok Ads.
+                </p>
+              </Reveal>
+              <Reveal delay={0.6}>
+                <div className="mx-auto mt-8 flex w-full flex-col items-center gap-3 sm:w-fit">
+                  <CtaPrimary href={WA.diagnostico}>Agenda tu diagnóstico de 20 minutos</CtaPrimary>
+                  <p className="text-center text-sm text-muted-foreground">Sin costo · Pocos negocios a la vez</p>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
         {/* FACTS STRIP */}
-        <section aria-label="Cómo trabajamos" className="overflow-hidden border-b border-border py-6">
+        <section id="seccion-2" aria-label="Cómo trabajamos" className="overflow-hidden border-b border-border py-6">
           <div className="marquee-track flex w-max gap-12 pr-12">
             {[0, 1].map((k) => (
               <ul key={k} className="flex shrink-0 items-center gap-12" aria-hidden={k === 1}>
@@ -477,7 +472,7 @@ export default function Home() {
 
       <SiteFooter />
 
-      <FloatingCta href={WA.diagnostico} label="Agendar diagnóstico" />
+      <FloatingCta href={WA.diagnostico} label="Agendar diagnóstico" showAfterId="seccion-2" />
     </>
   );
 }

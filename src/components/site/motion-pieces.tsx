@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -34,27 +34,49 @@ export function HeroHeadline({ parts }: { parts: { text: string; accent?: boolea
   );
 }
 
-/* ---------- Floating CTA: always on screen ---------- */
+/* ---------- Floating CTA: appears once the visitor scrolls past a given section ---------- */
 
-export function FloatingCta({ href, label }: { href: string; label: string }) {
+export function FloatingCta({ href, label, showAfterId }: { href: string; label: string; showAfterId?: string }) {
   const reduce = useReducedMotion();
+  const [show, setShow] = useState(!showAfterId);
+
+  useEffect(() => {
+    if (!showAfterId) return;
+    const el = document.getElementById(showAfterId);
+    if (!el) return;
+    const update = () => setShow(el.getBoundingClientRect().bottom <= 0);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [showAfterId]);
+
   return (
-    <motion.a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${label} por WhatsApp`}
-      className="press glow-ring fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-50 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-lime px-6 py-3 font-medium text-[#141414] shadow-[0_10px_40px_-8px_rgba(110,232,39,0.55)] hover:bg-pale focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:left-auto sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
-      initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px)" }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px)" }}
-      transition={{ duration: 0.5, delay: reduce ? 0 : 1.4, ease: EASE_OUT }}
-    >
-      <span className="relative flex size-2.5" aria-hidden>
-        {!reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#141414]/40" />}
-        <span className="relative inline-flex size-2.5 rounded-full bg-[#141414]" />
-      </span>
-      {label}
-    </motion.a>
+    <AnimatePresence>
+      {show && (
+        <motion.a
+          key="floating-cta"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${label} por WhatsApp`}
+          className="press glow-ring fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-50 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-lime px-6 py-3 font-medium text-[#141414] shadow-[0_10px_40px_-8px_rgba(110,232,39,0.55)] hover:bg-pale focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:left-auto sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px)" }}
+          animate={reduce ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px)" }}
+          exit={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(18px)" }}
+          transition={{ duration: 0.35, ease: EASE_OUT }}
+        >
+          <span className="relative flex size-2.5" aria-hidden>
+            {!reduce && <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#141414]/40" />}
+            <span className="relative inline-flex size-2.5 rounded-full bg-[#141414]" />
+          </span>
+          {label}
+        </motion.a>
+      )}
+    </AnimatePresence>
   );
 }
 
