@@ -44,53 +44,87 @@ const Sparks: React.FC<{color?: string; seed?: number}> = ({color = '#fff', seed
 
 /* ---------- Scene 1: 3D phone with BACK2GROW profile ---------- */
 const PW = 560, PH = 1140;
-const GRID = ['salud-suplemento', 'hogar-difusor', 'mascotas-snacks', 'estetica-facial', 'salud-yoga', 'hogar-lino', 'mascotas-cama', 'estetica-led', 'salud-aceite'];
+// Real @backtwogrow profile (Instagram Graph API, 1 Dec 2026): 12 latest posts, newest first.
+const POSTS: {img: string; kind: 'img' | 'carousel' | 'reel'}[] = [
+  {img: 'p0', kind: 'img'}, {img: 'p1', kind: 'carousel'}, {img: 'p2', kind: 'carousel'},
+  {img: 'p3', kind: 'reel'}, {img: 'p4', kind: 'carousel'}, {img: 'p5', kind: 'reel'},
+  {img: 'p6', kind: 'reel'}, {img: 'p7', kind: 'carousel'}, {img: 'p8', kind: 'reel'},
+  {img: 'p9', kind: 'carousel'}, {img: 'p10', kind: 'carousel'}, {img: 'p11', kind: 'reel'},
+];
+
+const Badge: React.FC<{kind: string}> = ({kind}) => kind === 'img' ? null : (
+  <svg width="22" height="22" viewBox="0 0 24 24" style={{position: 'absolute', top: 8, right: 8, filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.6))'}}>
+    {kind === 'reel'
+      ? <><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="#fff" strokeWidth="2" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></>
+      : <><rect x="7" y="2.5" width="14.5" height="14.5" rx="3" fill="#fff" /><path d="M4 7v11a2.5 2.5 0 0 0 2.5 2.5H17" fill="none" stroke="#fff" strokeWidth="2" /></>}
+  </svg>
+);
 
 const Screen: React.FC = () => (
-  <div style={{position: 'absolute', inset: 14, borderRadius: 66, overflow: 'hidden', background: '#0b0b0b', fontFamily: DM, color: '#fff'}}>
+  <div style={{position: 'absolute', inset: 14, borderRadius: 66, overflow: 'hidden', background: '#000', fontFamily: '-apple-system, "Helvetica Neue", ' + DM, color: '#f5f5f5'}}>
     {/* status bar + island */}
-    <div style={{display: 'flex', justifyContent: 'space-between', padding: '22px 44px 0', fontSize: 22, fontWeight: 700}}>
-      <span>9:41</span><span>● ● ▮</span>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '24px 46px 0', fontSize: 22, fontWeight: 700}}>
+      <span>9:41</span>
+      <span style={{display: 'flex', gap: 8, alignItems: 'center'}}>
+        <span style={{fontSize: 16, letterSpacing: 1}}>▂▄▆█</span>
+        <span style={{width: 34, height: 16, borderRadius: 5, border: '2px solid #ddd', padding: 2, display: 'inline-flex'}}><span style={{flex: 1, background: '#eee', borderRadius: 2}} /></span>
+      </span>
     </div>
-    <div style={{position: 'absolute', top: 16, left: '50%', marginLeft: -62, width: 124, height: 36, borderRadius: 20, background: '#000'}} />
-    <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '30px 30px 0', fontSize: 30, fontWeight: 700}}>
-      backtwogrow <span style={{width: 22, height: 22, borderRadius: 11, background: LIME, display: 'inline-block'}} />
+    <div style={{position: 'absolute', top: 16, left: '50%', marginLeft: -62, width: 124, height: 36, borderRadius: 20, background: '#000', boxShadow: '0 0 0 1px #111'}} />
+    {/* header */}
+    <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '26px 26px 0'}}>
+      <span style={{fontSize: 30, lineHeight: 1}}>‹</span>
+      <span style={{fontSize: 27, fontWeight: 700}}>backtwogrow</span>
+      <span style={{display: 'flex', gap: 16, fontSize: 26}}>🔔<span style={{fontWeight: 700}}>···</span></span>
     </div>
     {/* avatar + stats */}
-    <div style={{display: 'flex', alignItems: 'center', gap: 26, padding: '24px 30px 0'}}>
-      <div style={{width: 150, height: 150, borderRadius: 75, padding: 5, background: `conic-gradient(${LIME}, ${MINT}, ${LIME})`}}>
-        <div style={{width: '100%', height: '100%', borderRadius: 70, background: '#111', border: '5px solid #0b0b0b', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          <Img src={staticFile('iso-lime.svg')} style={{width: 78}} />
+    <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '22px 22px 0'}}>
+      <div style={{width: 150, height: 150, borderRadius: 75, padding: 5, background: 'conic-gradient(#feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75)', flexShrink: 0}}>
+        <div style={{width: '100%', height: '100%', borderRadius: 70, border: '5px solid #000', overflow: 'hidden'}}>
+          <Img src={staticFile('ig/avatar.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} />
         </div>
       </div>
-      {[['30', 'creativos/mes'], ['30', 'campañas/mes'], ['3', 'plataformas']].map(([n, l]) => (
-        <div key={l} style={{textAlign: 'center', flex: 1}}>
-          <div style={{fontSize: 34, fontWeight: 700}}>{n}</div>
-          <div style={{fontSize: 17, color: '#bbb'}}>{l}</div>
+      {[['88', 'publicaciones'], ['12,8 mil', 'seguidores'], ['155', 'seguidos']].map(([n, l]) => (
+        <div key={l} style={{textAlign: 'center', flex: l === 'seguidores' ? 1.25 : 1}}>
+          <div style={{fontSize: 27, fontWeight: 700, whiteSpace: 'nowrap'}}>{n}</div>
+          <div style={{fontSize: 18, color: '#e5e5e5'}}>{l}</div>
         </div>
       ))}
     </div>
-    <div style={{padding: '18px 30px 0', fontSize: 21, lineHeight: 1.35}}>
-      <b>BACK2GROW · Publicidad digital</b><br />
-      Publicidad que mueve negocios 🚀<br />
-      Meta Ads · Google Ads · TikTok Ads<br />
-      <span style={{color: LIME}}>Diagnóstico de 20 min sin costo 👇</span>
+    {/* name + bio (verbatim) */}
+    <div style={{padding: '16px 26px 0', fontSize: 20, lineHeight: 1.36}}>
+      <div style={{fontWeight: 700}}>Backtwogrow | Anuncios en Redes Sociales</div>
+      <div>Donde tu negocio escala con estrategia💰</div>
+      <div>Anuncios profesionales con Meta ADS/Google ADS/TikTok ADS</div>
+      <div>Consigue AQUÍ más información👇🏻</div>
+      <div style={{color: '#e0f1ff', fontWeight: 600}}>🔗 backtwogrow.vercel.app</div>
     </div>
-    <div style={{display: 'flex', gap: 10, padding: '18px 30px 0'}}>
-      <div style={{flex: 1, background: LIME, color: '#111', borderRadius: 14, padding: '13px 0', textAlign: 'center', fontWeight: 700, fontSize: 21}}>Agendar diagnóstico</div>
-      <div style={{flex: 1, background: '#262626', borderRadius: 14, padding: '13px 0', textAlign: 'center', fontWeight: 700, fontSize: 21}}>WhatsApp</div>
+    {/* actions */}
+    <div style={{display: 'flex', gap: 8, padding: '16px 26px 0'}}>
+      <div style={{flex: 1, background: '#0095f6', borderRadius: 12, padding: '12px 0', textAlign: 'center', fontWeight: 700, fontSize: 20}}>Seguir</div>
+      <div style={{flex: 1, background: '#262626', borderRadius: 12, padding: '12px 0', textAlign: 'center', fontWeight: 700, fontSize: 20}}>Mensaje</div>
+      <div style={{width: 52, background: '#262626', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18}}>👤+</div>
     </div>
-    <div style={{display: 'flex', justifyContent: 'space-between', padding: '22px 30px 0'}}>
-      {['Creativos', 'Planes', 'Método', 'Diagnóstico'].map((h) => (
-        <div key={h} style={{textAlign: 'center', fontSize: 16}}>
-          <div style={{width: 92, height: 92, borderRadius: 46, border: '3px solid #333', background: 'radial-gradient(#1d3a10,#0d0d0d)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6}}>
-            <Img src={staticFile('iso-lime.svg')} style={{width: 34, opacity: 0.85}} />
-          </div>{h}
+    {/* tabs */}
+    <div style={{display: 'flex', marginTop: 20, borderBottom: '1px solid #262626'}}>
+      {[0, 1, 2].map((i) => (
+        <div key={i} style={{flex: 1, display: 'flex', justifyContent: 'center', padding: '12px 0', borderBottom: i === 0 ? '2px solid #fff' : '2px solid transparent', opacity: i === 0 ? 1 : 0.55}}>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2">
+            {i === 0 && <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></>}
+            {i === 1 && <><rect x="3" y="3" width="18" height="18" rx="5" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></>}
+            {i === 2 && <><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="12" cy="10" r="3" /><path d="M6.5 19a6 6 0 0 1 11 0" /></>}
+          </svg>
         </div>
       ))}
     </div>
-    <div style={{display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 3, marginTop: 22}}>
-      {GRID.map((g) => <Img key={g} src={staticFile(`${g}.webp`)} style={{width: '100%', aspectRatio: '4/5', objectFit: 'cover', display: 'block'}} />)}
+    {/* real grid */}
+    <div style={{display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 2, marginTop: 2}}>
+      {POSTS.map((p) => (
+        <div key={p.img} style={{position: 'relative'}}>
+          <Img src={staticFile(`ig/${p.img}.jpg`)} style={{width: '100%', aspectRatio: '4/5', objectFit: 'cover', display: 'block'}} />
+          <Badge kind={p.kind} />
+        </div>
+      ))}
     </div>
   </div>
 );
@@ -117,8 +151,9 @@ const PhoneScene: React.FC = () => {
   const s = ci(f, [0, 75], [0.5, 0.98]) * (1 + dive * 6.5);
   // avatar point relative to phone centre
   const ax = -(PW / 2 - 14 - 30 - 75), ay = -(PH / 2 - 14 - 210);
-  const tx = -ax * s * ci(f, [100, 172], [0, 1], inOut);
-  const ty = -ay * s * ci(f, [100, 172], [0, 1], inOut) + ci(f, [0, 75], [120, 0]) + Math.sin(f / 12) * 18;
+  const KX = 1.3, KY = 0.74;
+  const tx = -ax * KX * s * ci(f, [100, 172], [0, 1], inOut);
+  const ty = -ay * KY * s * ci(f, [100, 172], [0, 1], inOut) + ci(f, [0, 75], [120, 0]) + Math.sin(f / 12) * 18;
   const speed = f < 75 ? Math.abs(ci(f, [0, 75], [-170, 14]) - ci(f - 1, [0, 75], [-170, 14])) : 0;
   const blur = Math.min(14, speed * 1.4) + dive * 10;
   const glow = 0.5 + 0.5 * Math.sin(f / 14);
