@@ -45,12 +45,12 @@ export function Mascot({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="dino-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3a3a3a" />
-          <stop offset="1" stopColor="#1b1b1b" />
+          <stop offset="0" stopColor="#4d4d4d" />
+          <stop offset="1" stopColor="#262626" />
         </linearGradient>
         <linearGradient id="dino-head" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#444" />
-          <stop offset="1" stopColor="#202020" />
+          <stop offset="0" stopColor="#5a5a5a" />
+          <stop offset="1" stopColor="#2c2c2c" />
         </linearGradient>
         <linearGradient id="dino-plate" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#BEFFB0" />
@@ -94,7 +94,7 @@ export function Mascot({ className = "" }: { className?: string }) {
         </g>
 
         {/* body */}
-        <ellipse cx="210" cy="274" rx="104" ry="88" fill="url(#dino-body)" />
+        <ellipse cx="210" cy="274" rx="104" ry="88" fill="url(#dino-body)" stroke="#BEFFB0" strokeOpacity="0.14" strokeWidth="2" />
         <ellipse cx="190" cy="236" rx="60" ry="22" fill="#fff" opacity="0.05" />
 
         {/* belly screen */}
@@ -115,13 +115,6 @@ export function Mascot({ className = "" }: { className?: string }) {
         {/* left arm */}
         <rect x="134" y="246" width="22" height="50" rx="11" fill="url(#dino-head)" transform="rotate(18 145 250)" />
 
-        {/* right arm: waves */}
-        <g className="dino-wave">
-          <rect x="276" y="200" width="22" height="58" rx="11" fill="url(#dino-head)" />
-          <circle cx="287" cy="200" r="13" fill="url(#dino-head)" />
-          <path d="M278 192 l-4 -9 M287 188 v-10 M296 192 l4 -9" stroke="#6EE827" strokeWidth="4" strokeLinecap="round" />
-        </g>
-
         {/* neck */}
         <rect x="214" y="176" width="64" height="70" rx="28" fill="url(#dino-body)" />
 
@@ -137,7 +130,7 @@ export function Mascot({ className = "" }: { className?: string }) {
             <path d="M200 86 q-10 -24 8 -38 q8 20 -8 38 Z" />
           </g>
 
-          <rect x="172" y="68" width="196" height="144" rx="66" fill="url(#dino-head)" />
+          <rect x="172" y="68" width="196" height="144" rx="66" fill="url(#dino-head)" stroke="#BEFFB0" strokeOpacity="0.14" strokeWidth="2" />
           {/* snout */}
           <ellipse cx="330" cy="168" rx="52" ry="40" fill="url(#dino-head)" />
           <ellipse cx="300" cy="96" rx="60" ry="16" fill="#fff" opacity="0.06" />
@@ -161,6 +154,12 @@ export function Mascot({ className = "" }: { className?: string }) {
           <path d="M276 186 Q 300 202 324 186" stroke="#6EE827" strokeWidth="5" fill="none" strokeLinecap="round" />
           <circle cx="362" cy="160" r="3" fill="#111" />
         </motion.g>
+        {/* right arm: waves */}
+        <g className="dino-wave">
+          <rect x="312" y="230" width="22" height="58" rx="11" fill="url(#dino-head)" stroke="#BEFFB0" strokeOpacity="0.14" strokeWidth="2" />
+          <circle cx="323" cy="228" r="14" fill="url(#dino-head)" stroke="#BEFFB0" strokeOpacity="0.14" strokeWidth="2" />
+          <path d="M313 219 l-4 -9 M323 214 v-10 M333 219 l4 -9" stroke="#6EE827" strokeWidth="4" strokeLinecap="round" />
+        </g>
       </g>
     </svg>
   );
