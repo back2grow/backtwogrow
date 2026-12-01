@@ -1,138 +1,166 @@
-import type { ReactNode } from "react";
+import Image from "next/image";
+import { Check, Star } from "lucide-react";
 
-/* Product illustrations, 200×200 viewBox. Simple, studio-lit shapes. */
-const PRODUCTS: Record<string, ReactNode> = {
-  perfume: (
-    <>
-      <rect x="84" y="34" width="32" height="26" rx="6" fill="#2b2b2b" />
-      <rect x="92" y="56" width="16" height="12" fill="#c9a85a" />
-      <rect x="52" y="66" width="96" height="104" rx="22" fill="#f4d9a6" opacity="0.92" />
-      <rect x="60" y="74" width="24" height="88" rx="12" fill="#fff" opacity="0.35" />
-      <rect x="78" y="108" width="44" height="28" rx="4" fill="#2b2b2b" opacity="0.85" />
-    </>
-  ),
-  sneaker: (
-    <>
-      <path d="M22 132 C 30 96, 60 86, 84 96 L 120 108 C 140 114, 166 118, 178 132 L 180 146 L 20 146 Z" fill="#fafafa" />
-      <path d="M20 146 H 180 V 156 C 180 160, 176 162, 172 162 H 28 C 24 162, 20 160, 20 156 Z" fill="#ff5a3c" />
-      <path d="M62 100 L 92 132 M80 98 L 108 128 M98 104 L 122 126" stroke="#222" strokeWidth="4" strokeLinecap="round" />
-      <path d="M128 118 C 146 120, 162 124, 172 134" stroke="#ff5a3c" strokeWidth="8" strokeLinecap="round" fill="none" />
-    </>
-  ),
-  coffee: (
-    <>
-      <path d="M56 46 H 144 L 152 168 H 48 Z" fill="#6b4226" />
-      <path d="M56 46 H 144 L 140 60 H 60 Z" fill="#4e2f1a" />
-      <rect x="66" y="90" width="68" height="52" rx="8" fill="#f3e6d3" />
-      <circle cx="100" cy="112" r="12" fill="#6b4226" />
-      <path d="M100 100 C 94 108, 106 116, 100 124" stroke="#f3e6d3" strokeWidth="3" fill="none" />
-      <rect x="78" y="128" width="44" height="6" rx="3" fill="#6b4226" opacity="0.6" />
-    </>
-  ),
-  serum: (
-    <>
-      <rect x="86" y="30" width="28" height="34" rx="12" fill="#1f1f1f" />
-      <rect x="90" y="60" width="20" height="10" fill="#c9c9c9" />
-      <rect x="64" y="70" width="72" height="100" rx="18" fill="#d9f2ff" opacity="0.9" />
-      <rect x="64" y="110" width="72" height="60" rx="18" fill="#8fd3f4" opacity="0.8" />
-      <rect x="72" y="78" width="14" height="84" rx="7" fill="#fff" opacity="0.5" />
-      <rect x="80" y="122" width="40" height="18" rx="4" fill="#fff" />
-    </>
-  ),
-  headphones: (
-    <>
-      <path d="M44 120 C 44 60, 156 60, 156 120" stroke="#1d1d1d" strokeWidth="14" fill="none" strokeLinecap="round" />
-      <rect x="30" y="108" width="40" height="60" rx="18" fill="#1d1d1d" />
-      <rect x="130" y="108" width="40" height="60" rx="18" fill="#1d1d1d" />
-      <rect x="40" y="118" width="20" height="40" rx="10" fill="#e85d9a" />
-      <rect x="140" y="118" width="20" height="40" rx="10" fill="#e85d9a" />
-    </>
-  ),
-  watch: (
-    <>
-      <rect x="78" y="20" width="44" height="48" rx="10" fill="#e7e2da" />
-      <rect x="78" y="132" width="44" height="48" rx="10" fill="#e7e2da" />
-      <rect x="56" y="56" width="88" height="88" rx="24" fill="#1d1d1d" />
-      <rect x="64" y="64" width="72" height="72" rx="18" fill="#0d0d0d" />
-      <circle cx="100" cy="100" r="22" stroke="#6EE827" strokeWidth="6" fill="none" strokeDasharray="100 140" strokeLinecap="round" />
-      <rect x="144" y="86" width="6" height="18" rx="3" fill="#888" />
-    </>
-  ),
-  burger: (
-    <>
-      <path d="M40 100 C 40 56, 160 56, 160 100 Z" fill="#e8a23a" />
-      <circle cx="78" cy="78" r="3" fill="#fff4d6" /><circle cx="104" cy="70" r="3" fill="#fff4d6" /><circle cx="126" cy="82" r="3" fill="#fff4d6" />
-      <path d="M36 104 C 60 116, 140 116, 164 104 L 164 110 C 140 122, 60 122, 36 110 Z" fill="#62b33a" />
-      <rect x="38" y="112" width="124" height="16" rx="8" fill="#5a2e1a" />
-      <path d="M40 128 H 160 L 152 140 H 48 Z" fill="#ffc531" />
-      <path d="M42 140 H 158 C 158 156, 42 156, 42 140 Z" fill="#e8a23a" />
-    </>
-  ),
-  sunglasses: (
-    <>
-      <path d="M20 86 H 180" stroke="#1d1d1d" strokeWidth="8" strokeLinecap="round" />
-      <path d="M26 86 H 92 C 92 120, 82 134, 58 134 C 34 134, 26 116, 26 86 Z" fill="#1d1d1d" />
-      <path d="M108 86 H 174 C 174 116, 166 134, 142 134 C 118 134, 108 120, 108 86 Z" fill="#1d1d1d" />
-      <path d="M36 96 C 44 94, 58 94, 66 100" stroke="#ff9f6b" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
-      <path d="M118 96 C 126 94, 140 94, 148 100" stroke="#ff9f6b" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
-    </>
-  ),
-  bag: (
-    <>
-      <path d="M72 72 C 72 40, 128 40, 128 72" stroke="#7a4b2a" strokeWidth="10" fill="none" />
-      <path d="M44 72 H 156 L 168 166 H 32 Z" fill="#b5703f" />
-      <rect x="86" y="96" width="28" height="16" rx="4" fill="#e6c27a" />
-      <path d="M44 72 H 156 L 158 88 H 42 Z" fill="#9a5c32" />
-    </>
-  ),
-  plant: (
-    <>
-      <path d="M100 116 C 70 100, 52 70, 60 40 C 88 54, 102 84, 100 116 Z" fill="#3fa34d" />
-      <path d="M100 116 C 126 96, 150 84, 158 56 C 128 58, 104 82, 100 116 Z" fill="#59c06a" />
-      <path d="M100 118 C 92 86, 98 62, 112 44" stroke="#2f7d3a" strokeWidth="4" fill="none" />
-      <path d="M62 116 H 138 L 128 172 H 72 Z" fill="#e9e1d4" />
-      <rect x="58" y="110" width="84" height="14" rx="6" fill="#d8cdbb" />
-    </>
-  ),
+/**
+ * "Creativos que venden" — ad mock-ups in the style of high-converting social ads:
+ * photoreal product photo (AI-generated, unbranded), headline, benefit chips,
+ * a customer-style review bubble and a rating line. Niches: salud y bienestar, hogar, mascotas.
+ * Text lives in HTML (not baked into the image) so it stays sharp and editable.
+ */
+
+type Creative = {
+  img: string;
+  alt: string;
+  niche: "Salud y bienestar" | "Hogar" | "Mascotas";
+  headline: string;
+  chips: string[];
+  review: { name: string; text: string };
+  proof: string;
+  tone: "light" | "dark";
 };
 
-type Creative = { brand: string; product: keyof typeof PRODUCTS; headline: string; offer: string; cta: string; bg: string };
-
 const ROW_A: Creative[] = [
-  { brand: "Aura Parfums", product: "perfume", headline: "Tu aroma, todo el día", offer: "2x1 hoy", cta: "Comprar ahora", bg: "linear-gradient(160deg,#f7ead2,#e8c99a)" },
-  { brand: "Kinetic", product: "sneaker", headline: "Corre más liviano", offer: "-30%", cta: "Ver tallas", bg: "linear-gradient(160deg,#e9eef5,#c7d3e3)" },
-  { brand: "Café Origen", product: "coffee", headline: "Café de finca a tu taza", offer: "Envío gratis", cta: "Pedir ahora", bg: "linear-gradient(160deg,#f3e6d3,#d9b48c)" },
-  { brand: "Lumi Skin", product: "serum", headline: "Piel radiante en 14 días", offer: "Nuevo", cta: "Comprar ahora", bg: "linear-gradient(160deg,#e6f6ff,#b9e3f7)" },
-  { brand: "Sonora", product: "headphones", headline: "Silencio cuando lo necesitas", offer: "-25%", cta: "Ver modelo", bg: "linear-gradient(160deg,#fde6f0,#f4b8d2)" },
+  {
+    img: "/creatives/salud-suplemento.webp",
+    alt: "Frasco ámbar de gomitas vitamínicas sobre una base de piedra con naranja y menta",
+    niche: "Salud y bienestar",
+    headline: "Energía para todo tu día",
+    chips: ["Sin azúcar añadida", "Vitaminas B y C", "Para 30 días"],
+    review: { name: "Laura", text: "Me encanta el sabor y ya no se me olvida tomarlas." },
+    proof: "+2.000 clientes felices",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/hogar-difusor.webp",
+    alt: "Difusor de aroma de cerámica blanca soltando bruma en una sala acogedora",
+    niche: "Hogar",
+    headline: "Tu casa huele a calma",
+    chips: ["Silencioso", "8 horas de bruma", "Luz cálida"],
+    review: { name: "Andrés", text: "Lo prendo cada noche antes de dormir." },
+    proof: "+1.300 hogares lo usan",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/mascotas-cama.webp",
+    alt: "Golden retriever durmiendo sobre una cama ortopédica gris",
+    niche: "Mascotas",
+    headline: "El descanso que se merece",
+    chips: ["Espuma ortopédica", "Funda lavable"],
+    review: { name: "Camila", text: "Mi perro ya no se quiere bajar de ahí." },
+    proof: "+900 perros descansan mejor",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/salud-yoga.webp",
+    alt: "Esterilla de yoga verde salvia, bloques de corcho y botella de acero sobre piso de madera",
+    niche: "Salud y bienestar",
+    headline: "Tu práctica, en casa",
+    chips: ["Antideslizante", "Corcho natural", "Envío gratis"],
+    review: { name: "Valentina", text: "No se mueve nada, ni en las posturas difíciles." },
+    proof: "+1.100 clientes felices",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/hogar-vajilla.webp",
+    alt: "Vajilla de gres moteado hecha a mano sobre un mesón de mármol con pan y limones",
+    niche: "Hogar",
+    headline: "Hecha a mano, para todos los días",
+    chips: ["Apta lavavajillas", "Set de 12 piezas"],
+    review: { name: "Sofía", text: "Cada plato es único. Mi mesa se ve divina." },
+    proof: "+700 mesas renovadas",
+    tone: "dark",
+  },
 ];
+
 const ROW_B: Creative[] = [
-  { brand: "Pulse", product: "watch", headline: "Tu salud en tu muñeca", offer: "Cuotas sin interés", cta: "Comprar ahora", bg: "linear-gradient(160deg,#eef2ea,#cfdcc6)" },
-  { brand: "La Parrilla", product: "burger", headline: "Hambre resuelta en 30 min", offer: "Domicilio gratis", cta: "Pedir ahora", bg: "linear-gradient(160deg,#fff1d6,#ffd08a)" },
-  { brand: "Solar Eye", product: "sunglasses", headline: "Estilo bajo el sol", offer: "-40%", cta: "Ver colección", bg: "linear-gradient(160deg,#fff0e6,#ffc9a6)" },
-  { brand: "Cuero Andino", product: "bag", headline: "Hecho a mano en Colombia", offer: "Edición limitada", cta: "Comprar ahora", bg: "linear-gradient(160deg,#f6ebe1,#e0bf9f)" },
-  { brand: "Verde Casa", product: "plant", headline: "Llena tu casa de vida", offer: "3x2", cta: "Escríbenos", bg: "linear-gradient(160deg,#eaf6e6,#bfe3b4)" },
+  {
+    img: "/creatives/salud-aceite.webp",
+    alt: "Frasco gotero de aceite facial sobre una piedra en agua cristalina con sombras de hojas",
+    niche: "Salud y bienestar",
+    headline: "Piel luminosa en minutos",
+    chips: ["Vegano", "Ligero", "Sin fragancia"],
+    review: { name: "Daniela", text: "Se absorbe rapidísimo y no deja la piel grasosa." },
+    proof: "+1.800 rutinas lo incluyen",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/mascotas-comedero.webp",
+    alt: "Gato atigrado gris comiendo de un comedero doble de cerámica con base de bambú",
+    niche: "Mascotas",
+    headline: "Come a la altura correcta",
+    chips: ["Cerámica", "Base de bambú"],
+    review: { name: "Julián", text: "Mi gata come más tranquila y sin regar." },
+    proof: "+600 gatos lo prefieren",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/hogar-lino.webp",
+    alt: "Cama tendida con ropa de cama de lino verde salvia y una bandeja con té",
+    niche: "Hogar",
+    headline: "Duerme como en un hotel",
+    chips: ["100% lino", "Más fresco", "Cada lavado, más suave"],
+    review: { name: "Mariana", text: "Las sábanas más suaves que he tenido." },
+    proof: "+1.000 noches mejores",
+    tone: "dark",
+  },
+  {
+    img: "/creatives/mascotas-snacks.webp",
+    alt: "Bolsa kraft de galletas para perro y un beagle olfateándolas",
+    niche: "Mascotas",
+    headline: "Premios naturales que aman",
+    chips: ["Ingredientes naturales", "Horneados"],
+    review: { name: "Felipe", text: "Mi beagle se sienta solo con oír la bolsa." },
+    proof: "+1.400 colas felices",
+    tone: "dark",
+  },
 ];
 
 function AdCard({ c }: { c: Creative }) {
   return (
-    <figure className="w-[210px] shrink-0 overflow-hidden rounded-2xl bg-white text-[#141414] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.7)] sm:w-[230px]">
-      <div className="flex items-center gap-2 px-3 py-2.5">
-        <span className="size-6 rounded-full" style={{ background: c.bg }} aria-hidden />
-        <span className="text-[13px] font-semibold leading-tight">
-          {c.brand}
-          <span className="block text-[11px] font-normal text-[#141414]/55">Publicidad</span>
+    <figure className="relative aspect-[4/5] w-[240px] shrink-0 overflow-hidden rounded-[22px] bg-[#222] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[280px]">
+      <Image src={c.img} alt={c.alt} fill sizes="(min-width: 640px) 280px, 240px" className="object-cover" />
+
+      {/* legibility gradients */}
+      <div className="absolute inset-x-0 top-0 h-[55%] bg-gradient-to-b from-black/70 via-black/30 to-transparent" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/75 via-black/35 to-transparent" aria-hidden />
+
+      {/* headline + benefits */}
+      <div className="absolute inset-x-0 top-0 p-4">
+        <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white/90 backdrop-blur">
+          {c.niche}
         </span>
+        <p className="mt-2 text-[1.35rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+          {c.headline}
+        </p>
+        <ul className="mt-2.5 flex flex-wrap gap-1.5">
+          {c.chips.map((chip) => (
+            <li key={chip} className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">
+              <Check className="size-3 text-lime" aria-hidden />
+              {chip}
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="relative aspect-[4/5]" style={{ background: c.bg }}>
-        <span className="absolute left-3 top-3 rounded-full bg-[#141414] px-2.5 py-1 text-[11px] font-bold text-white">{c.offer}</span>
-        <svg viewBox="0 0 200 200" className="absolute inset-x-6 top-8 drop-shadow-[0_16px_18px_rgba(0,0,0,0.22)]" aria-hidden>
-          {PRODUCTS[c.product]}
-        </svg>
-        <p className="absolute inset-x-3 bottom-3 text-lg font-semibold leading-tight tracking-tight">{c.headline}</p>
+
+      {/* review bubble */}
+      <div className="absolute bottom-[3.6rem] left-3 right-8 rounded-2xl rounded-bl-sm bg-white/95 px-3 py-2 text-[#141414] shadow-lg">
+        <p className="flex items-center gap-1.5 text-[10px] font-semibold text-[#141414]/60">
+          <span className="flex size-4 items-center justify-center rounded-full bg-lime text-[9px] font-bold text-[#141414]" aria-hidden>
+            {c.review.name[0]}
+          </span>
+          {c.review.name}
+        </p>
+        <p className="mt-0.5 text-[12px] leading-snug">“{c.review.text}”</p>
       </div>
-      <figcaption className="flex items-center justify-between bg-[#f2f2f2] px-3 py-2.5 text-[13px] font-semibold">
-        {c.cta}
-        <span aria-hidden>›</span>
+
+      {/* rating */}
+      <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 p-3 text-white">
+        <span className="flex gap-0.5 text-[#FFC83D]" aria-label="5 de 5 estrellas">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} className="size-3.5 fill-current" aria-hidden />
+          ))}
+        </span>
+        <span className="text-[11px] text-white/85">{c.proof}</span>
       </figcaption>
     </figure>
   );
@@ -144,7 +172,7 @@ function Row({ items, reverse }: { items: Creative[]; reverse?: boolean }) {
     <div className="fade-x overflow-hidden py-3">
       <div className={`flex w-max gap-5 pr-5 ${reverse ? "marquee-reverse" : "marquee-slow"}`}>
         {loop.map((c, i) => (
-          <div key={`${c.brand}-${i}`} aria-hidden={i >= items.length}>
+          <div key={`${c.img}-${i}`} aria-hidden={i >= items.length}>
             <AdCard c={c} />
           </div>
         ))}

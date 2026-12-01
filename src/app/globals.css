@@ -211,6 +211,23 @@
   @keyframes calm-drift-1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(12%, 10%, 0) scale(1.12); } }
   @keyframes calm-drift-2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-14%, 12%, 0) scale(0.92); } }
   @keyframes calm-drift-3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(-10%, -14%, 0) scale(1.1); } }
+  /* Hero blur blobs: big soft color masses drifting on looping paths */
+  .blur-blob {
+    position: absolute;
+    border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%;
+    filter: blur(70px);
+    will-change: transform;
+    mix-blend-mode: screen;
+  }
+  .blur-blob.bb1 { width: 46vmax; height: 46vmax; left: -12%; top: -20%; background: rgb(110 232 39 / 0.34); animation: bb-path-1 18s ease-in-out infinite; }
+  .blur-blob.bb2 { width: 40vmax; height: 40vmax; right: -10%; top: -5%; background: rgb(0 205 146 / 0.36); animation: bb-path-2 22s ease-in-out infinite; }
+  .blur-blob.bb3 { width: 34vmax; height: 34vmax; left: 25%; bottom: -25%; background: rgb(177 241 0 / 0.20); animation: bb-path-3 26s ease-in-out infinite; }
+  .blur-blob.bb4 { width: 26vmax; height: 26vmax; left: 45%; top: 10%; background: rgb(190 255 176 / 0.16); animation: bb-path-4 20s ease-in-out infinite; }
+  @keyframes bb-path-1 { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 33% { transform: translate3d(18%, 12%, 0) rotate(60deg) scale(1.12); } 66% { transform: translate3d(6%, 28%, 0) rotate(140deg) scale(0.92); } }
+  @keyframes bb-path-2 { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1.05); } 33% { transform: translate3d(-22%, 18%, 0) rotate(-70deg) scale(0.9); } 66% { transform: translate3d(-8%, 34%, 0) rotate(-150deg) scale(1.15); } }
+  @keyframes bb-path-3 { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.95); } 50% { transform: translate3d(-20%, -30%, 0) rotate(120deg) scale(1.2); } }
+  @keyframes bb-path-4 { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); } 25% { transform: translate3d(-30%, 20%, 0) rotate(-40deg) scale(1.25); } 75% { transform: translate3d(20%, 35%, 0) rotate(80deg) scale(0.85); } }
+
   @keyframes calm-pan { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(28px, 28px, 0); } }
 }
 
@@ -288,7 +305,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .calm-blob, .calm-dots, .glow-ring, .glow-ring::before,
+  .blur-blob, .calm-blob, .calm-dots, .glow-ring, .glow-ring::before,
   .marquee-reverse, .marquee-slow,
   .dino-float, .dino-shadow, .dino-tail, .dino-plates, .dino-antenna, .dino-blink, .dino-wave, .dino-bar, .bubble-in {
     animation: none !important;

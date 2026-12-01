@@ -35,10 +35,8 @@ export function Mascot3D({ className = "" }: { className?: string }) {
 
     (async () => {
       let THREE: T;
-      let RoomEnvironment: typeof import("three/examples/jsm/environments/RoomEnvironment.js").RoomEnvironment;
       try {
         THREE = await import("three");
-        ({ RoomEnvironment } = await import("three/examples/jsm/environments/RoomEnvironment.js"));
       } catch {
         setFailed(true);
         return;
@@ -58,7 +56,7 @@ export function Mascot3D({ className = "" }: { className?: string }) {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.05;
+      renderer.toneMappingExposure = 1.1;
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";
@@ -66,9 +64,35 @@ export function Mascot3D({ className = "" }: { className?: string }) {
 
       const scene = new THREE.Scene();
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      // Virtual photo studio: dark cyclorama + softboxes => crisp product-shot reflections
+      const envScene = new THREE.Scene();
+      const envGeos: THREE_NS.BufferGeometry[] = [];
+      const envMats: THREE_NS.Material[] = [];
+      const cyc = new THREE.SphereGeometry(20, 32, 16);
+      const cycMat = new THREE.MeshBasicMaterial({ color: 0x2c3030, side: THREE.BackSide });
+      envGeos.push(cyc);
+      envMats.push(cycMat);
+      envScene.add(new THREE.Mesh(cyc, cycMat));
+      const softbox = (w: number, h: number, x: number, y: number, z: number, color: number, power: number) => {
+        const g = new THREE.PlaneGeometry(w, h);
+        const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide });
+        envGeos.push(g);
+        envMats.push(m);
+        const mesh = new THREE.Mesh(g, m);
+        mesh.position.set(x, y, z);
+        mesh.lookAt(0, 0, 0);
+        envScene.add(mesh);
+      };
+      softbox(12, 3, 0, 9, 3, 0xffffff, 6); // overhead strip
+      softbox(4, 10, -9, 1, 4, 0xffffff, 4); // key, left
+      softbox(3, 9, 9, 0, 1, 0xdfffd6, 2); // fill, right
+      softbox(5, 5, -2, 3, -10, 0x00cd92, 1.6); // mint rim behind
+      softbox(14, 2.5, 0, -8, 5, 0x6ee827, 0.7); // green floor bounce
+      const envTex = pmrem.fromScene(envScene, 0.02).texture;
+      envGeos.forEach((g) => g.dispose());
+      envMats.forEach((m) => m.dispose());
       scene.environment = envTex;
-      scene.environmentIntensity = 0.85;
+      scene.environmentIntensity = 1.25;
 
       const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
       camera.position.set(0, -0.1, 10.4);
@@ -162,6 +186,54 @@ export function Mascot3D({ className = "" }: { className?: string }) {
       brushed.wrapS = brushed.wrapT = THREE.RepeatWrapping;
       brushed.repeat.set(2, 1);
 
+      // Panel seams + rivets (bump map in the sphere's UV space)
+      const panels = canvasTex(1024, 512, (c) => {
+        c.fillStyle = "#808080";
+        c.fillRect(0, 0, 1024, 512);
+        c.strokeStyle = "#3c3c3c";
+        c.lineWidth = 3;
+        [150, 360].forEach((y) => {
+          c.beginPath();
+          c.moveTo(0, y);
+          c.lineTo(1024, y);
+          c.stroke();
+        });
+        for (let x = 0; x < 1024; x += 128) {
+          c.beginPath();
+          c.moveTo(x + 64, 150);
+          c.lineTo(x + 64, 360);
+          c.stroke();
+        }
+        c.fillStyle = "#b4b4b4";
+        for (let x = 20; x < 1024; x += 64) {
+          [138, 162, 348, 372].forEach((y) => {
+            c.beginPath();
+            c.arc(x, y, 3.2, 0, Math.PI * 2);
+            c.fill();
+          });
+        }
+      });
+      panels.colorSpace = THREE.NoColorSpace;
+
+      // Carbon-fiber twill for the crown band
+      const carbon = canvasTex(64, 64, (c) => {
+        c.fillStyle = "#101112";
+        c.fillRect(0, 0, 64, 64);
+        for (let y = 0; y < 64; y += 8) {
+          for (let x = 0; x < 64; x += 8) {
+            const odd = ((x + y) / 8) % 2 === 0;
+            const g = c.createLinearGradient(x, y, odd ? x + 8 : x, odd ? y : y + 8);
+            g.addColorStop(0, "#1a1c1e");
+            g.addColorStop(0.5, "#3a3e42");
+            g.addColorStop(1, "#141516");
+            c.fillStyle = g;
+            c.fillRect(x + 0.5, y + 0.5, 7, 7);
+          }
+        }
+      });
+      carbon.wrapS = carbon.wrapT = THREE.RepeatWrapping;
+      carbon.repeat.set(36, 3);
+
       // ---------- materials ----------
       const mat = <M extends THREE_NS.Material>(m: M) => {
         disposables.push(m);
@@ -169,10 +241,12 @@ export function Mascot3D({ className = "" }: { className?: string }) {
       };
       const shell = mat(
         new THREE.MeshPhysicalMaterial({
-          color: 0x2b2f31,
+          color: 0x3a3f42,
           metalness: 0.85,
           roughness: 0.34,
           roughnessMap: brushed,
+          bumpMap: panels,
+          bumpScale: 0.6,
           clearcoat: 1,
           clearcoatRoughness: 0.12,
           envMapIntensity: 1.1,
@@ -198,15 +272,23 @@ export function Mascot3D({ className = "" }: { className?: string }) {
           metalness: 0,
           roughness: 0.03,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.2,
           clearcoat: 1,
           clearcoatRoughness: 0,
+          iridescence: 0.9,
+          iridescenceIOR: 1.35,
+          iridescenceThicknessMinimum: 120,
+          iridescenceThicknessMaximum: 420,
           envMapIntensity: 2.4,
           depthWrite: false,
         }),
       );
       const neonLime = mat(new THREE.MeshBasicMaterial({ color: new THREE.Color(LIME).multiplyScalar(1.6), toneMapped: false }));
       const eyeMat = mat(new THREE.MeshBasicMaterial({ color: new THREE.Color(0xf2fff0).multiplyScalar(3), toneMapped: false }));
+      const carbonMat = mat(
+        new THREE.MeshPhysicalMaterial({ map: carbon, color: 0xffffff, metalness: 0.35, roughness: 0.38, clearcoat: 1, clearcoatRoughness: 0.06 }),
+      );
+      const eyeRimMat = mat(new THREE.MeshBasicMaterial({ color: new THREE.Color(LIME).multiplyScalar(2.2), toneMapped: false }));
       const crestMat = mat(
         new THREE.MeshPhysicalMaterial({
           color: LIME,
@@ -280,6 +362,12 @@ export function Mascot3D({ className = "" }: { className?: string }) {
         head.add(e);
         return e;
       });
+      // lime halo ring behind each white eye core (reads like a real LED)
+      const eyeRims = eyes.map(() => {
+        const r = new THREE.Mesh(eyeGeo, eyeRimMat);
+        head.add(r);
+        return r;
+      });
       const eyeGlowMat = mat(
         new THREE.SpriteMaterial({ map: radial("rgba(170,255,140,0.95)", "rgba(110,232,39,0)"), transparent: true, depthWrite: false }),
       );
@@ -309,6 +397,44 @@ export function Mascot3D({ className = "" }: { className?: string }) {
         head.add(m);
         return m;
       });
+
+      // carbon-fiber crown band with chrome edges (helmet look)
+      const crown = new THREE.Mesh(geo(new THREE.SphereGeometry(1, 128, 24, 0, Math.PI * 2, 0.2 * Math.PI, 0.075 * Math.PI)), carbonMat);
+      crown.scale.copy(S).multiplyScalar(1.012);
+      head.add(crown);
+      [0.2, 0.275].forEach((th) => {
+        const edge = new THREE.Mesh(geo(new THREE.TorusGeometry(Math.sin(th * Math.PI), 0.012, 8, 128)), chrome);
+        edge.rotation.x = Math.PI / 2;
+        edge.position.y = Math.cos(th * Math.PI) * S.y * 1.014;
+        edge.scale.set(S.x * 1.014, S.z * 1.014, 1);
+        head.add(edge);
+      });
+
+      // chin module: chrome ring, vents and two small headlights
+      const chinY = -0.62;
+      const chinR = Math.sqrt(1 - (chinY / S.y) ** 2);
+      const chin = new THREE.Mesh(geo(new THREE.TorusGeometry(chinR, 0.045, 16, 128)), chrome);
+      chin.rotation.x = Math.PI / 2;
+      chin.position.y = chinY;
+      chin.scale.set(S.x * 1.02, S.z * 1.02, 1);
+      head.add(chin);
+      const alongNormal = (m: THREE_NS.Object3D, x: number, y: number, push: number) => {
+        const z = Math.sqrt(Math.max(0, 1 - (x / S.x) ** 2 - (y / S.y) ** 2)) * S.z;
+        const n = new THREE.Vector3(x / (S.x * S.x), y / (S.y * S.y), z / (S.z * S.z)).normalize();
+        m.position.set(x, y, z).addScaledVector(n, push);
+        m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
+        head.add(m);
+      };
+      const lampGeo = geo(new THREE.CylinderGeometry(0.075, 0.085, 0.05, 32));
+      lampGeo.rotateX(Math.PI / 2);
+      const lensGeo = geo(new THREE.CircleGeometry(0.055, 32));
+      for (const side of [-1, 1]) {
+        alongNormal(new THREE.Mesh(lampGeo, chrome), side * 0.56, -0.66, 0.0);
+        alongNormal(new THREE.Mesh(lensGeo, eyeRimMat), side * 0.56, -0.66, 0.028);
+      }
+      const ventGeo = geo(new THREE.CapsuleGeometry(0.018, 0.16, 4, 12));
+      ventGeo.rotateZ(Math.PI / 2);
+      [-0.69, -0.75].forEach((vy) => alongNormal(new THREE.Mesh(ventGeo, shellDark), 0, vy, 0.0));
 
       // side "ear" modules
       for (const side of [-1, 1]) {
@@ -533,7 +659,12 @@ export function Mascot3D({ className = "" }: { className?: string }) {
           const xAxis = new THREE.Vector3(0, 1, 0).cross(n).normalize();
           const yAxis = n.clone().cross(xAxis);
           e.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xAxis, yAxis, n));
-          e.scale.set(1, Math.max(0.08, (1 - blink) * (1 - squint * 0.35)), 0.3);
+          const open = Math.max(0.08, (1 - blink) * (1 - squint * 0.35));
+          e.scale.set(0.78, open * 0.86, 0.3);
+          const rim = eyeRims[i];
+          rim.position.copy(onSurface(phi, baseTheta, 1.064));
+          rim.quaternion.copy(e.quaternion);
+          rim.scale.set(1.05, open * 1.04, 0.2);
           const g = eyeGlows[i];
           g.position.copy(onSurface(phi, baseTheta, 1.1));
           (g.material as THREE_NS.SpriteMaterial).opacity = 0.35 + 0.2 * Math.sin(t * 2.1) ** 2;

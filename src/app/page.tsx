@@ -57,20 +57,20 @@ type Plan = {
 const PLANS: Plan[] = [
   {
     key: "basic",
-    label: "PLAN BASIC",
-    sub: "Pauta Digital a Resultados",
-    pay: "Fee base bajo + %",
-    badge: "Recomendado",
-    href: WA.resultados,
-    cta: "Elige Basic",
-    featured: true,
+    label: "PLAN BÁSICO",
+    sub: "Solo Pauta Digital",
+    pay: "Fee fijo accesible",
+    badge: "Para empezar",
+    href: WA.activa,
+    cta: "Elige Básico",
     includes: [
-      "Diagnóstico de oferta y público",
-      "Estrategia de pauta",
-      "Hasta 2 plataformas",
-      "Hasta 3 campañas con pruebas A/B",
-      "Copy y guion de creativos",
-      "Reporte quincenal de ventas",
+      "15 creativos con IA al mes",
+      "8 campañas publicitarias al mes",
+      "1 negocio vinculado",
+      "+20 estrategias de alta conversión",
+      "1 plataforma: Meta Ads, Google Ads o TikTok Ads",
+      "Optimización semanal",
+      "Informe mensual",
     ],
   },
   {
@@ -78,25 +78,23 @@ const PLANS: Plan[] = [
     label: "PLAN PREMIUM",
     sub: "Estrategia + Pauta Digital",
     pay: "Fee base alto",
+    badge: "Más completo",
     href: WA.estrategico,
     cta: "Elige Premium",
+    featured: true,
     includes: [
       "Diagnóstico del negocio",
       "Investigación de mercado",
       "Estrategia y selección de canales",
       "Gestión y optimización de campañas",
       "Herramientas de IA ampliadas",
+      "30 creativos con IA en ultra HD al mes",
+      "30 campañas publicitarias al mes",
+      "Hasta 3 negocios vinculados",
+      "+30 estrategias avanzadas",
+      "Data comparativa para decidir rápido",
+      "Prioridad en entregas y ajustes",
     ],
-  },
-  {
-    key: "pauta",
-    label: "SOLO PAUTA",
-    sub: "Solo Pauta Digital",
-    pay: "Fee fijo accesible",
-    badge: "Presupuesto ajustado",
-    href: WA.activa,
-    cta: "Elige Solo Pauta",
-    includes: ["1 plataforma", "Hasta 3 campañas activas", "Optimización semanal", "Informe mensual"],
   },
 ];
 
@@ -134,11 +132,11 @@ const FAQ = [
   },
   {
     q: "¿Garantizan resultados?",
-    a: "No. Garantizamos método, medición y trabajo semanal. Por eso parte de nuestro ingreso depende de tus ventas.",
+    a: "No. Garantizamos método, medición y trabajo semanal.",
   },
   {
     q: "¿Qué plan me conviene?",
-    a: "Si ya vendes, inviertes en pauta y puedes registrar tus ventas, el Plan Basic: fee base bajo más comisión sobre ventas. Si prefieres un costo fijo o necesitas estrategia e investigación antes de escalar, el Plan Premium. Si tu presupuesto es ajustado y solo necesitas anuncios en una plataforma, el Plan Solo Pauta Digital. En el diagnóstico te lo decimos con números.",
+    a: "Si necesitas anuncios bien hechos en una plataforma con un costo fijo accesible, el Plan Básico (Solo Pauta Digital). Si quieres estrategia, investigación de mercado y campañas en varios canales para escalar, el Plan Premium. En el diagnóstico te lo decimos con números.",
   },
   {
     q: "¿Qué pasa en el diagnóstico de 20 minutos?",
@@ -220,9 +218,10 @@ export default function Home() {
         <section className="p-2 sm:p-3">
           <div className="grain relative overflow-hidden rounded-[28px] bg-[#171717] px-6 pb-12 pt-28 sm:rounded-[36px] sm:px-10 sm:pb-16 lg:px-14">
             <div className="calm-bg" aria-hidden>
-              <span className="calm-blob b1" />
-              <span className="calm-blob b2" />
-              <span className="calm-blob b3" />
+              <span className="blur-blob bb1" />
+              <span className="blur-blob bb2" />
+              <span className="blur-blob bb3" />
+              <span className="blur-blob bb4" />
               <DotField className="absolute inset-0 h-full w-full opacity-60 [mask-image:radial-gradient(120%_90%_at_70%_40%,#000_35%,transparent_80%)]" />
             </div>
 
@@ -231,8 +230,7 @@ export default function Home() {
                 <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
                 <Reveal delay={0.45}>
                   <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
-                    BACK2GROW crea campañas completas para Meta, Google y TikTok sin que toques el Administrador de
-                    Anuncios.
+                    BACK2GROW crea campañas completas para Meta Ads, Google Ads y TikTok Ads.
                   </p>
                 </Reveal>
                 <Reveal delay={0.6}>
@@ -247,9 +245,9 @@ export default function Home() {
                 </Reveal>
               </div>
 
-              <div className="relative order-1 mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:order-2 lg:max-w-[480px]">
-                <p className="bubble-in absolute -top-2 left-0 z-10 max-w-[200px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-sm text-foreground shadow-lg backdrop-blur sm:left-2 sm:top-4">
-                  ¡Hola! Tú vendes, yo me encargo de tus anuncios.
+              <div className="relative order-1 mx-auto w-full max-w-[300px] pt-24 sm:max-w-[380px] sm:pt-0 lg:order-2 lg:max-w-[480px]">
+                <p className="bubble-in absolute left-0 top-0 z-10 sm:-top-6 max-w-[230px] sm:-left-6 lg:-left-16 lg:-top-4 rounded-2xl rounded-br-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-sm text-foreground shadow-lg backdrop-blur">
+                  ¡Hola! Montamos anuncios a las redes sociales. Tú vendes, yo me encargo de tus anuncios.
                 </p>
                 <Mascot3D />
               </div>
@@ -307,7 +305,7 @@ export default function Home() {
           </div>
           <CreativesMarquee />
           <p className="mx-auto mt-6 max-w-[1400px] px-6 text-sm text-muted-foreground/70 sm:px-10 lg:px-14">
-            Ejemplos ilustrativos de creativos. Las marcas que aparecen son ficticias.
+            Ejemplos ilustrativos de creativos. Productos e imágenes creados con IA, sin relación con ninguna marca.
           </p>
         </section>
 
@@ -382,7 +380,7 @@ export default function Home() {
         {/* PLANS */}
         <section id="planes" className={SEC}>
           <SectionHead center eyebrow="Planes" title="Elige cómo quieres crecer." sub="Te damos la propuesta con cifras en el diagnóstico." />
-          <div className="mx-auto grid max-w-[1120px] gap-5 md:grid-cols-3 md:items-stretch">
+          <div className="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2 md:items-stretch">
             {PLANS.map((p, i) => (
               <Reveal key={p.key} delay={i * 0.07} className="h-full">
                 <article
@@ -432,7 +430,7 @@ export default function Home() {
             ))}
           </div>
 
-          <Reveal className="mx-auto mt-10 max-w-[1120px]">
+          <Reveal className="mx-auto mt-10 max-w-[880px]">
             <p className="text-sm font-medium text-foreground">Es para ti si:</p>
             <ul className="mt-3 flex flex-wrap gap-2">
               {FOR_YOU.map((t) => (

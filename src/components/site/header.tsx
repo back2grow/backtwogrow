@@ -43,15 +43,6 @@ export function Header({ logo }: { logo: ReactNode }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={WA.diagnostico}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="press hidden h-11 items-center rounded-full border border-lime/60 px-5 text-sm font-medium text-lime hover:bg-lime hover:text-[#141414] sm:inline-flex"
-          >
-            Agendar diagnóstico
-          </a>
-
           <SheetPrimitive.Root open={open} onOpenChange={setOpen}>
             <SheetPrimitive.Trigger
               className="press inline-flex size-11 items-center justify-center rounded-full border border-border bg-[#141414]/70 text-foreground backdrop-blur-md md:hidden"

@@ -15,7 +15,7 @@ export function HeroHeadline({ parts }: { parts: { text: string; accent?: boolea
   return (
     <h1
       aria-label={label}
-      className="text-[clamp(2.75rem,8vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.035em] text-foreground"
+      className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.025em] text-foreground"
     >
       {words.map(({ w, accent: isAccent }, i) => (
         <span key={`${w}-${i}`} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
