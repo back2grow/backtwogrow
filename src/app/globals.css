@@ -180,3 +180,117 @@
     html { scroll-behavior: auto; }
   }
 }
+
+/* ---------- Calm animated background (hero) ---------- */
+@layer components {
+  .calm-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+  }
+  .calm-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .calm-blob.b1 { width: 55vmax; height: 55vmax; left: -15%; top: -25%; background: rgb(110 232 39 / 0.20); animation: calm-drift-1 26s ease-in-out infinite alternate; }
+  .calm-blob.b2 { width: 45vmax; height: 45vmax; right: -12%; top: 5%; background: rgb(0 205 146 / 0.22); animation: calm-drift-2 32s ease-in-out infinite alternate; }
+  .calm-blob.b3 { width: 38vmax; height: 38vmax; left: 30%; bottom: -30%; background: rgb(190 255 176 / 0.10); animation: calm-drift-3 38s ease-in-out infinite alternate; }
+  .calm-dots {
+    position: absolute;
+    inset: -40px;
+    background-image: radial-gradient(rgb(235 235 235 / 0.10) 1px, transparent 1.5px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(70% 60% at 60% 45%, #000 20%, transparent 75%);
+    animation: calm-pan 60s linear infinite;
+  }
+  @keyframes calm-drift-1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(12%, 10%, 0) scale(1.12); } }
+  @keyframes calm-drift-2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(-14%, 12%, 0) scale(0.92); } }
+  @keyframes calm-drift-3 { from { transform: translate3d(0, 0, 0) scale(0.95); } to { transform: translate3d(-10%, -14%, 0) scale(1.1); } }
+  @keyframes calm-pan { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(28px, 28px, 0); } }
+}
+
+/* ---------- Glowing outline for key buttons ---------- */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@layer components {
+  .glow-ring {
+    position: relative;
+    animation: glow-pulse 3.6s ease-in-out infinite;
+  }
+  .glow-ring::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    padding: 3px;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 1;
+    background: conic-gradient(from var(--glow-angle), transparent 0deg 200deg, #00CD92 250deg, #BEFFB0 305deg, #6EE827 340deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: glow-spin 3.6s linear infinite;
+  }
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(110 232 39 / 0), 0 0 18px -6px rgb(110 232 39 / 0.35); }
+    50% { box-shadow: 0 0 0 1px rgb(190 255 176 / 0.25), 0 0 34px -4px rgb(110 232 39 / 0.6); }
+  }
+  @keyframes glow-spin { to { --glow-angle: 360deg; } }
+}
+
+/* ---------- Creatives marquee ---------- */
+@layer components {
+  .marquee-reverse { animation: marquee 46s linear infinite reverse; }
+  .marquee-slow { animation: marquee 52s linear infinite; }
+  .marquee-pause:hover .marquee-slow,
+  .marquee-pause:hover .marquee-reverse { animation-play-state: paused; }
+  .fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/* ---------- Mascot (Groby) ---------- */
+@layer components {
+  .dino * { transform-box: view-box; }
+  .dino-float { animation: dino-float 4.2s ease-in-out infinite; }
+  .dino-shadow { transform-origin: 208px 394px; animation: dino-shadow 4.2s ease-in-out infinite; }
+  .dino-tail { transform-origin: 128px 286px; animation: dino-tail 3.2s ease-in-out infinite; }
+  .dino-plates { animation: dino-glow 3.4s ease-in-out infinite; }
+  .dino-antenna { transform-origin: 256px 38px; animation: dino-antenna 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px #6EE827); }
+  .dino-blink { transform-origin: 277px 137px; animation: dino-blink 5.5s ease-in-out infinite; }
+  .dino-wave { transform-origin: 287px 254px; animation: dino-wave 2.2s ease-in-out 0.9s 2 both, dino-sway 5s ease-in-out 5.4s infinite; }
+  .dino-bar { transform-origin: center bottom; transform-box: fill-box; }
+  .dino-bar.b1 { animation: dino-bar 2.6s ease-in-out infinite; }
+  .dino-bar.b2 { animation: dino-bar 2.6s ease-in-out 0.3s infinite; }
+  .dino-bar.b3 { animation: dino-bar 2.6s ease-in-out 0.6s infinite; }
+  .dino-bar.b4 { animation: dino-bar 2.6s ease-in-out 0.9s infinite; }
+
+  @keyframes dino-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes dino-shadow { 0%, 100% { transform: scaleX(1); opacity: 0.45; } 50% { transform: scaleX(0.86); opacity: 0.3; } }
+  @keyframes dino-tail { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+  @keyframes dino-glow { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; filter: drop-shadow(0 0 6px rgb(110 232 39 / 0.7)); } }
+  @keyframes dino-antenna { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.18); opacity: 1; } }
+  @keyframes dino-blink { 0%, 44%, 50%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.08); } }
+  @keyframes dino-wave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(14deg); } }
+  @keyframes dino-sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+  @keyframes dino-bar { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2.4); } }
+
+  .bubble-in { animation: bubble-in 600ms cubic-bezier(0.23, 1, 0.32, 1) 1.2s both; }
+  @keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calm-blob, .calm-dots, .glow-ring, .glow-ring::before,
+  .marquee-reverse, .marquee-slow,
+  .dino-float, .dino-shadow, .dino-tail, .dino-plates, .dino-antenna, .dino-blink, .dino-wave, .dino-bar, .bubble-in {
+    animation: none !important;
+  }
+}

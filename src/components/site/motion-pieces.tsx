@@ -44,7 +44,7 @@ export function FloatingCta({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} por WhatsApp`}
-      className="press fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-50 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-lime px-6 py-3 font-medium text-[#141414] shadow-[0_10px_40px_-8px_rgba(110,232,39,0.55)] hover:bg-pale focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:left-auto sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
+      className="press glow-ring fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 right-4 z-50 inline-flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-lime px-6 py-3 font-medium text-[#141414] shadow-[0_10px_40px_-8px_rgba(110,232,39,0.55)] hover:bg-pale focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime sm:left-auto sm:right-6 sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))]"
       initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(24px)" }}
       animate={reduce ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px)" }}
       transition={{ duration: 0.5, delay: reduce ? 0 : 1.4, ease: EASE_OUT }}
