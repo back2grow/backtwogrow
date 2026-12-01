@@ -357,66 +357,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* WHY B2G */}
-        <section className={SEC}>
-          <SectionHead
-            eyebrow="Por qué BACK2GROW"
-            title={<>No somos otra agencia más. <span className="text-muted-foreground">Compara y decide.</span></>}
-          />
-          <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
-            <Reveal className="h-full">
-              <article className="h-full rounded-[28px] border border-white/5 bg-[#151515] p-6 sm:p-8">
-                <header className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
-                    <X className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="text-xl font-medium text-muted-foreground">Agencia tradicional</h3>
-                </header>
-                <dl className="mt-6 divide-y divide-white/5">
-                  {DIFFERENCE.map((d) => (
-                    <div key={d.label} className="py-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground/60">{d.label}</dt>
-                      <dd className="mt-1.5 flex gap-2.5 text-muted-foreground">
-                        <X className="mt-1 size-4 shrink-0 text-[#F0705A]/80" aria-hidden />
-                        <span>{d.them}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            </Reveal>
-
-            <span
-              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#141414] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
-              aria-hidden
-            >
-              VS
-            </span>
-
-            <Reveal delay={0.08} className="h-full">
-              <article className="glow-ring h-full rounded-[28px] bg-[#1b2414] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
-                <header className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
-                    <Check className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="text-xl font-medium text-lime">BACK2GROW</h3>
-                </header>
-                <dl className="mt-6 divide-y divide-lime/15">
-                  {DIFFERENCE.map((d) => (
-                    <div key={d.label} className="py-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime/70">{d.label}</dt>
-                      <dd className="mt-1.5 flex gap-2.5 text-foreground sm:text-lg">
-                        <Check className="mt-1 size-4 shrink-0 text-lime" aria-hidden />
-                        <span className="font-medium">{d.us}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            </Reveal>
-          </div>
-        </section>
-
         {/* PLANS */}
         <section id="planes" className={SEC}>
           <SectionHead center eyebrow="Planes" title="Elige cómo quieres crecer." sub="Te damos la propuesta con cifras en el diagnóstico." />
@@ -492,6 +432,66 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
+        </section>
+
+        {/* WHY B2G */}
+        <section className={SEC}>
+          <SectionHead
+            eyebrow="Por qué BACK2GROW"
+            title={<>No somos otra agencia más. <span className="text-muted-foreground">Compara y decide.</span></>}
+          />
+          <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
+            <Reveal className="h-full">
+              <article className="h-full rounded-[28px] border border-white/5 bg-[#151515] p-6 sm:p-8">
+                <header className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
+                    <X className="size-5" aria-hidden />
+                  </span>
+                  <h3 className="text-xl font-medium text-muted-foreground">Agencia tradicional</h3>
+                </header>
+                <dl className="mt-6 divide-y divide-white/5">
+                  {DIFFERENCE.map((d) => (
+                    <div key={d.label} className="py-4">
+                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground/60">{d.label}</dt>
+                      <dd className="mt-1.5 flex gap-2.5 text-muted-foreground">
+                        <X className="mt-1 size-4 shrink-0 text-[#F0705A]/80" aria-hidden />
+                        <span>{d.them}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </Reveal>
+
+            <span
+              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#141414] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
+              aria-hidden
+            >
+              VS
+            </span>
+
+            <Reveal delay={0.08} className="h-full">
+              <article className="glow-ring h-full rounded-[28px] bg-[#1b2414] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
+                <header className="flex items-center gap-3">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
+                    <Check className="size-5" aria-hidden />
+                  </span>
+                  <h3 className="text-xl font-medium text-lime">BACK2GROW</h3>
+                </header>
+                <dl className="mt-6 divide-y divide-lime/15">
+                  {DIFFERENCE.map((d) => (
+                    <div key={d.label} className="py-4">
+                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime/70">{d.label}</dt>
+                      <dd className="mt-1.5 flex gap-2.5 text-foreground sm:text-lg">
+                        <Check className="mt-1 size-4 shrink-0 text-lime" aria-hidden />
+                        <span className="font-medium">{d.us}</span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            </Reveal>
+          </div>
         </section>
 
         {/* FINAL CTA */}
