@@ -227,7 +227,7 @@ const SEC = "mx-auto max-w-[1400px] px-6 pb-24 sm:px-10 sm:pb-32 lg:px-14";
 export default function Home() {
   return (
     <>
-      <Header logo={<Wordmark className="block w-[104px] sm:w-[120px] [&_svg]:h-auto [&_svg]:w-full" />} />
+      <Header logo={<Wordmark className="block w-[104px] sm:w-[120px]" />} />
 
       <main id="inicio">
         {/* HERO */}
@@ -280,7 +280,7 @@ export default function Home() {
                   <li key={big} className="flex items-baseline gap-3 whitespace-nowrap">
                     <span className="font-display text-2xl font-bold text-lime">{big}</span>
                     <span className="text-muted-foreground">{small}</span>
-                    <Isotype className="ml-9 block w-4 text-foreground/20 [&_svg]:h-auto [&_svg]:w-full" />
+                    <Isotype className="ml-9 block w-4 text-foreground/20" />
                   </li>
                 ))}
               </ul>
@@ -586,7 +586,7 @@ function SiteFooter() {
       <div className="mx-auto w-full max-w-[1400px] px-6 pb-32 pt-16 sm:px-10 sm:pb-28 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
           <div>
-            <Wordmark className="block w-40 text-foreground [&_svg]:h-auto [&_svg]:w-full" />
+            <Wordmark className="block w-40 text-foreground" />
             <p className="mt-5 max-w-xs text-lg leading-snug text-foreground">Publicidad que mueve negocios.</p>
             <p className="mt-3 max-w-xs text-muted-foreground">
               Agencia de publicidad digital y estrategia en Colombia. Usamos herramientas de IA. Ganamos cuando tú vendes.

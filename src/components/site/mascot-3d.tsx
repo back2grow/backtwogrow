@@ -33,7 +33,21 @@ export function Mascot3D({ className = "" }: { className?: string }) {
     let disposed = false;
     let cleanup = () => {};
 
+    // Don't compete with the first paint: wait for the page to finish loading and the
+    // main thread to go idle, then pull in three.js. A still poster covers the gap.
+    const whenIdle = () =>
+      new Promise<void>((resolve) => {
+        const idle = () =>
+          "requestIdleCallback" in window
+            ? (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback(() => resolve(), { timeout: 1500 })
+            : setTimeout(resolve, 300);
+        if (document.readyState === "complete") idle();
+        else window.addEventListener("load", () => idle(), { once: true });
+      });
+
     (async () => {
+      await whenIdle();
+      if (disposed) return;
       let THREE: T;
       try {
         THREE = await import("three");
@@ -52,7 +66,10 @@ export function Mascot3D({ className = "" }: { className?: string }) {
       }
 
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      // Lighter rendering on modest phones/laptops
+      const nav = navigator as Navigator & { deviceMemory?: number };
+      const lowEnd = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 4;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowEnd ? 1.25 : 2));
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -60,6 +77,8 @@ export function Mascot3D({ className = "" }: { className?: string }) {
       renderer.domElement.style.width = "100%";
       renderer.domElement.style.height = "100%";
       renderer.domElement.style.display = "block";
+      renderer.domElement.style.position = "absolute";
+      renderer.domElement.style.inset = "0";
       host.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
@@ -812,11 +831,22 @@ export function Mascot3D({ className = "" }: { className?: string }) {
   return (
     <div
       ref={hostRef}
-      className={`relative aspect-[1/1.08] w-full transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-        ready ? "opacity-100" : "translate-y-2 opacity-0"
+      className={`relative aspect-[1/1.08] w-full [&>canvas]:transition-opacity [&>canvas]:duration-500 ${
+        ready ? "[&>canvas]:opacity-100" : "[&>canvas]:opacity-0"
       } ${className}`}
       role="img"
       aria-label="Groby, la mascota de BACK2GROW: un robot dinosaurio que saluda y te sigue con la mirada"
-    />
+    >
+      {/* Instant still of Groby while the 3D engine loads in the background */}
+      <img
+        src="/brand/groby-poster.webp"
+        alt=""
+        width={520}
+        height={562}
+        fetchPriority="high"
+        decoding="async"
+        className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${ready ? "opacity-0" : "opacity-100"}`}
+      />
+    </div>
   );
 }

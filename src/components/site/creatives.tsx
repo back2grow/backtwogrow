@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Check, Star } from "lucide-react";
 
 /**
  * "Creativos que venden" — ad mock-ups in the style of high-converting social ads:
@@ -135,7 +134,7 @@ function AdCard({ c }: { c: Creative }) {
         <ul className="mt-2.5 flex flex-wrap gap-1.5">
           {c.chips.map((chip) => (
             <li key={chip} className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">
-              <Check className="size-3 text-lime" aria-hidden />
+              <span className="text-[10px] font-bold text-lime" aria-hidden>✓</span>
               {chip}
             </li>
           ))}
@@ -155,10 +154,8 @@ function AdCard({ c }: { c: Creative }) {
 
       {/* rating */}
       <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 p-3 text-white">
-        <span className="flex gap-0.5 text-[#FFC83D]" aria-label="5 de 5 estrellas">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} className="size-3.5 fill-current" aria-hidden />
-          ))}
+        <span className="text-[15px] leading-none tracking-[0.12em] text-[#FFC83D]" role="img" aria-label="5 de 5 estrellas">
+          ★★★★★
         </span>
         <span className="text-[11px] text-white/85">{c.proof}</span>
       </figcaption>

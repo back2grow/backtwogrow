@@ -1,32 +1,29 @@
-/* Paths extracted from the Back2grow brand manual (2024). Fill follows currentColor. */
-import { readFileSync } from "node:fs";
-import path from "node:path";
+/*
+ * Brand marks from the Back2grow manual (2024), served as cached SVG files and
+ * painted with CSS masks so they still follow `currentColor` (text-* classes)
+ * without inlining the long vector paths into every page's HTML.
+ */
+type Props = { className?: string };
 
-function inline(file: string) {
-  const svg = readFileSync(path.join(process.cwd(), "public/brand", file), "utf8");
-  return svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ');
-}
+const base = "inline-block bg-current [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain]";
 
-const WORDMARK = inline("logo-wordmark.svg");
-const ISOTYPE = inline("logo-isotype.svg");
-
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className = "" }: Props) {
   return (
     <span
-      className={className}
       role="img"
       aria-label="Back2grow"
-      dangerouslySetInnerHTML={{ __html: WORDMARK }}
+      className={`${base} aspect-[461/202] ${className}`}
+      style={{ maskImage: "url(/brand/logo-wordmark.svg)", WebkitMaskImage: "url(/brand/logo-wordmark.svg)" }}
     />
   );
 }
 
-export function Isotype({ className }: { className?: string }) {
+export function Isotype({ className = "" }: Props) {
   return (
     <span
-      className={className}
       aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: ISOTYPE }}
+      className={`${base} aspect-square ${className}`}
+      style={{ maskImage: "url(/brand/logo-isotype.svg)", WebkitMaskImage: "url(/brand/logo-isotype.svg)" }}
     />
   );
 }
