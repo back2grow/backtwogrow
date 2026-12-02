@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Remotion source for the promo reels (not part of the site build):
+    "video/**",
   ]),
 ]);
 

@@ -123,7 +123,7 @@ const DIFFERENCE: { label: string; them: string; us: string }[] = [
 
 const FOR_YOU = [
   { text: "Tu producto o servicio ya se vende.", Icon: ShoppingBag },
-  { text: "Puedes invertir desde $1.000.000 al mes en pauta.", Icon: Wallet },
+  { text: "Cuentas con un presupuesto mensual para invertir en publicidad.", Icon: Wallet },
   { text: "Tu margen bruto es de 30% o más.", Icon: TrendingUp },
   { text: "Respondes a tus clientes en menos de 1 hora.", Icon: Clock },
   { text: "Registras tus ventas en un CRM o en WhatsApp Business.", Icon: ClipboardList },
