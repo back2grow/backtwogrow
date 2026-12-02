@@ -111,6 +111,30 @@ const PLANS: Plan[] = [
   },
 ];
 
+const PAINS = [
+  {
+    big: "+10h",
+    label: "A la semana aprendiendo plataformas",
+    title: "Tus campañas no despegan",
+    text: "Meta Ads, Google Ads, TikTok Ads… cada una tiene su propia lógica. Configuras, pruebas, te equivocas y vuelves a empezar. Mientras tanto, tu negocio te necesita.",
+    gradient: "from-lime to-pale",
+  },
+  {
+    big: "$1M+",
+    label: "Al mes en pauta sin rumbo",
+    title: "Inviertes y no vendes",
+    text: "Pagas pauta, recibes likes y seguidores, pero no sabes qué anuncio te trae clientes. O pagas una agencia que tarda semanas en lanzar y te reporta alcance, no ventas.",
+    gradient: "from-pale via-lime to-mint",
+  },
+  {
+    big: "0",
+    label: "Pruebas antes de invertir",
+    title: "No sabes qué poner en tus creativos",
+    text: "Publicas lo que crees que va a funcionar, sin probar mensajes, públicos ni imágenes. Sin datos de tu industria. Adivinando a ciegas con tu propio dinero.",
+    gradient: "from-mint to-lime",
+  },
+];
+
 const DIFFERENCE: { label: string; them: string; us: string }[] = [
   { label: "Antes de cobrarte", them: "Te venden un paquete sin conocer tu negocio.", us: "Diagnóstico de 20 minutos, sin costo." },
   { label: "La propuesta", them: "Planes genéricos, iguales para todos.", us: "Propuesta y alcance por escrito, hechos para ti." },
@@ -290,16 +314,39 @@ export default function Home() {
 
         {/* PROBLEM */}
         <section aria-labelledby="problema" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 sm:py-32 lg:px-14">
-          <SectionHead id="problema" eyebrow="El problema" title={<>Pagas pauta. Recibes likes. <span className="text-muted-foreground">¿Y las ventas?</span></>} />
-          <Reveal className="rounded-[28px] border border-lime/30 bg-lime/[0.06] p-7 shadow-[0_24px_80px_-32px_rgba(110,232,39,0.45)] sm:p-12">
-            <p className="max-w-4xl text-[clamp(1.5rem,3vw,2.5rem)] font-medium leading-[1.15] tracking-[-0.02em]">
-              Publicas, inviertes, te esfuerzas… y sientes que <span className="text-lime">nadie ve tu marca.</span>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 id="problema" className="text-[clamp(2.4rem,6vw,4.5rem)] font-light leading-[1.02] tracking-[-0.035em] text-foreground">
+              Hacerlo solo te sale <span className="text-lime">lento y caro</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
+              <span className="text-foreground">Tú quieres vender.</span>{" "}
+              <span className="text-muted-foreground">No aprender marketing, no pagar agencias que no entienden tu negocio,</span>{" "}
+              <span className="text-foreground">no vivir dentro del Administrador de Anuncios.</span>
             </p>
-            <p className="mt-5 max-w-2xl text-lg text-foreground/80">
-              Tu producto es bueno. Solo falta que le llegue a la gente que sí te compraría.
+          </Reveal>
+
+          <ol className="mx-auto mt-16 max-w-2xl divide-y divide-white/[0.07] sm:mt-24">
+            {PAINS.map((p, i) => (
+              <Reveal as="li" key={p.title} delay={i * 0.06} className="py-12 first:pt-0 last:pb-0">
+                <p className={`bg-gradient-to-r ${p.gradient} bg-clip-text font-display text-[clamp(4rem,12vw,6.5rem)] font-light leading-none tracking-[-0.04em] text-transparent`}>
+                  {p.big}
+                </p>
+                <p className="mt-3 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground/70">{p.label}</p>
+                <h3 className="mt-8 text-2xl font-medium tracking-tight text-foreground">{p.title}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.text}</p>
+              </Reveal>
+            ))}
+          </ol>
+
+          <Reveal className="mx-auto mt-20 flex max-w-2xl flex-col items-center text-center">
+            <span className="h-28 w-px bg-gradient-to-b from-transparent via-lime to-transparent shadow-[0_0_24px_2px_rgba(110,232,39,0.55)]" aria-hidden />
+            <p className="mt-10 text-[clamp(1.35rem,3vw,1.9rem)] leading-snug text-foreground/90">
+              ¿Y si un <span className="text-lime">equipo experto</span> creara, publicara y optimizara tus anuncios en{" "}
+              <span className="text-foreground">Meta Ads</span>, <span className="text-foreground">Google Ads</span> y{" "}
+              <span className="text-foreground">TikTok Ads</span> <span className="text-mint">mientras tú atiendes tu negocio</span>?
             </p>
             <a href="#metodo" className="press mt-8 inline-flex min-h-12 items-center rounded-full border border-lime/60 px-6 font-medium text-lime hover:bg-lime/10">
-              Ver cómo lo resolvemos
+              Ver cómo lo hacemos
             </a>
           </Reveal>
         </section>

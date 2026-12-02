@@ -12,7 +12,7 @@ const redHat = Red_Hat_Display({
   variable: "--font-red-hat",
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "700", "900"],
+  weight: ["300", "500", "700", "900"],
 });
 
 const title = "BACK2GROW · Publicidad que mueve negocios";
