@@ -304,7 +304,18 @@
   @keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
 }
 
+/* Big speech bubbles in "El problema": slow float, offset so they breathe out of sync */
+@layer components {
+  .big-bubble { animation: big-bubble-float 6s ease-in-out infinite; will-change: transform; }
+  .big-bubble.b2 { animation-delay: -3s; }
+  @keyframes big-bubble-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(-0.4deg); }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .big-bubble,
   .blur-blob, .calm-blob, .calm-dots, .glow-ring, .glow-ring::before,
   .marquee-reverse, .marquee-slow,
   .dino-float, .dino-shadow, .dino-tail, .dino-plates, .dino-antenna, .dino-blink, .dino-wave, .dino-bar, .bubble-in {
