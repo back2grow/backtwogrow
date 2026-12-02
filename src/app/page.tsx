@@ -338,6 +338,42 @@ export default function Home() {
             ))}
           </ol>
 
+          {/* Two big animated speech bubbles: the real problem, then what we do */}
+          <div className="mx-auto mt-20 flex max-w-3xl flex-col gap-8 sm:mt-28">
+            <Reveal className="sm:mr-16">
+              <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#1b2414] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">El verdadero problema</p>
+                <p className="mt-4 text-[clamp(1.2rem,2.4vw,1.5rem)] leading-snug text-muted-foreground">
+                  No es Meta. Ni tu presupuesto. Ni tu producto…
+                </p>
+                <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.02em] text-foreground">
+                  Es que tienes <span className="text-lime">uno o dos anuncios</span> cargando con todo tu negocio.
+                </p>
+                <p className="mt-4 text-lg text-foreground/75">Cuando ese anuncio se cansa, tus ventas se caen con él.</p>
+                <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#1b2414]" aria-hidden />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.12} className="sm:ml-16">
+              <div className="big-bubble b2 relative rounded-[32px] rounded-br-md border border-white/10 bg-[#1d1d1d] p-7 shadow-[0_30px_80px_-40px_rgba(0,205,146,0.5)] sm:p-10">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-mint">Lo que hacemos</p>
+                <p className="mt-4 text-[clamp(1.35rem,2.8vw,1.8rem)] font-medium leading-[1.2] tracking-[-0.02em] text-foreground">
+                  Ponemos <span className="text-mint">varios anuncios a vender al mismo tiempo.</span>
+                </p>
+                <p className="mt-3 text-lg text-foreground/75">
+                  No te grabas, no escribes guiones, no editas nada. Nuestro equipo se encarga de todo.
+                </p>
+                <div className="mt-6 rounded-2xl border border-mint/25 bg-mint/[0.06] p-4 sm:p-5">
+                  <p className="font-medium text-foreground">¿Y qué es volumen de anuncios?</p>
+                  <p className="mt-1.5 text-foreground/75">
+                    Muchos anuncios activos a la vez, probando mensajes y públicos, para que tu presupuesto se quede con los que sí venden.
+                  </p>
+                </div>
+                <span className="absolute -bottom-3 right-8 size-6 rotate-45 rounded-sm border-b border-r border-white/10 bg-[#1d1d1d]" aria-hidden />
+              </div>
+            </Reveal>
+          </div>
+
           <Reveal className="mx-auto mt-20 flex max-w-2xl flex-col items-center text-center">
             <span className="h-28 w-px bg-gradient-to-b from-transparent via-lime to-transparent shadow-[0_0_24px_2px_rgba(110,232,39,0.55)]" aria-hidden />
             <p className="mt-10 text-[clamp(1.35rem,3vw,1.9rem)] leading-snug text-foreground/90">
