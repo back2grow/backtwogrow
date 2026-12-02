@@ -111,30 +111,6 @@ const PLANS: Plan[] = [
   },
 ];
 
-const PAINS = [
-  {
-    big: "+10h",
-    label: "A la semana aprendiendo plataformas",
-    title: "Tus campañas no despegan",
-    text: "Meta Ads, Google Ads, TikTok Ads… cada una tiene su propia lógica. Configuras, pruebas, te equivocas y vuelves a empezar. Mientras tanto, tu negocio te necesita.",
-    gradient: "from-lime to-pale",
-  },
-  {
-    big: "$1M+",
-    label: "Al mes en pauta sin rumbo",
-    title: "Inviertes y no vendes",
-    text: "Pagas pauta, recibes likes y seguidores, pero no sabes qué anuncio te trae clientes. O pagas una agencia que tarda semanas en lanzar y te reporta alcance, no ventas.",
-    gradient: "from-pale via-lime to-mint",
-  },
-  {
-    big: "0",
-    label: "Pruebas antes de invertir",
-    title: "No sabes qué poner en tus creativos",
-    text: "Publicas lo que crees que va a funcionar, sin probar mensajes, públicos ni imágenes. Sin datos de tu industria. Adivinando a ciegas con tu propio dinero.",
-    gradient: "from-mint to-lime",
-  },
-];
-
 const DIFFERENCE: { label: string; them: string; us: string }[] = [
   { label: "Antes de cobrarte", them: "Te venden un paquete sin conocer tu negocio.", us: "Diagnóstico de 20 minutos, sin costo." },
   { label: "La propuesta", them: "Planes genéricos, iguales para todos.", us: "Propuesta y alcance por escrito, hechos para ti." },
@@ -314,32 +290,10 @@ export default function Home() {
 
         {/* PROBLEM */}
         <section aria-labelledby="problema" className="mx-auto max-w-[1400px] px-6 py-24 sm:px-10 sm:py-32 lg:px-14">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <h2 id="problema" className="text-[clamp(2.4rem,6vw,4.5rem)] font-light leading-[1.02] tracking-[-0.035em] text-foreground">
-              Hacerlo solo te sale <span className="text-lime">lento y caro</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed sm:text-xl">
-              <span className="text-foreground">Tú quieres vender.</span>{" "}
-              <span className="text-muted-foreground">No aprender marketing, no pagar agencias que no entienden tu negocio,</span>{" "}
-              <span className="text-foreground">no vivir dentro del Administrador de Anuncios.</span>
-            </p>
-          </Reveal>
-
-          <ol className="mx-auto mt-16 max-w-2xl divide-y divide-white/[0.07] sm:mt-24">
-            {PAINS.map((p, i) => (
-              <Reveal as="li" key={p.title} delay={i * 0.06} className="py-12 first:pt-0 last:pb-0">
-                <p className={`bg-gradient-to-r ${p.gradient} bg-clip-text font-display text-[clamp(4rem,12vw,6.5rem)] font-light leading-none tracking-[-0.04em] text-transparent`}>
-                  {p.big}
-                </p>
-                <p className="mt-3 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground/70">{p.label}</p>
-                <h3 className="mt-8 text-2xl font-medium tracking-tight text-foreground">{p.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{p.text}</p>
-              </Reveal>
-            ))}
-          </ol>
+          <h2 id="problema" className="sr-only">El problema</h2>
 
           {/* Two big animated speech bubbles: the real problem, then what we do */}
-          <div className="mx-auto mt-20 flex max-w-3xl flex-col gap-8 sm:mt-28">
+          <div className="mx-auto flex max-w-3xl flex-col gap-8">
             <Reveal className="sm:mr-16">
               <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#1b2414] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">El verdadero problema</p>
