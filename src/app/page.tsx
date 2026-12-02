@@ -246,7 +246,7 @@ export default function Home() {
 
               <div className="relative mx-auto mt-4 w-full max-w-[210px] pt-16 sm:max-w-[240px] sm:pt-0 lg:max-w-[260px]">
                 <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
-                  ¡Hola! Montamos anuncios a las redes sociales.
+                  Hola, nos encargamos de tus anuncios en redes sociales.
                 </p>
                 <Mascot3D />
               </div>
