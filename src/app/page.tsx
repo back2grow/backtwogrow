@@ -20,6 +20,7 @@ import { FloatingCta, HeroHeadline } from "@/components/site/motion-pieces";
 import { Mascot3D } from "@/components/site/mascot-3d";
 import { DotField } from "@/components/site/dot-field";
 import { CreativesMarquee } from "@/components/site/creatives";
+import { ToolsMarquee } from "@/components/site/tools";
 import { WA } from "@/lib/site";
 
 /* ---------- content ---------- */
@@ -392,6 +393,22 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
+        </section>
+
+        {/* TOOLS */}
+        <section id="herramientas" aria-labelledby="herramientas-title" className="pb-24 sm:pb-32">
+          <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
+            <SectionHead
+              id="herramientas-title"
+              eyebrow="Herramientas"
+              title="Las herramientas con las que trabajamos."
+              sub="Detrás de cada plataforma hay un equipo real, todos los días."
+            />
+          </div>
+          <ToolsMarquee />
+          <p className="mx-auto mt-6 max-w-[1400px] px-6 text-sm text-muted-foreground/70 sm:px-10 lg:px-14">
+            Imágenes ilustrativas creadas con IA. Los nombres de las plataformas pertenecen a sus respectivos dueños.
+          </p>
         </section>
 
         {/* PLANS */}
