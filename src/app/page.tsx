@@ -101,6 +101,7 @@ const PLANS: Plan[] = [
       "Diagnóstico del negocio",
       "Investigación de mercado",
       "50 creativos con IA al mes",
+      "1 Producción Audiovisual Profesional por mes",
       "30 campañas activas",
       "Gestión y optimización de campañas",
       "Herramientas de IA ampliadas",
