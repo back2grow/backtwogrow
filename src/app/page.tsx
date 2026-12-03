@@ -100,7 +100,6 @@ const PLANS: Plan[] = [
       "Anuncios en 3 plataformas: Meta Ads, Google Ads, TikTok Ads",
       "Diagnóstico del negocio",
       "Investigación de mercado",
-      "Estrategia y selección de canales",
       "50 creativos con IA al mes",
       "30 campañas activas",
       "Gestión y optimización de campañas",
