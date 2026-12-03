@@ -20,11 +20,14 @@ const description =
   "Agencia de publicidad digital y estrategia en Colombia que usa herramientas de IA. Un modelo en el que nuestro ingreso crece cuando crecen tus ventas, con ventas medidas venta por venta. Agenda tu diagnóstico de 20 minutos.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://backtwogrow.com"),
   title,
   description,
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
+    url: "https://backtwogrow.com",
     locale: "es_CO",
     type: "website",
     siteName: "BACK2GROW",
