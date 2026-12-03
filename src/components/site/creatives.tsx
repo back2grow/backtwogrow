@@ -116,24 +116,24 @@ const ROW_B: Creative[] = [
 
 function AdCard({ c }: { c: Creative }) {
   return (
-    <figure className="relative aspect-[4/5] w-[240px] shrink-0 overflow-hidden rounded-[22px] bg-[#222] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[280px]">
-      <Image src={c.img} alt={c.alt} fill sizes="(min-width: 640px) 280px, 240px" className="object-cover" />
+    <figure className="relative aspect-[4/5] w-[190px] shrink-0 overflow-hidden rounded-[18px] bg-[#222] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[220px]">
+      <Image src={c.img} alt={c.alt} fill sizes="(min-width: 640px) 220px, 190px" className="object-cover" />
 
       {/* legibility gradients */}
       <div className="absolute inset-x-0 top-0 h-[55%] bg-gradient-to-b from-black/70 via-black/30 to-transparent" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/75 via-black/35 to-transparent" aria-hidden />
 
       {/* headline + benefits */}
-      <div className="absolute inset-x-0 top-0 p-4">
-        <span className="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-white/90 backdrop-blur">
+      <div className="absolute inset-x-0 top-0 p-3">
+        <span className="inline-block rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-white/90 backdrop-blur">
           {c.niche}
         </span>
-        <p className="mt-2 text-[1.35rem] font-semibold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
+        <p className="mt-1.5 text-[1.05rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
           {c.headline}
         </p>
-        <ul className="mt-2.5 flex flex-wrap gap-1.5">
+        <ul className="mt-2 flex flex-wrap gap-1">
           {c.chips.map((chip) => (
-            <li key={chip} className="flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">
+            <li key={chip} className="flex items-center gap-1 rounded-full bg-black/35 px-1.5 py-0.5 text-[9.5px] text-white backdrop-blur-sm">
               <span className="text-[10px] font-bold text-lime" aria-hidden>✓</span>
               {chip}
             </li>
@@ -142,32 +142,34 @@ function AdCard({ c }: { c: Creative }) {
       </div>
 
       {/* review bubble */}
-      <div className="absolute bottom-[3.6rem] left-3 right-8 rounded-2xl rounded-bl-sm bg-white/95 px-3 py-2 text-[#141414] shadow-lg">
+      <div className="absolute bottom-[3rem] left-2.5 right-6 rounded-xl rounded-bl-sm bg-white/95 px-2.5 py-1.5 text-[#141414] shadow-lg">
         <p className="flex items-center gap-1.5 text-[10px] font-semibold text-[#141414]/60">
           <span className="flex size-4 items-center justify-center rounded-full bg-lime text-[9px] font-bold text-[#141414]" aria-hidden>
             {c.review.name[0]}
           </span>
           {c.review.name}
         </p>
-        <p className="mt-0.5 text-[12px] leading-snug">“{c.review.text}”</p>
+        <p className="mt-0.5 text-[10.5px] leading-snug">“{c.review.text}”</p>
       </div>
 
       {/* rating */}
-      <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 p-3 text-white">
-        <span className="text-[15px] leading-none tracking-[0.12em] text-[#FFC83D]" role="img" aria-label="5 de 5 estrellas">
+      <figcaption className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 p-2.5 text-white">
+        <span className="text-[13px] leading-none tracking-[0.12em] text-[#FFC83D]" role="img" aria-label="5 de 5 estrellas">
           ★★★★★
         </span>
-        <span className="text-[11px] text-white/85">{c.proof}</span>
+        <span className="text-[10px] text-white/85">{c.proof}</span>
       </figcaption>
     </figure>
   );
 }
 
 function Row({ items, reverse }: { items: Creative[]; reverse?: boolean }) {
-  const loop = [...items, ...items];
+  // Repeat short lists so one half of the track is always wider than a large screen
+  const base = items.length < 7 ? [...items, ...items] : items;
+  const loop = [...base, ...base];
   return (
     <div className="fade-x overflow-hidden py-3">
-      <div className={`flex w-max gap-5 pr-5 ${reverse ? "marquee-reverse" : "marquee-slow"}`}>
+      <div className={`flex w-max gap-4 pr-4 ${reverse ? "marquee-reverse" : "marquee-slow"}`}>
         {loop.map((c, i) => (
           <div key={`${c.img}-${i}`} aria-hidden={i >= items.length}>
             <AdCard c={c} />

@@ -62,33 +62,45 @@ const TOOLS: Tool[] = [
 
 function ToolCard({ t }: { t: Tool }) {
   return (
-    <figure className="relative aspect-square w-[280px] shrink-0 overflow-hidden rounded-[22px] bg-[#111] ring-1 ring-white/10 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)] sm:w-[340px]">
-      <Image src={t.img} alt={t.alt} fill sizes="(min-width: 640px) 340px, 280px" className="object-cover" />
+    <figure className="relative aspect-[4/5] w-[190px] shrink-0 overflow-hidden rounded-[18px] bg-[#111] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.85)] ring-1 ring-white/10 sm:w-[220px]">
+      <Image src={t.img} alt={t.alt} fill sizes="(min-width: 640px) 220px, 190px" className="object-cover" />
       <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-black/90 via-black/55 to-transparent" aria-hidden />
-      <figcaption className="absolute inset-x-0 bottom-0 p-5">
-        <span className="flex items-center gap-2 text-lg font-semibold tracking-tight text-white">
-          <span className="size-2 rounded-full" style={{ background: t.accent, boxShadow: `0 0 12px ${t.accent}` }} aria-hidden />
+      <figcaption className="absolute inset-x-0 bottom-0 p-3">
+        <span className="flex items-center gap-1.5 text-[15px] font-semibold leading-tight tracking-tight text-white">
+          <span className="size-1.5 shrink-0 rounded-full" style={{ background: t.accent, boxShadow: `0 0 10px ${t.accent}` }} aria-hidden />
           {t.name}
         </span>
-        <span className="mt-1 block text-sm leading-snug text-white/75">{t.text}</span>
+        <span className="mt-1 block text-[11px] leading-snug text-white/75">{t.text}</span>
       </figcaption>
     </figure>
   );
 }
 
+function Row({ items, reverse }: { items: Tool[]; reverse?: boolean }) {
+  // Repeat short lists so one half of the track is always wider than a large screen
+  const base = items.length < 7 ? [...items, ...items] : items;
+  const loop = [...base, ...base];
+  return (
+    <div className="fade-x overflow-hidden py-3">
+      <ul className={`flex w-max gap-4 pr-4 ${reverse ? "marquee-reverse" : "marquee-slow"}`}>
+        {loop.map((t, i) => (
+          <li key={`${t.name}-${i}`} aria-hidden={i >= items.length}>
+            <ToolCard t={t} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// Second row starts at a different tool so the two rows never line up
+const ROW_B = [...TOOLS.slice(3), ...TOOLS.slice(0, 3)].reverse();
+
 export function ToolsMarquee() {
-  const loop = [...TOOLS, ...TOOLS];
   return (
     <div className="marquee-pause">
-      <div className="fade-x overflow-hidden py-3">
-        <ul className="marquee-slow flex w-max gap-5 pr-5">
-          {loop.map((t, i) => (
-            <li key={`${t.name}-${i}`} aria-hidden={i >= TOOLS.length}>
-              <ToolCard t={t} />
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Row items={TOOLS} />
+      <Row items={ROW_B} reverse />
     </div>
   );
 }
