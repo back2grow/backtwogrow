@@ -65,6 +65,7 @@ type Plan = {
   cta: string;
   featured?: boolean;
   includes: string[];
+  excludes?: string[];
 };
 
 const PLANS: Plan[] = [
@@ -77,14 +78,15 @@ const PLANS: Plan[] = [
     href: WA.activa,
     cta: "Elige Básico",
     includes: [
-      "15 creativos con IA al mes",
-      "8 campañas publicitarias al mes",
+      "Solo Meta Ads: Facebook e Instagram",
+      "10 creativos con IA al mes",
+      "8 campañas activas",
+      "Trabajamos con el contenido que ya tienes",
       "1 negocio vinculado",
-      "+20 estrategias de alta conversión",
-      "1 plataforma: Meta Ads, Google Ads o TikTok Ads",
       "Optimización semanal",
       "Informe mensual",
     ],
+    excludes: ["Estrategia de negocio", "Investigación de mercado", "Google Ads y TikTok Ads"],
   },
   {
     key: "premium",
@@ -96,13 +98,14 @@ const PLANS: Plan[] = [
     cta: "Elige Premium",
     featured: true,
     includes: [
+      "Las 3 plataformas: Meta Ads, Google Ads y TikTok Ads",
       "Diagnóstico del negocio",
       "Investigación de mercado",
       "Estrategia y selección de canales",
+      "50 creativos con IA en ultra HD al mes",
+      "30 campañas activas",
       "Gestión y optimización de campañas",
       "Herramientas de IA ampliadas",
-      "30 creativos con IA en ultra HD al mes",
-      "30 campañas publicitarias al mes",
       "Hasta 3 negocios vinculados",
       "+30 estrategias avanzadas",
       "Data comparativa para decidir rápido",
@@ -152,7 +155,7 @@ const FAQ = [
   },
   {
     q: "¿Qué plan me conviene?",
-    a: "Si necesitas anuncios bien hechos en una plataforma con un costo fijo accesible, el Plan Básico (Solo Pauta Digital). Si quieres estrategia, investigación de mercado y campañas en varios canales para escalar, el Plan Premium. En el diagnóstico te lo decimos con números.",
+    a: "Si ya tienes contenido y solo necesitas que alguien maneje tus anuncios en Facebook e Instagram, el Plan Básico (Solo Pauta Digital): trabajamos con lo que tienes y sumamos 10 creativos al mes. Si quieres estrategia, investigación de mercado y campañas en Meta, Google y TikTok para escalar, el Plan Premium, con 50 creativos al mes. En el diagnóstico te lo decimos con números.",
   },
   {
     q: "¿Qué pasa en el diagnóstico de 20 minutos?",
@@ -441,6 +444,20 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
+                  {p.excludes && (
+                    <>
+                      <p className="mt-6 text-sm font-medium text-muted-foreground">No incluye:</p>
+                      <ul className="mt-3 grid gap-2.5 text-[15px] text-muted-foreground/70">
+                        {p.excludes.map((f) => (
+                          <li key={f} className="flex gap-2.5">
+                            <X className="mt-0.5 size-4 shrink-0 text-[#F0705A]/70" aria-hidden />
+                            <span className="line-through decoration-white/20">{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-3 text-xs text-lime/80">Incluidos en el Plan Premium.</p>
+                    </>
+                  )}
                   <p className="mt-auto pt-7 text-xs text-muted-foreground/70">La inversión en pauta va aparte.</p>
                 </article>
               </Reveal>
