@@ -57,59 +57,45 @@ const CHANNELS = [
 ];
 
 type Plan = {
-  key: string;
+  key: "basic" | "premium";
   label: string;
   sub: string;
-  pay: string;
   badge?: string;
   href: string;
   cta: string;
   featured?: boolean;
-  includes: string[];
-  excludes?: string[];
 };
 
 const PLANS: Plan[] = [
-  {
-    key: "basic",
-    label: "PLAN BÁSICO",
-    sub: "Solo Pauta Digital",
-    pay: "Fee base accesible",
-    badge: "Para empezar",
-    href: WA.activa,
-    cta: "Elige Básico",
-    includes: [
-      "Anuncios por Meta Ads",
-      "10 creativos con IA al mes",
-      "8 campañas activas",
-      "Trabajamos con el contenido que ya tienes",
-      "Optimización semanal",
-      "Informe mensual",
-    ],
-    excludes: ["Estrategia de negocio", "Google Ads y TikTok Ads"],
-  },
+  { key: "basic", label: "PLAN BÁSICO", sub: "Solo Pauta Digital", badge: "Para empezar", href: WA.activa, cta: "Elige Básico" },
   {
     key: "premium",
     label: "PLAN PREMIUM",
     sub: "Estrategia + Pauta Digital",
-    pay: "Fee base alto",
     badge: "Más completo",
     href: WA.estrategico,
     cta: "Elige Premium",
     featured: true,
-    includes: [
-      "Anuncios en 3 plataformas: Meta Ads, Google Ads, TikTok Ads",
-      "Diagnóstico del negocio",
-      "Investigación de mercado",
-      "50 creativos con IA al mes",
-      "1 Producción Audiovisual Profesional por mes",
-      "30 campañas activas",
-      "Gestión y optimización de campañas",
-      "Herramientas de IA ampliadas",
-      "Estrategia de Marketing",
-      "Acompañamiento 1 a 1 semanal",
-    ],
   },
+];
+
+/* One entry per comparison row: what each plan offers for the same benefit, so the
+   two cards line up row by row. "no" = shown crossed out, null = not part of the plan. */
+type Cell = { text: string; kind?: "no"; note?: string } | null;
+const PLAN_ROWS: { basic: Cell; premium: Cell }[] = [
+  {
+    basic: { text: "Anuncios por Meta Ads", note: "Sin Google Ads ni TikTok Ads" },
+    premium: { text: "Anuncios en 3 plataformas: Meta Ads, Google Ads, TikTok Ads" },
+  },
+  { basic: { text: "10 creativos con IA al mes" }, premium: { text: "50 creativos con IA al mes" } },
+  { basic: { text: "8 campañas activas" }, premium: { text: "30 campañas activas" } },
+  { basic: { text: "Trabajamos con el contenido que ya tienes" }, premium: { text: "1 Producción Audiovisual Profesional por mes" } },
+  { basic: { text: "Optimización semanal" }, premium: { text: "Gestión y optimización de campañas" } },
+  { basic: { text: "Informe mensual" }, premium: { text: "Acompañamiento 1 a 1 semanal" } },
+  { basic: { text: "Estrategia de negocio", kind: "no" }, premium: { text: "Estrategia de Marketing" } },
+  { basic: null, premium: { text: "Diagnóstico del negocio" } },
+  { basic: null, premium: { text: "Investigación de mercado" } },
+  { basic: null, premium: { text: "Herramientas de IA ampliadas" } },
 ];
 
 const DIFFERENCE: { label: string; them: string; us: string }[] = [
@@ -401,8 +387,7 @@ export default function Home() {
             <SectionHead
               id="herramientas-title"
               eyebrow="Herramientas"
-              title="Las herramientas con las que trabajamos."
-              sub="Detrás de cada plataforma hay un equipo real, todos los días."
+              title="Skills"
             />
           </div>
           <ToolsMarquee />
@@ -414,11 +399,12 @@ export default function Home() {
         {/* PLANS */}
         <section id="planes" className={SEC}>
           <SectionHead center eyebrow="Planes" title="Elige cómo quieres crecer." sub="Te damos la propuesta con cifras en el diagnóstico." />
-          <div className="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2 md:items-stretch">
+          {/* Cards share their row tracks (CSS subgrid) so equivalent benefits sit at the same height */}
+          <div className="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2 md:gap-x-5 md:gap-y-0">
             {PLANS.map((p, i) => (
-              <Reveal key={p.key} delay={i * 0.07} className="h-full">
+              <Reveal key={p.key} delay={i * 0.07} className="md:row-span-14 md:grid md:grid-rows-subgrid">
                 <article
-                  className={`group relative flex h-full flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 ${
+                  className={`group relative flex flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 md:row-span-14 md:grid md:grid-rows-subgrid ${
                     p.featured
                       ? "glow-ring bg-[#1b2414] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
                       : "border border-border bg-card hover:border-lime/30"
@@ -434,14 +420,13 @@ export default function Home() {
                       </span>
                     )}
                   </div>
-                  <h3 className="mt-6 text-lg font-medium text-foreground/90">{p.sub}</h3>
-                  <p className={`mt-2 font-display text-[1.75rem] font-bold leading-tight ${p.featured ? "text-lime" : "text-foreground"}`}>{p.pay}</p>
+                  <h3 className={`mt-6 font-display text-2xl font-bold leading-tight ${p.featured ? "text-lime" : "text-foreground"}`}>{p.sub}</h3>
 
                   <a
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`press mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-5 font-medium ${
+                    className={`press mt-6 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full px-5 font-medium md:w-full ${
                       p.featured ? "glow-ring bg-lime text-[#141414] hover:bg-pale" : "border border-lime/50 text-lime hover:bg-lime/10"
                     }`}
                   >
@@ -449,30 +434,36 @@ export default function Home() {
                     <ArrowUpRight className="size-4" aria-hidden />
                   </a>
 
-                  <p className="mt-7 text-sm font-medium text-foreground">Incluye:</p>
-                  <ul className="mt-3 grid gap-2.5 text-[15px] text-foreground/80">
-                    {p.includes.map((f) => (
-                      <li key={f} className="flex gap-2.5">
-                        <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  {p.excludes && (
-                    <>
-                      <p className="mt-6 text-sm font-medium text-muted-foreground">No incluye:</p>
-                      <ul className="mt-3 grid gap-2.5 text-[15px] text-muted-foreground/70">
-                        {p.excludes.map((f) => (
-                          <li key={f} className="flex gap-2.5">
-                            <X className="mt-0.5 size-4 shrink-0 text-[#F0705A]/70" aria-hidden />
-                            <span className="line-through decoration-white/20">{f}</span>
+                  <p className="mt-7 pb-1 text-sm font-medium text-foreground">Incluye:</p>
+                  <ul className="flex flex-col md:row-span-10 md:grid md:grid-rows-subgrid">
+                    {PLAN_ROWS.map((row, r) => {
+                      const cell = row[p.key];
+                      if (!cell)
+                        return (
+                          <li key={r} className="hidden border-t border-white/[0.06] py-2.5 text-[15px] text-muted-foreground/40 md:flex" aria-hidden>
+                            —
                           </li>
-                        ))}
-                      </ul>
-                      <p className="mt-3 text-xs text-lime/80">Incluidos en el Plan Premium.</p>
-                    </>
-                  )}
-                  <p className="mt-auto pt-7 text-xs text-muted-foreground/70">La inversión en pauta va aparte.</p>
+                        );
+                      return (
+                        <li key={r} className="flex gap-2.5 border-t border-white/[0.06] py-2.5 text-[15px]">
+                          {cell.kind === "no" ? (
+                            <X className="mt-0.5 size-4 shrink-0 text-[#F0705A]/70" aria-hidden />
+                          ) : (
+                            <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
+                          )}
+                          <span>
+                            <span className={cell.kind === "no" ? "text-muted-foreground/70 line-through decoration-white/20" : "text-foreground/85"}>
+                              {cell.kind === "no" && <span className="sr-only">No incluye: </span>}
+                              {cell.text}
+                            </span>
+                            {cell.note && (
+                              <span className="mt-0.5 block text-xs text-muted-foreground/70">{cell.note}</span>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </article>
               </Reveal>
             ))}
