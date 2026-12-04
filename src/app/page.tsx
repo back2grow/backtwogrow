@@ -84,18 +84,20 @@ const PLANS: Plan[] = [
 type Cell = { text: string; kind?: "no"; note?: string } | null;
 const PLAN_ROWS: { basic: Cell; premium: Cell }[] = [
   {
-    basic: { text: "Anuncios por Meta Ads", note: "Sin Google Ads ni TikTok Ads" },
+    basic: { text: "Anuncios por Meta Ads", note: "Google Ads y TikTok Ads" },
     premium: { text: "Anuncios en 3 plataformas: Meta Ads, Google Ads, TikTok Ads" },
   },
   { basic: { text: "10 creativos con IA al mes" }, premium: { text: "50 creativos con IA al mes" } },
   { basic: { text: "8 campañas activas" }, premium: { text: "30 campañas activas" } },
-  { basic: { text: "Trabajamos con el contenido que ya tienes" }, premium: { text: "1 Producción Audiovisual Profesional por mes" } },
   { basic: { text: "Optimización semanal" }, premium: { text: "Gestión y optimización de campañas" } },
-  { basic: { text: "Informe mensual" }, premium: { text: "Acompañamiento 1 a 1 semanal" } },
-  { basic: { text: "Estrategia de negocio", kind: "no" }, premium: { text: "Estrategia de Marketing" } },
-  { basic: null, premium: { text: "Diagnóstico del negocio" } },
-  { basic: null, premium: { text: "Investigación de mercado" } },
-  { basic: null, premium: { text: "Herramientas de IA ampliadas" } },
+  { basic: { text: "Producción Audiovisual Profesional", kind: "no" }, premium: { text: "1 Producción Audiovisual Profesional por mes" } },
+  { basic: { text: "Acompañamiento 1 a 1 semanal", kind: "no" }, premium: { text: "Acompañamiento 1 a 1 semanal" } },
+  { basic: { text: "Estrategia de Marketing", kind: "no" }, premium: { text: "Estrategia de Marketing" } },
+  { basic: { text: "Diagnóstico del negocio", kind: "no" }, premium: { text: "Diagnóstico del negocio" } },
+  { basic: { text: "Investigación de mercado", kind: "no" }, premium: { text: "Investigación de mercado" } },
+  { basic: { text: "Herramientas de IA ampliadas", kind: "no" }, premium: { text: "Herramientas de IA ampliadas" } },
+  { basic: { text: "Trabajamos con el contenido que ya tienes" }, premium: null },
+  { basic: { text: "Informe mensual" }, premium: null },
 ];
 
 const DIFFERENCE: { label: string; them: string; us: string }[] = [
@@ -402,9 +404,9 @@ export default function Home() {
           {/* Cards share their row tracks (CSS subgrid) so equivalent benefits sit at the same height */}
           <div className="mx-auto grid max-w-[880px] gap-5 md:grid-cols-2 md:gap-x-5 md:gap-y-0">
             {PLANS.map((p, i) => (
-              <Reveal key={p.key} delay={i * 0.07} className="md:row-span-14 md:grid md:grid-rows-subgrid">
+              <Reveal key={p.key} delay={i * 0.07} className="md:row-span-16 md:grid md:grid-rows-subgrid">
                 <article
-                  className={`group relative flex flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 md:row-span-14 md:grid md:grid-rows-subgrid ${
+                  className={`group relative flex flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 md:row-span-16 md:grid md:grid-rows-subgrid ${
                     p.featured
                       ? "glow-ring bg-[#1b2414] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
                       : "border border-border bg-card hover:border-lime/30"
@@ -435,14 +437,12 @@ export default function Home() {
                   </a>
 
                   <p className="mt-7 pb-1 text-sm font-medium text-foreground">Incluye:</p>
-                  <ul className="flex flex-col md:row-span-10 md:grid md:grid-rows-subgrid">
+                  <ul className="flex flex-col md:row-span-12 md:grid md:grid-rows-subgrid">
                     {PLAN_ROWS.map((row, r) => {
                       const cell = row[p.key];
                       if (!cell)
                         return (
-                          <li key={r} className="hidden border-t border-white/[0.06] py-2.5 text-[15px] text-muted-foreground/40 md:flex" aria-hidden>
-                            —
-                          </li>
+                          <li key={r} className="hidden border-t border-white/[0.06] py-2.5 md:block" aria-hidden />
                         );
                       return (
                         <li key={r} className="flex gap-2.5 border-t border-white/[0.06] py-2.5 text-[15px]">
@@ -457,7 +457,13 @@ export default function Home() {
                               {cell.text}
                             </span>
                             {cell.note && (
-                              <span className="mt-0.5 block text-xs text-muted-foreground/70">{cell.note}</span>
+                              <span className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground/70">
+                                <X className="size-3.5 shrink-0 text-[#F0705A]/70" aria-hidden />
+                                <span className="line-through decoration-white/20">
+                                  <span className="sr-only">No incluye: </span>
+                                  {cell.note}
+                                </span>
+                              </span>
                             )}
                           </span>
                         </li>

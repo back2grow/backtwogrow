@@ -12,7 +12,7 @@ const TOOLS: Tool[] = [
   {
     img: "/herramientas/meta.webp",
     name: "Meta Ads",
-    text: "Campañas en Facebook e Instagram que generan mensajes y ventas.",
+    text: "Campañas en Facebook, Instagram y WhatsApp que generan mensajes y ventas.",
     alt: "Celular mostrando una publicación patrocinada con reacciones de me gusta y comentarios flotando",
     accent: "#4C8DFF",
   },
@@ -54,7 +54,7 @@ const TOOLS: Tool[] = [
   {
     img: "/herramientas/ecommerce.webp",
     name: "Ecommerce",
-    text: "Catálogo, pedidos y métricas de tu tienda en un solo lugar.",
+    text: "Pedidos y métricas de tu tienda en un solo lugar, con la logística de envíos automatizada.",
     alt: "Manos pagando una compra online con el celular y una tarjeta, con un paquete al fondo",
     accent: "#BEFFB0",
   },
