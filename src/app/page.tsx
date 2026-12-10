@@ -652,11 +652,6 @@ function SiteFooter() {
         </div>
 
         <div className="mt-10 grid gap-4 border-t border-border pt-6 text-sm text-muted-foreground lg:grid-cols-[1fr_auto] lg:gap-10">
-          <p className="max-w-3xl">
-            Meta, Facebook, Instagram, Google, TikTok y Pinterest son marcas de sus propietarios. BACK2GROW no está
-            afiliado a estas plataformas ni es respaldado por ellas. Los ejemplos y resultados son ilustrativos y no
-            garantizan resultados para tu negocio.
-          </p>
           <p className="lg:text-right">© 2026 BACK2GROW. Todos los derechos reservados.</p>
         </div>
       </div>
