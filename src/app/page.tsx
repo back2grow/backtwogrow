@@ -329,6 +329,29 @@ export default function Home() {
           </Reveal>
         </section>
 
+        {/* CHANNELS */}
+        <section id="canales" className={SEC}>
+          <SectionHead center eyebrow="Canales" title="Decide dónde te van a ver." sub="Elegimos el canal según dónde está tu cliente." />
+          <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
+            {CHANNELS.map(({ name, where, text, more, Logo }, i) => (
+              <Reveal key={name} delay={i * 0.06}>
+                <article tabIndex={0} className="group relative flex h-full flex-col items-center overflow-hidden rounded-[24px] border border-border bg-card p-6 text-center outline-none transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_24px_60px_-28px_rgba(110,232,39,0.55)] focus-visible:-translate-y-1.5 focus-visible:border-lime/50">
+                  <span className="pointer-events-none absolute -top-16 left-1/2 size-40 -translate-x-1/2 rounded-full bg-lime/0 blur-3xl transition-colors duration-500 group-hover:bg-lime/15 group-focus-visible:bg-lime/15" aria-hidden />
+                  <span className="relative flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:scale-110">
+                    <Logo className="h-6 w-auto" />
+                  </span>
+                  <h3 className="relative mt-5 text-xl font-medium tracking-tight">{name}</h3>
+                  <p className="relative mt-1 text-sm text-lime">{where}</p>
+                  <p className="relative mt-3 text-sm text-foreground/80">{text}</p>
+                  <p className="relative mt-2 text-sm text-muted-foreground opacity-70 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    {more}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* TESTIMONIOS */}
         <section id="testimonios" aria-labelledby="testimonios-title" className="pb-24 sm:pb-32">
           <div className="mx-auto max-w-[1400px] px-6 sm:px-10 lg:px-14">
@@ -357,29 +380,6 @@ export default function Home() {
               </Reveal>
             ))}
           </ol>
-        </section>
-
-        {/* CHANNELS */}
-        <section id="canales" className={SEC}>
-          <SectionHead center eyebrow="Canales" title="Decide dónde te van a ver." sub="Elegimos el canal según dónde está tu cliente." />
-          <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-3">
-            {CHANNELS.map(({ name, where, text, more, Logo }, i) => (
-              <Reveal key={name} delay={i * 0.06}>
-                <article tabIndex={0} className="group relative flex h-full flex-col items-center overflow-hidden rounded-[24px] border border-border bg-card p-6 text-center outline-none transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_24px_60px_-28px_rgba(110,232,39,0.55)] focus-visible:-translate-y-1.5 focus-visible:border-lime/50">
-                  <span className="pointer-events-none absolute -top-16 left-1/2 size-40 -translate-x-1/2 rounded-full bg-lime/0 blur-3xl transition-colors duration-500 group-hover:bg-lime/15 group-focus-visible:bg-lime/15" aria-hidden />
-                  <span className="relative flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:scale-110">
-                    <Logo className="h-6 w-auto" />
-                  </span>
-                  <h3 className="relative mt-5 text-xl font-medium tracking-tight">{name}</h3>
-                  <p className="relative mt-1 text-sm text-lime">{where}</p>
-                  <p className="relative mt-3 text-sm text-foreground/80">{text}</p>
-                  <p className="relative mt-2 text-sm text-muted-foreground opacity-70 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    {more}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-          </div>
         </section>
 
         {/* TOOLS */}
