@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Header } from "@/components/site/header";
+import { PlatformLogos } from "@/components/site/platform-logos";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
@@ -267,7 +268,11 @@ export default function Home() {
                   ["20 min", "de diagnóstico sin costo"],
                 ].map(([big, small]) => (
                   <li key={big} className="flex items-baseline gap-3 whitespace-nowrap">
-                    <span className="font-display text-2xl font-bold text-lime">{big}</span>
+                    {big === "Meta · Google · TikTok" ? (
+                      <PlatformLogos className="self-center text-lime" />
+                    ) : (
+                      <span className="font-display text-2xl font-bold text-lime">{big}</span>
+                    )}
                     <span className="text-muted-foreground">{small}</span>
                     <Isotype className="ml-9 block w-4 text-foreground/20" />
                   </li>
