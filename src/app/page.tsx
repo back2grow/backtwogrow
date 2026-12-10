@@ -242,7 +242,7 @@ export default function Home() {
 
               <Reveal delay={0.45}>
                 <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-foreground/85 sm:text-xl">
-                  Backtwogrow crea campañas completas para Meta Ads, Google Ads y TikTok Ads.
+                  Backtwogrow crea anuncios publicitarios desde Meta Ads, Google Ads y TikTok Ads.
                 </p>
               </Reveal>
               <Reveal delay={0.6}>
