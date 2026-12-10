@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Header } from "@/components/site/header";
-import { PlatformLogos } from "@/components/site/platform-logos";
+import { PlatformLogos, InstagramLogo, FacebookLogo } from "@/components/site/platform-logos";
 import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
@@ -269,7 +269,7 @@ export default function Home() {
                 ].map(([big, small]) => (
                   <li key={big} className="flex items-baseline gap-3 whitespace-nowrap">
                     {big === "Meta · Google · TikTok" ? (
-                      <PlatformLogos className="self-center text-lime" />
+                      <PlatformLogos className="self-center" />
                     ) : (
                       <span className="font-display text-2xl font-bold text-lime">{big}</span>
                     )}
@@ -499,6 +499,33 @@ export default function Home() {
               </div>
             </div>
           </Reveal>
+        </section>
+
+        {/* SOCIAL */}
+        <section id="redes" className={SEC}>
+          <SectionHead eyebrow="Redes sociales" title="Síguenos" sub="Mira lo que hacemos día a día." />
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {[
+              { name: "Instagram", handle: "@backtwogrow", href: "https://www.instagram.com/backtwogrow", Logo: InstagramLogo },
+              { name: "Facebook", handle: "Backtwogrow", href: "https://www.facebook.com/share/14xYCxxHPEe/", Logo: FacebookLogo },
+            ].map(({ name, handle, href, Logo }, i) => (
+              <Reveal as="li" key={name} delay={i * 0.06}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="press group flex items-center gap-5 rounded-[24px] border border-border bg-card p-6 transition-colors duration-300 hover:border-lime/40"
+                >
+                  <Logo className="size-14 shrink-0" />
+                  <span className="flex flex-col">
+                    <span className="text-xl font-medium text-foreground">{name}</span>
+                    <span className="text-muted-foreground">{handle}</span>
+                  </span>
+                  <ArrowUpRight className="ml-auto size-5 text-muted-foreground transition-colors group-hover:text-lime" aria-hidden />
+                </a>
+              </Reveal>
+            ))}
+          </ul>
         </section>
 
         {/* WHY B2G */}
