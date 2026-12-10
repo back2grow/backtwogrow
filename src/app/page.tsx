@@ -598,18 +598,11 @@ export default function Home() {
 
 /* ---------- footer ---------- */
 
-const FOOTER_COMMITMENTS = [
-  "Propuesta y alcance por escrito antes de empezar",
-  "Tu pauta se paga directo a la plataforma, nunca a nosotros",
-  "Revisas cada venta 5 días antes de que facturemos",
-  "Reporte de ventas atribuidas, venta por venta",
-];
-
 function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border bg-[#101010]">
       <div className="mx-auto w-full max-w-[1400px] px-6 pb-32 pt-16 sm:px-10 sm:pb-28 lg:px-14">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-10">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
           <div>
             <Wordmark className="block w-40 text-foreground" />
             <p className="mt-5 max-w-xs text-lg leading-snug text-foreground">Publicidad que mueve negocios.</p>
@@ -640,18 +633,6 @@ function SiteFooter() {
             <ul className="mt-4 grid gap-3 text-muted-foreground">
               {["Meta Ads", "Google Ads", "TikTok Ads", "Pinterest Ads"].map((t) => (
                 <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-medium text-foreground">Nuestro compromiso</h2>
-            <ul className="mt-4 grid gap-3 text-muted-foreground">
-              {FOOTER_COMMITMENTS.map((t) => (
-                <li key={t} className="flex gap-3">
-                  <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
-                  {t}
-                </li>
               ))}
             </ul>
           </div>
