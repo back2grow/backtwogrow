@@ -347,13 +347,13 @@ export default function Home() {
 
         {/* HOW IT WORKS */}
         <section id="metodo" className={SEC}>
-          <SectionHead eyebrow="Cómo funciona" title="Tú apruebas. Nosotros hacemos el resto." sub="Del diagnóstico a tus primeras ventas, sin que aprendas marketing." />
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHead center eyebrow="Cómo funciona" title="Tú apruebas. Nosotros hacemos el resto." sub="Del diagnóstico a tus primeras ventas, sin que aprendas marketing." />
+          <ol className="mx-auto grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <Reveal as="li" key={s.title} delay={i * 0.06} className="group rounded-[24px] border border-border bg-card p-6 transition-colors duration-300 hover:border-lime/40">
-                <span className="font-display text-4xl font-bold text-lime/80 transition-colors group-hover:text-lime">0{i + 1}</span>
-                <h3 className="mt-6 text-xl font-medium">{s.title}</h3>
-                <p className="mt-2 text-muted-foreground">{s.text}</p>
+              <Reveal as="li" key={s.title} delay={i * 0.06} className="group rounded-[20px] border border-border bg-card p-5 transition-colors duration-300 hover:border-lime/40">
+                <span className="font-display text-2xl font-bold text-lime/80 transition-colors group-hover:text-lime">0{i + 1}</span>
+                <h3 className="mt-3 text-lg font-medium leading-snug">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{s.text}</p>
               </Reveal>
             ))}
           </ol>
