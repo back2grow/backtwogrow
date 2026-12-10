@@ -88,7 +88,7 @@ const PLAN_ROWS: { basic: Cell; premium: Cell }[] = [
     premium: { text: "Anuncios en 3 plataformas: Meta Ads, Google Ads, TikTok Ads" },
   },
   { basic: { text: "10 creativos con IA al mes" }, premium: { text: "50 creativos con IA al mes" } },
-  { basic: { text: "8 campañas activas" }, premium: { text: "30 campañas activas" } },
+  { basic: { text: "8 anuncios activos" }, premium: { text: "30 anuncios activos" } },
   { basic: { text: "Optimización semanal" }, premium: { text: "Gestión y optimización de campañas" } },
   { basic: { text: "Producción Audiovisual Profesional", kind: "no" }, premium: { text: "1 Producción Audiovisual Profesional por mes" } },
   { basic: { text: "Acompañamiento 1 a 1 semanal", kind: "no" }, premium: { text: "Acompañamiento 1 a 1 semanal" } },
