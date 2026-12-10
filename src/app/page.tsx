@@ -285,16 +285,10 @@ export default function Home() {
           <div className="mx-auto flex max-w-3xl flex-col gap-8">
             <Reveal className="sm:mr-16">
               <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#1b2414] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">El verdadero problema</p>
-                <p className="mt-4 text-[clamp(1.2rem,2.4vw,1.5rem)] leading-snug text-muted-foreground">
-                  No es tu producto. Ni tu precio. Ni tus ganas de vender…
-                </p>
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Somos una agencia de publicidad</p>
+                <p className="mt-4 text-[clamp(1.2rem,2.4vw,1.5rem)] leading-snug text-muted-foreground">¿No te llegan clientes?</p>
                 <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.02em] text-foreground">
-                  Es que <span className="text-lime">no te llegan suficientes clientes.</span>
-                </p>
-                <p className="mt-4 text-lg text-foreground/75">
-                  Nosotros aprendimos a encontrarlos en las redes sociales. Eso es lo que hacemos: mandarle clientes a tu
-                  negocio y encargarnos de tus redes para que tú no tengas que hacerlo.
+                  Aprendimos a encontrarlos <span className="text-lime">en redes sociales con publicidad digital.</span>
                 </p>
                 <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#1b2414]" aria-hidden />
               </div>
