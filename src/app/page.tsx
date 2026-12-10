@@ -501,33 +501,6 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* SOCIAL */}
-        <section id="redes" className={SEC}>
-          <SectionHead eyebrow="Redes sociales" title="Síguenos" sub="Mira lo que hacemos día a día." />
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {[
-              { name: "Instagram", handle: "@backtwogrow", href: "https://www.instagram.com/backtwogrow", Logo: InstagramLogo },
-              { name: "Facebook", handle: "Backtwogrow", href: "https://www.facebook.com/share/14xYCxxHPEe/", Logo: FacebookLogo },
-            ].map(({ name, handle, href, Logo }, i) => (
-              <Reveal as="li" key={name} delay={i * 0.06}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="press group flex items-center gap-5 rounded-[24px] border border-border bg-card p-6 transition-colors duration-300 hover:border-lime/40"
-                >
-                  <Logo className="size-14 shrink-0" />
-                  <span className="flex flex-col">
-                    <span className="text-xl font-medium text-foreground">{name}</span>
-                    <span className="text-muted-foreground">{handle}</span>
-                  </span>
-                  <ArrowUpRight className="ml-auto size-5 text-muted-foreground transition-colors group-hover:text-lime" aria-hidden />
-                </a>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-
         {/* WHY B2G */}
         <section className={SEC}>
           <SectionHead
@@ -641,6 +614,24 @@ function SiteFooter() {
             <p className="mt-3 max-w-xs text-muted-foreground">
               Agencia de publicidad digital y estrategia en Colombia. Usamos herramientas de IA. Ganamos cuando tú vendes.
             </p>
+            <ul className="mt-6 flex items-center gap-2" aria-label="Redes sociales">
+              {[
+                { name: "Instagram", href: "https://www.instagram.com/backtwogrow", Logo: InstagramLogo },
+                { name: "Facebook", href: "https://www.facebook.com/share/14xYCxxHPEe/", Logo: FacebookLogo },
+              ].map(({ name, href, Logo }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`BACK2GROW en ${name}`}
+                    className="flex size-11 items-center justify-center rounded-full border border-border opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <Logo className="size-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <nav aria-label="Pie de página">
