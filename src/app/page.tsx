@@ -262,7 +262,7 @@ export default function Home() {
               <ul key={k} className="flex shrink-0 items-center gap-12" aria-hidden={k === 1}>
                 {[
                   ["Meta · Google · TikTok", "en un solo equipo"],
-                  ["Venta por venta", "así te reportamos resultados"],
+                  ["Anuncios que venden", "creados con IA y criterio humano"],
                   ["Semanal", "optimización de campañas"],
                   ["20 min", "de diagnóstico sin costo"],
                 ].map(([big, small]) => (
