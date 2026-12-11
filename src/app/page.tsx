@@ -15,7 +15,7 @@ import { Wordmark, Isotype } from "@/components/site/logo";
 import { Reveal } from "@/components/site/reveal";
 import { Faq } from "@/components/site/faq";
 import { FloatingCta, HeroHeadline } from "@/components/site/motion-pieces";
-import { Mascot3D } from "@/components/site/mascot-3d";
+import { OrbitGlobe } from "@/components/site/orbit-globe";
 import { DotField } from "@/components/site/dot-field";
 import { CreativesMarquee } from "@/components/site/creatives";
 import { ToolsMarquee } from "@/components/site/tools";
@@ -231,11 +231,8 @@ export default function Home() {
             <div className="relative z-10 flex min-h-[78svh] flex-col items-center justify-center text-center">
               <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
 
-              <div className="relative mx-auto mt-4 w-full max-w-[210px] pt-16 sm:max-w-[240px] sm:pt-0 lg:max-w-[260px]">
-                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#232523]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
-                  Hola, nos encargamos de tus anuncios en redes sociales.
-                </p>
-                <Mascot3D />
+              <div className="relative mx-auto mt-6 w-full">
+                <OrbitGlobe />
               </div>
 
               <Reveal delay={0.45}>

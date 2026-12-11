@@ -322,3 +322,150 @@
     animation: none !important;
   }
 }
+
+/* ---------- Hero: floating digital globe with orbiting tool icons ---------- */
+@layer components {
+  .orbit-scene {
+    --size: 300px;
+    --globe: 140px;
+    --r1: 118px;
+    --r2: 150px;
+    --chip: 40px;
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .orbit-scene { --size: 360px; --globe: 168px; --r1: 140px; --r2: 180px; --chip: 46px; }
+  }
+  .orbit-float {
+    position: absolute;
+    inset: 0;
+    perspective: 1000px;
+    animation: orbit-float 6s ease-in-out infinite;
+  }
+  .orbit-stage {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .globe {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--globe);
+    height: var(--globe);
+    margin: calc(var(--globe) / -2) 0 0 calc(var(--globe) / -2);
+    border-radius: 9999px;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, #3f6b2a 0%, #1f3a1c 45%, #0f1d12 100%);
+    box-shadow:
+      inset -18px -22px 40px rgb(0 0 0 / 0.55),
+      inset 10px 12px 30px rgb(190 255 176 / 0.12),
+      0 0 60px -6px rgb(110 232 39 / 0.55),
+      0 0 120px -20px rgb(0 205 146 / 0.5);
+  }
+  .globe-grid {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image:
+      radial-gradient(rgb(190 255 176 / 0.55) 1.1px, transparent 1.6px),
+      repeating-linear-gradient(90deg, transparent 0 27px, rgb(110 232 39 / 0.28) 27px 28px),
+      repeating-linear-gradient(0deg, transparent 0 27px, rgb(110 232 39 / 0.16) 27px 28px);
+    background-size: 9px 9px, 56px 100%, 100% 28px;
+    animation: globe-spin 14s linear infinite;
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 72%);
+  }
+  .globe-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.22), transparent 38%);
+  }
+  .globe-mark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 30%;
+    translate: -50% -50%;
+    color: var(--brand-lime);
+    filter: drop-shadow(0 0 10px rgb(110 232 39 / 0.9));
+    animation: globe-pulse 3.2s ease-in-out infinite;
+  }
+  .orbit {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+  .orbit::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+    border-radius: 9999px;
+    border: 1px dashed rgb(110 232 39 / 0.45);
+  }
+  .orbit.o1 { --r: var(--r1); --dur: 18s; transform: rotateZ(12deg) rotateX(64deg); }
+  .orbit.o2 { --r: var(--r2); --dur: 26s; transform: rotateZ(-24deg) rotateX(68deg); }
+  .orbit.o2::before { border-color: rgb(0 205 146 / 0.3); }
+  .orbit-spin {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: orbit-spin var(--dur) linear infinite;
+  }
+  .o2 .orbit-spin, .o2 .orbit-unspin { animation-direction: reverse; }
+  .orbit-slot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-style: preserve-3d;
+    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a) * -1));
+  }
+  .orbit-unspin {
+    transform-style: preserve-3d;
+    animation: orbit-unspin var(--dur) linear infinite;
+  }
+  .orbit-face { transform-style: preserve-3d; }
+  .o1 .orbit-face { transform: rotateX(-64deg) rotateZ(-12deg); }
+  .o2 .orbit-face { transform: rotateX(-68deg) rotateZ(24deg); }
+  .orbit-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--chip);
+    height: var(--chip);
+    padding: calc(var(--chip) * 0.2);
+    translate: -50% -50%;
+    border-radius: 9999px;
+    background: #1d201d;
+    border: 1px solid rgb(235 235 235 / 0.14);
+    box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.7), 0 0 18px -6px rgb(110 232 39 / 0.45);
+  }
+  .orbit-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    width: 40%;
+    height: 18px;
+    translate: -50% 0;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+    animation: orbit-shadow 6s ease-in-out infinite;
+  }
+  @keyframes orbit-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+  @keyframes orbit-shadow { 0%, 100% { transform: scaleX(1); opacity: 0.8; } 50% { transform: scaleX(0.82); opacity: 0.5; } }
+  @keyframes orbit-spin { to { transform: rotate(360deg); } }
+  @keyframes orbit-unspin { to { transform: rotate(-360deg); } }
+  @keyframes globe-spin { to { background-position: -180px 0, -112px 0, 0 0; } }
+  @keyframes globe-pulse { 0%, 100% { opacity: 0.85; scale: 1; } 50% { opacity: 1; scale: 1.08; } }
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-float, .orbit-shadow, .orbit-spin, .orbit-unspin, .globe-grid, .globe-mark { animation: none !important; }
+  }
+}
