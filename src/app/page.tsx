@@ -150,7 +150,7 @@ const FAQ = [
     a: (
       <>
         Escríbenos por{" "}
-        <a href={WA.dudas} target="_blank" rel="noopener noreferrer" className="text-lime underline underline-offset-4">
+        <a href={WA.dudas} target="_blank" rel="noopener noreferrer" className="text-lime-ink underline underline-offset-4">
           WhatsApp
         </a>{" "}
         y te respondemos nosotros, no un bot.
@@ -163,7 +163,7 @@ const FAQ = [
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-lime">
+    <p className="mb-5 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-lime-ink">
       <span className="size-1.5 rounded-full bg-lime" aria-hidden />
       {children}
     </p>
@@ -219,7 +219,7 @@ export default function Home() {
       <main id="inicio">
         {/* HERO */}
         <section className="p-2 sm:p-3">
-          <div className="grain relative overflow-hidden rounded-[28px] bg-[#171717] px-6 pb-12 pt-28 sm:rounded-[36px] sm:px-10 sm:pb-16 lg:px-14">
+          <div className="grain relative overflow-hidden rounded-[28px] bg-[#F5F8F1] px-6 pb-12 pt-28 sm:rounded-[36px] sm:px-10 sm:pb-16 lg:px-14">
             <div className="calm-bg" aria-hidden>
               <span className="blur-blob bb1" />
               <span className="blur-blob bb2" />
@@ -232,7 +232,7 @@ export default function Home() {
               <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
 
               <div className="relative mx-auto mt-4 w-full max-w-[210px] pt-16 sm:max-w-[240px] sm:pt-0 lg:max-w-[260px]">
-                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
+                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-white/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
                   Hola, nos encargamos de tus anuncios en redes sociales.
                 </p>
                 <Mascot3D />
@@ -268,7 +268,7 @@ export default function Home() {
                     {big === "Meta · Google · TikTok" ? (
                       <PlatformLogos className="self-center" />
                     ) : (
-                      <span className="font-display text-2xl font-bold text-lime">{big}</span>
+                      <span className="font-display text-2xl font-bold text-lime-ink">{big}</span>
                     )}
                     <span className="text-muted-foreground">{small}</span>
                     <Isotype className="ml-9 block w-4 text-foreground/20" />
@@ -286,21 +286,21 @@ export default function Home() {
           {/* Two big animated speech bubbles: the real problem, then what we do */}
           <div className="mx-auto flex max-w-3xl flex-col gap-8">
             <Reveal className="sm:mr-16">
-              <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#1b2414] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Somos una agencia de publicidad</p>
+              <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#ECF8E3] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime-ink">Somos una agencia de publicidad</p>
                 <p className="mt-4 text-[clamp(1.2rem,2.4vw,1.5rem)] leading-snug text-muted-foreground">¿No te llegan clientes?</p>
                 <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.02em] text-foreground">
-                  Aprendimos a encontrarlos <span className="text-lime">en redes sociales con publicidad digital.</span>
+                  Aprendimos a encontrarlos <span className="text-lime-ink">en redes sociales con publicidad digital.</span>
                 </p>
-                <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#1b2414]" aria-hidden />
+                <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#ECF8E3]" aria-hidden />
               </div>
             </Reveal>
 
             <Reveal delay={0.12} className="sm:ml-16">
-              <div className="big-bubble b2 relative rounded-[32px] rounded-br-md border border-white/10 bg-[#1d1d1d] p-7 shadow-[0_30px_80px_-40px_rgba(0,205,146,0.5)] sm:p-10">
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-mint">Lo que hacemos</p>
+              <div className="big-bubble b2 relative rounded-[32px] rounded-br-md border border-black/10 bg-white p-7 shadow-[0_30px_80px_-40px_rgba(0,205,146,0.5)] sm:p-10">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-mint-ink">Lo que hacemos</p>
                 <p className="mt-4 text-[clamp(1.35rem,2.8vw,1.8rem)] font-medium leading-[1.2] tracking-[-0.02em] text-foreground">
-                  Ponemos <span className="text-mint">varios anuncios a vender al mismo tiempo.</span>
+                  Ponemos <span className="text-mint-ink">varios anuncios a vender al mismo tiempo.</span>
                 </p>
                 <p className="mt-3 text-lg text-foreground/75">
                   No te grabas, no escribes guiones, no editas nada. Nuestro equipo se encarga de todo.
@@ -311,7 +311,7 @@ export default function Home() {
                     Muchos anuncios activos a la vez, probando mensajes y públicos, para que tu presupuesto se quede con los que sí venden.
                   </p>
                 </div>
-                <span className="absolute -bottom-3 right-8 size-6 rotate-45 rounded-sm border-b border-r border-white/10 bg-[#1d1d1d]" aria-hidden />
+                <span className="absolute -bottom-3 right-8 size-6 rotate-45 rounded-sm border-b border-r border-black/10 bg-white" aria-hidden />
               </div>
             </Reveal>
           </div>
@@ -319,11 +319,11 @@ export default function Home() {
           <Reveal className="mx-auto mt-20 flex max-w-2xl flex-col items-center text-center">
             <span className="h-28 w-px bg-gradient-to-b from-transparent via-lime to-transparent shadow-[0_0_24px_2px_rgba(110,232,39,0.55)]" aria-hidden />
             <p className="mt-10 text-[clamp(1.35rem,3vw,1.9rem)] leading-snug text-foreground/90">
-              ¿Y si un <span className="text-lime">equipo experto</span> creara, publicara y optimizara tus anuncios en{" "}
+              ¿Y si un <span className="text-lime-ink">equipo experto</span> creara, publicara y optimizara tus anuncios en{" "}
               <span className="text-foreground">Meta Ads</span>, <span className="text-foreground">Google Ads</span> y{" "}
-              <span className="text-foreground">TikTok Ads</span> <span className="text-mint">mientras tú atiendes tu negocio</span>?
+              <span className="text-foreground">TikTok Ads</span> <span className="text-mint-ink">mientras tú atiendes tu negocio</span>?
             </p>
-            <a href="#metodo" className="press mt-8 inline-flex min-h-12 items-center rounded-full border border-lime/60 px-6 font-medium text-lime hover:bg-lime/10">
+            <a href="#metodo" className="press mt-8 inline-flex min-h-12 items-center rounded-full border border-lime/60 px-6 font-medium text-lime-ink hover:bg-lime/10">
               Ver cómo lo hacemos
             </a>
           </Reveal>
@@ -337,11 +337,11 @@ export default function Home() {
               <Reveal key={name} delay={i * 0.06}>
                 <article tabIndex={0} className="group relative flex h-full flex-col items-center overflow-hidden rounded-[24px] border border-border bg-card p-6 text-center outline-none transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 hover:border-lime/50 hover:shadow-[0_24px_60px_-28px_rgba(110,232,39,0.55)] focus-visible:-translate-y-1.5 focus-visible:border-lime/50">
                   <span className="pointer-events-none absolute -top-16 left-1/2 size-40 -translate-x-1/2 rounded-full bg-lime/0 blur-3xl transition-colors duration-500 group-hover:bg-lime/15 group-focus-visible:bg-lime/15" aria-hidden />
-                  <span className="relative flex size-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:scale-110">
+                  <span className="relative flex size-12 items-center justify-center rounded-2xl border border-black/10 bg-black/[0.04] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-rotate-6 group-hover:scale-110 group-focus-visible:scale-110">
                     <Logo className="h-6 w-auto" />
                   </span>
                   <h3 className="relative mt-5 text-xl font-medium tracking-tight">{name}</h3>
-                  <p className="relative mt-1 text-sm text-lime">{where}</p>
+                  <p className="relative mt-1 text-sm text-lime-ink">{where}</p>
                   <p className="relative mt-3 text-sm text-foreground/80">{text}</p>
                   <p className="relative mt-2 text-sm text-muted-foreground opacity-70 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     {more}
@@ -374,7 +374,7 @@ export default function Home() {
           <ol className="mx-auto grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.06} className="group rounded-[20px] border border-border bg-card p-5 transition-colors duration-300 hover:border-lime/40">
-                <span className="font-display text-2xl font-bold text-lime/80 transition-colors group-hover:text-lime">0{i + 1}</span>
+                <span className="font-display text-2xl font-bold text-lime-ink/80 transition-colors group-hover:text-lime-ink">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-medium leading-snug">{s.title}</h3>
                 <p className="mt-1.5 text-sm text-muted-foreground">{s.text}</p>
               </Reveal>
@@ -407,7 +407,7 @@ export default function Home() {
                 <article
                   className={`group relative flex flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 md:row-span-16 md:grid md:grid-rows-subgrid ${
                     p.featured
-                      ? "glow-ring bg-[#1b2414] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
+                      ? "glow-ring bg-[#ECF8E3] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
                       : "border border-border bg-card hover:border-lime/30"
                   }`}
                 >
@@ -416,19 +416,19 @@ export default function Home() {
                       {p.label}
                     </span>
                     {p.badge && (
-                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${p.featured ? "bg-lime/15 text-lime" : "bg-muted text-muted-foreground"}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${p.featured ? "bg-lime/15 text-lime-ink" : "bg-muted text-muted-foreground"}`}>
                         {p.badge}
                       </span>
                     )}
                   </div>
-                  <h3 className={`mt-6 font-display text-2xl font-bold leading-tight ${p.featured ? "text-lime" : "text-foreground"}`}>{p.sub}</h3>
+                  <h3 className={`mt-6 font-display text-2xl font-bold leading-tight ${p.featured ? "text-lime-ink" : "text-foreground"}`}>{p.sub}</h3>
 
                   <a
                     href={p.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`press mt-6 inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full px-5 font-medium md:w-full ${
-                      p.featured ? "glow-ring bg-lime text-[#141414] hover:bg-pale" : "border border-lime/50 text-lime hover:bg-lime/10"
+                      p.featured ? "glow-ring bg-lime text-[#141414] hover:bg-pale" : "border border-lime/50 text-lime-ink hover:bg-lime/10"
                     }`}
                   >
                     {p.cta}
@@ -441,24 +441,24 @@ export default function Home() {
                       const cell = row[p.key];
                       if (!cell)
                         return (
-                          <li key={r} className="hidden border-t border-white/[0.06] py-2.5 md:block" aria-hidden />
+                          <li key={r} className="hidden border-t border-black/[0.08] py-2.5 md:block" aria-hidden />
                         );
                       return (
-                        <li key={r} className="flex gap-2.5 border-t border-white/[0.06] py-2.5 text-[15px]">
+                        <li key={r} className="flex gap-2.5 border-t border-black/[0.08] py-2.5 text-[15px]">
                           {cell.kind === "no" ? (
                             <X className="mt-0.5 size-4 shrink-0 text-[#F0705A]/70" aria-hidden />
                           ) : (
-                            <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden />
+                            <Check className="mt-0.5 size-4 shrink-0 text-lime-ink" aria-hidden />
                           )}
                           <span>
-                            <span className={cell.kind === "no" ? "text-muted-foreground/70 line-through decoration-white/20" : "text-foreground/85"}>
+                            <span className={cell.kind === "no" ? "text-muted-foreground/70 line-through decoration-black/30" : "text-foreground/85"}>
                               {cell.kind === "no" && <span className="sr-only">No incluye: </span>}
                               {cell.text}
                             </span>
                             {cell.note && (
                               <span className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground/70">
                                 <X className="size-3.5 shrink-0 text-[#F0705A]/70" aria-hidden />
-                                <span className="line-through decoration-white/20">
+                                <span className="line-through decoration-black/30">
                                   <span className="sr-only">No incluye: </span>
                                   {cell.note}
                                 </span>
@@ -478,18 +478,18 @@ export default function Home() {
             <div className="overflow-hidden rounded-[28px] border border-lime/25 bg-gradient-to-br from-lime/[0.08] via-card to-card">
               <div className="grid gap-8 p-6 sm:p-10 md:grid-cols-[0.9fr_1.4fr] md:items-center">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Antes de agendar</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime-ink">Antes de agendar</p>
                   <h3 className="mt-3 text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">Es para ti si…</h3>
                   <p className="mt-3 text-muted-foreground">Si cumples estos puntos, en el diagnóstico armamos tu plan con números.</p>
                 </div>
                 <ul className="grid gap-3">
                   {FOR_YOU.map(({ text, Icon }) => (
-                    <li key={text} className="flex items-center gap-4 rounded-2xl border border-border bg-[#141414]/70 px-4 py-3.5 transition-colors duration-200 hover:border-lime/40">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime/12 text-lime">
+                    <li key={text} className="flex items-center gap-4 rounded-2xl border border-border bg-white/75 px-4 py-3.5 transition-colors duration-200 hover:border-lime/40">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime/12 text-lime-ink">
                         <Icon className="size-5" aria-hidden />
                       </span>
                       <span className="text-foreground/90">{text}</span>
-                      <Check className="ml-auto size-5 shrink-0 text-lime" aria-hidden />
+                      <Check className="ml-auto size-5 shrink-0 text-lime-ink" aria-hidden />
                     </li>
                   ))}
                 </ul>
@@ -506,14 +506,14 @@ export default function Home() {
           />
           <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
             <Reveal className="h-full">
-              <article className="h-full rounded-[28px] border border-white/5 bg-[#151515] p-6 sm:p-8">
+              <article className="h-full rounded-[28px] border border-black/5 bg-[#F3F3F1] p-6 sm:p-8">
                 <header className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
                     <X className="size-5" aria-hidden />
                   </span>
                   <h3 className="text-xl font-medium text-muted-foreground">Agencia tradicional</h3>
                 </header>
-                <dl className="mt-6 divide-y divide-white/5">
+                <dl className="mt-6 divide-y divide-black/10">
                   {DIFFERENCE.map((d) => (
                     <div key={d.label} className="py-4">
                       <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground/60">{d.label}</dt>
@@ -528,26 +528,26 @@ export default function Home() {
             </Reveal>
 
             <span
-              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#141414] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
+              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-white font-display text-lg font-black text-lime-ink shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
               aria-hidden
             >
               VS
             </span>
 
             <Reveal delay={0.08} className="h-full">
-              <article className="glow-ring h-full rounded-[28px] bg-[#1b2414] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
+              <article className="glow-ring h-full rounded-[28px] bg-[#ECF8E3] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
                 <header className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
                     <Check className="size-5" aria-hidden />
                   </span>
-                  <h3 className="text-xl font-medium text-lime">BACK2GROW</h3>
+                  <h3 className="text-xl font-medium text-lime-ink">BACK2GROW</h3>
                 </header>
                 <dl className="mt-6 divide-y divide-lime/15">
                   {DIFFERENCE.map((d) => (
                     <div key={d.label} className="py-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime/70">{d.label}</dt>
+                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime-ink/70">{d.label}</dt>
                       <dd className="mt-1.5 flex gap-2.5 text-foreground sm:text-lg">
-                        <Check className="mt-1 size-4 shrink-0 text-lime" aria-hidden />
+                        <Check className="mt-1 size-4 shrink-0 text-lime-ink" aria-hidden />
                         <span className="font-medium">{d.us}</span>
                       </dd>
                     </div>
@@ -560,14 +560,14 @@ export default function Home() {
 
         {/* FINAL CTA */}
         <section className="p-2 sm:p-3">
-          <div className="grain relative overflow-hidden rounded-[28px] bg-[#171717] px-6 py-20 sm:rounded-[36px] sm:px-10 sm:py-28 lg:px-14">
+          <div className="grain relative overflow-hidden rounded-[28px] bg-[#F5F8F1] px-6 py-20 sm:rounded-[36px] sm:px-10 sm:py-28 lg:px-14">
             <div className="calm-bg" aria-hidden>
               <span className="calm-blob b2" />
               <span className="calm-blob b3" />
             </div>
             <Reveal className="relative z-10 mx-auto max-w-3xl text-center">
               <h2 className="text-[clamp(2.25rem,6vw,4.5rem)] font-medium leading-[1] tracking-[-0.035em]">
-                Mientras lo piensas, tu competencia <span className="text-lime">ya se está anunciando.</span>
+                Mientras lo piensas, tu competencia <span className="text-lime-ink">ya se está anunciando.</span>
               </h2>
               <div className="mt-10 flex flex-col items-center gap-3">
                 <CtaPrimary href={WA.diagnostico}>Agendar mi diagnóstico</CtaPrimary>
@@ -602,7 +602,7 @@ export default function Home() {
 
 function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-[#101010]">
+    <footer className="mt-24 border-t border-border bg-[#F3F5F0]">
       <div className="mx-auto w-full max-w-[1400px] px-6 pb-32 pt-16 sm:px-10 sm:pb-28 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
           <div>

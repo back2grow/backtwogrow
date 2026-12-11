@@ -36,7 +36,7 @@ export function TikTokLogo(props: P) {
     <svg viewBox="-1 -1 26 26" aria-hidden {...props}>
       <path fill="#25F4EE" d={TIKTOK} transform="translate(-0.7 -0.7)" />
       <path fill="#FE2C55" d={TIKTOK} transform="translate(0.7 0.7)" />
-      <path fill="#FFFFFF" d={TIKTOK} />
+      <path fill="#111111" d={TIKTOK} />
     </svg>
   );
 }

@@ -20,7 +20,7 @@ export function HeroHeadline({ parts }: { parts: { text: string; accent?: boolea
       {words.map(({ w, accent: isAccent }, i) => (
         <span key={`${w}-${i}`} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
           <motion.span
-            className={`inline-block ${isAccent ? "text-lime" : ""}`}
+            className={`inline-block ${isAccent ? "text-lime-ink" : ""}`}
             initial={reduce ? { opacity: 0 } : { transform: "translateY(105%)" }}
             animate={reduce ? { opacity: 1 } : { transform: "translateY(0%)" }}
             transition={{ duration: reduce ? 0.3 : 0.8, delay: 0.15 + i * 0.09, ease: EASE_OUT }}
@@ -225,7 +225,7 @@ export function AttributionSteps({ steps }: { steps: { title: string; text: stri
           <motion.span
             className="flex size-10 items-center justify-center rounded-full border font-display font-bold"
             variants={{
-              off: { backgroundColor: "rgba(0,0,0,0)", color: "var(--brand-lime)", borderColor: "var(--border)" },
+              off: { backgroundColor: "rgba(0,0,0,0)", color: "var(--brand-lime-ink)", borderColor: "var(--border)" },
               on: { backgroundColor: "var(--brand-lime)", color: "#141414", borderColor: "var(--brand-lime)" },
             }}
             transition={{ duration: 0.3, delay: reduce ? 0 : i * STEP }}

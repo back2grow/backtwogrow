@@ -134,7 +134,7 @@ function AdCard({ c }: { c: Creative }) {
         <ul className="mt-2 flex flex-wrap gap-1">
           {c.chips.map((chip) => (
             <li key={chip} className="flex items-center gap-1 rounded-full bg-black/35 px-1.5 py-0.5 text-[9.5px] text-white backdrop-blur-sm">
-              <span className="text-[10px] font-bold text-lime" aria-hidden>✓</span>
+              <span className="text-[10px] font-bold text-lime-ink" aria-hidden>✓</span>
               {chip}
             </li>
           ))}
