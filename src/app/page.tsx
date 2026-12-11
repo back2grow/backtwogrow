@@ -98,14 +98,13 @@ const PLAN_ROWS: { basic: Cell; premium: Cell }[] = [
   { basic: { text: "Informe mensual" }, premium: null },
 ];
 
-const DIFFERENCE: { label: string; them: string; us: string }[] = [
-  { label: "Antes de cobrarte", them: "Te venden un paquete sin conocer tu negocio.", us: "Diagnóstico de 20 minutos, sin costo." },
-  { label: "La propuesta", them: "Planes genéricos, iguales para todos.", us: "Propuesta y alcance por escrito, hechos para ti." },
-  { label: "Los creativos", them: "Plantillas recicladas y pocas piezas al mes.", us: "Creativos con IA cada mes, revisados por personas." },
-  { label: "Tu dinero en pauta", them: "Lo manejan ellos y no sabes en qué se gastó.", us: "Se paga directo a la plataforma, desde tu cuenta." },
-  { label: "Las campañas", them: "Las lanzan y las dejan correr solas.", us: "Las ajustamos cada semana." },
-  { label: "Los reportes", them: "Likes, alcance y seguidores.", us: "Mensajes, clientes y ventas: lo que te importa." },
-  { label: "La atención", them: "Un ejecutivo que responde días después.", us: "El equipo, directo por WhatsApp." },
+const WHY_US: { label: string; text: string }[] = [
+  { label: "Más clientes", text: "Encontramos a las personas que ya buscan lo que vendes y las llevamos directo a tu WhatsApp, tu tienda o tu local." },
+  { label: "Anuncios que venden", text: "Creamos y publicamos tus anuncios en Meta, Google y TikTok. Tú no grabas, no editas y no configuras nada." },
+  { label: "Crece en redes", text: "Ponemos tu marca frente a miles de personas nuevas cada semana, para que tu negocio deje de depender del voz a voz." },
+  { label: "Escala sin desperdiciar", text: "Si un anuncio vende, le damos más presupuesto; si no, lo cambiamos. Así creces con cada peso invertido." },
+  { label: "Cuentas claras", text: "La pauta se paga directo a la plataforma, desde tu cuenta, y te mostramos lo que importa: mensajes, clientes y ventas." },
+  { label: "Recupera tu tiempo", text: "Tú te enfocas en atender y vender; nosotros nos encargamos de la publicidad y te respondemos directo por WhatsApp." },
 ];
 
 const FOR_YOU = [
@@ -498,61 +497,36 @@ export default function Home() {
         {/* WHY B2G */}
         <section className={SEC}>
           <SectionHead
+            center
             eyebrow="Por qué BACK2GROW"
-            title={<>No somos otra agencia más. <span className="text-muted-foreground">Compara y decide.</span></>}
+            title={<>Tú haces crecer tu negocio. <span className="text-muted-foreground">Nosotros te traemos los clientes.</span></>}
           />
-          <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
-            <Reveal className="h-full">
-              <article className="h-full rounded-[28px] border border-white/5 bg-[#2D302D] p-6 sm:p-8">
-                <header className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
-                    <X className="size-5" aria-hidden />
-                  </span>
-                  <h3 className="text-xl font-medium text-muted-foreground">Agencia tradicional</h3>
-                </header>
-                <dl className="mt-6 divide-y divide-white/5">
-                  {DIFFERENCE.map((d) => (
-                    <div key={d.label} className="py-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground/60">{d.label}</dt>
-                      <dd className="mt-1.5 flex gap-2.5 text-muted-foreground">
-                        <X className="mt-1 size-4 shrink-0 text-[#F0705A]/80" aria-hidden />
-                        <span>{d.them}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            </Reveal>
-
-            <span
-              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#272927] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
-              aria-hidden
-            >
-              VS
-            </span>
-
-            <Reveal delay={0.08} className="h-full">
-              <article className="glow-ring h-full rounded-[28px] bg-[#2C3B25] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
-                <header className="flex items-center gap-3">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
-                    <Check className="size-5" aria-hidden />
-                  </span>
+          <Reveal className="mx-auto max-w-4xl">
+            <article className="glow-ring rounded-[28px] bg-[#2C3B25] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
+              <header className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lime text-[#141414]">
+                  <Check className="size-5" aria-hidden />
+                </span>
+                <div>
                   <h3 className="text-xl font-medium text-lime">BACK2GROW</h3>
-                </header>
-                <dl className="mt-6 divide-y divide-lime/15">
-                  {DIFFERENCE.map((d) => (
-                    <div key={d.label} className="py-4">
-                      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-lime/70">{d.label}</dt>
-                      <dd className="mt-1.5 flex gap-2.5 text-foreground sm:text-lg">
-                        <Check className="mt-1 size-4 shrink-0 text-lime" aria-hidden />
-                        <span className="font-medium">{d.us}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </article>
-            </Reveal>
-          </div>
+                  <p className="mt-1 text-foreground/80">
+                    Somos tu equipo de publicidad digital: encontramos clientes para tu negocio y te ayudamos a escalar en redes sociales con anuncios que sí venden.
+                  </p>
+                </div>
+              </header>
+              <dl className="mt-8 grid gap-x-10 border-t border-lime/15 md:grid-cols-2">
+                {WHY_US.map((d) => (
+                  <div key={d.label} className="border-b border-lime/15 py-5">
+                    <dt className="flex items-center gap-2.5 text-lg font-medium text-foreground">
+                      <Check className="size-4 shrink-0 text-lime" aria-hidden />
+                      {d.label}
+                    </dt>
+                    <dd className="mt-1.5 pl-[26px] text-foreground/75">{d.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          </Reveal>
         </section>
 
         {/* FINAL CTA */}
