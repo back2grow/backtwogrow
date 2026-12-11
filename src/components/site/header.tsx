@@ -28,7 +28,7 @@ export function Header({ logo }: { logo: ReactNode }) {
         </a>
 
         <nav aria-label="Principal" className="hidden md:block">
-          <ul className="flex items-center gap-1 rounded-full border border-border bg-[#141414]/70 p-1 backdrop-blur-md">
+          <ul className="flex items-center gap-1 rounded-full border border-border bg-[#272927]/75 p-1 backdrop-blur-md">
             {LINKS.map((l) => (
               <li key={l.href}>
                 <a
@@ -45,14 +45,14 @@ export function Header({ logo }: { logo: ReactNode }) {
         <div className="flex items-center gap-2">
           <SheetPrimitive.Root open={open} onOpenChange={setOpen}>
             <SheetPrimitive.Trigger
-              className="press inline-flex size-11 items-center justify-center rounded-full border border-border bg-[#141414]/70 text-foreground backdrop-blur-md md:hidden"
+              className="press inline-flex size-11 items-center justify-center rounded-full border border-border bg-[#272927]/75 text-foreground backdrop-blur-md md:hidden"
               aria-label="Abrir menú"
             >
               <Menu className="size-5" aria-hidden />
             </SheetPrimitive.Trigger>
             <SheetPrimitive.Portal>
               <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0" />
-              <SheetPrimitive.Content className="fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col gap-8 border-l border-border bg-[#191919] p-6 duration-300 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-200">
+              <SheetPrimitive.Content className="fixed inset-y-0 right-0 z-50 flex w-[85%] max-w-sm flex-col gap-8 border-l border-border bg-[#2B2E2B] p-6 duration-300 data-[state=open]:animate-in data-[state=open]:slide-in-from-right data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=closed]:duration-200">
                 <div className="flex items-center justify-between">
                   <SheetPrimitive.Title className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
                     Menú

@@ -42,7 +42,7 @@ export function Countdown() {
         {Object.entries(p).map(([label, value]) => (
           <div
             key={label}
-            className="flex min-w-0 flex-col-reverse items-center rounded-xl border border-border bg-[#141414] px-1 py-2"
+            className="flex min-w-0 flex-col-reverse items-center rounded-xl border border-border bg-[#272927] px-1 py-2"
           >
             <dt className="text-xs text-muted-foreground">{label}</dt>
             <dd className="font-display text-2xl font-bold tabular-nums text-foreground">

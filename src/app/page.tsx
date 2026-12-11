@@ -219,7 +219,7 @@ export default function Home() {
       <main id="inicio">
         {/* HERO */}
         <section className="p-2 sm:p-3">
-          <div className="grain relative overflow-hidden rounded-[28px] bg-[#171717] px-6 pb-12 pt-28 sm:rounded-[36px] sm:px-10 sm:pb-16 lg:px-14">
+          <div className="grain relative overflow-hidden rounded-[28px] bg-[#2F322F] px-6 pb-12 pt-28 sm:rounded-[36px] sm:px-10 sm:pb-16 lg:px-14">
             <div className="calm-bg" aria-hidden>
               <span className="blur-blob bb1" />
               <span className="blur-blob bb2" />
@@ -232,7 +232,7 @@ export default function Home() {
               <HeroHeadline parts={[{ text: "Publicidad que" }, { text: "mueve", accent: true }, { text: "negocios." }]} />
 
               <div className="relative mx-auto mt-4 w-full max-w-[210px] pt-16 sm:max-w-[240px] sm:pt-0 lg:max-w-[260px]">
-                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#101010]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
+                <p className="bubble-in absolute inset-x-0 top-0 z-10 mx-auto w-fit max-w-[230px] rounded-2xl rounded-bl-sm border border-lime/30 bg-[#232523]/90 px-4 py-3 text-left text-sm text-foreground shadow-lg backdrop-blur sm:inset-x-auto sm:left-full sm:top-6 sm:-ml-8 sm:mx-0 sm:w-max sm:max-w-[220px]">
                   Hola, nos encargamos de tus anuncios en redes sociales.
                 </p>
                 <Mascot3D />
@@ -286,18 +286,18 @@ export default function Home() {
           {/* Two big animated speech bubbles: the real problem, then what we do */}
           <div className="mx-auto flex max-w-3xl flex-col gap-8">
             <Reveal className="sm:mr-16">
-              <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#1b2414] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
+              <div className="big-bubble glow-ring relative rounded-[32px] rounded-bl-md bg-[#2C3B25] p-7 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-10">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-lime">Somos una agencia de publicidad</p>
                 <p className="mt-4 text-[clamp(1.2rem,2.4vw,1.5rem)] leading-snug text-muted-foreground">¿No te llegan clientes?</p>
                 <p className="mt-3 text-[clamp(1.5rem,3.2vw,2.1rem)] font-medium leading-[1.15] tracking-[-0.02em] text-foreground">
                   Aprendimos a encontrarlos <span className="text-lime">en redes sociales con publicidad digital.</span>
                 </p>
-                <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#1b2414]" aria-hidden />
+                <span className="absolute -bottom-3 left-8 size-6 rotate-45 rounded-sm bg-[#2C3B25]" aria-hidden />
               </div>
             </Reveal>
 
             <Reveal delay={0.12} className="sm:ml-16">
-              <div className="big-bubble b2 relative rounded-[32px] rounded-br-md border border-white/10 bg-[#1d1d1d] p-7 shadow-[0_30px_80px_-40px_rgba(0,205,146,0.5)] sm:p-10">
+              <div className="big-bubble b2 relative rounded-[32px] rounded-br-md border border-white/10 bg-[#343734] p-7 shadow-[0_30px_80px_-40px_rgba(0,205,146,0.5)] sm:p-10">
                 <p className="text-xs font-medium uppercase tracking-[0.2em] text-mint">Lo que hacemos</p>
                 <p className="mt-4 text-[clamp(1.35rem,2.8vw,1.8rem)] font-medium leading-[1.2] tracking-[-0.02em] text-foreground">
                   Ponemos <span className="text-mint">varios anuncios a vender al mismo tiempo.</span>
@@ -311,7 +311,7 @@ export default function Home() {
                     Muchos anuncios activos a la vez, probando mensajes y públicos, para que tu presupuesto se quede con los que sí venden.
                   </p>
                 </div>
-                <span className="absolute -bottom-3 right-8 size-6 rotate-45 rounded-sm border-b border-r border-white/10 bg-[#1d1d1d]" aria-hidden />
+                <span className="absolute -bottom-3 right-8 size-6 rotate-45 rounded-sm border-b border-r border-white/10 bg-[#343734]" aria-hidden />
               </div>
             </Reveal>
           </div>
@@ -407,7 +407,7 @@ export default function Home() {
                 <article
                   className={`group relative flex flex-col rounded-[24px] p-6 transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2 md:row-span-16 md:grid md:grid-rows-subgrid ${
                     p.featured
-                      ? "glow-ring bg-[#1b2414] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
+                      ? "glow-ring bg-[#2C3B25] shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)]"
                       : "border border-border bg-card hover:border-lime/30"
                   }`}
                 >
@@ -484,7 +484,7 @@ export default function Home() {
                 </div>
                 <ul className="grid gap-3">
                   {FOR_YOU.map(({ text, Icon }) => (
-                    <li key={text} className="flex items-center gap-4 rounded-2xl border border-border bg-[#141414]/70 px-4 py-3.5 transition-colors duration-200 hover:border-lime/40">
+                    <li key={text} className="flex items-center gap-4 rounded-2xl border border-border bg-[#272927]/75 px-4 py-3.5 transition-colors duration-200 hover:border-lime/40">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-lime/12 text-lime">
                         <Icon className="size-5" aria-hidden />
                       </span>
@@ -506,7 +506,7 @@ export default function Home() {
           />
           <div className="relative grid gap-4 md:grid-cols-2 md:gap-6">
             <Reveal className="h-full">
-              <article className="h-full rounded-[28px] border border-white/5 bg-[#151515] p-6 sm:p-8">
+              <article className="h-full rounded-[28px] border border-white/5 bg-[#2D302D] p-6 sm:p-8">
                 <header className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-[#F0705A]/15 text-[#F0705A]">
                     <X className="size-5" aria-hidden />
@@ -528,14 +528,14 @@ export default function Home() {
             </Reveal>
 
             <span
-              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#141414] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
+              className="absolute left-1/2 top-1/2 z-10 hidden size-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-lime/40 bg-[#272927] font-display text-lg font-black text-lime shadow-[0_0_40px_-6px_rgba(110,232,39,0.6)] md:flex"
               aria-hidden
             >
               VS
             </span>
 
             <Reveal delay={0.08} className="h-full">
-              <article className="glow-ring h-full rounded-[28px] bg-[#1b2414] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
+              <article className="glow-ring h-full rounded-[28px] bg-[#2C3B25] p-6 shadow-[0_30px_80px_-40px_rgba(110,232,39,0.7)] sm:p-8">
                 <header className="flex items-center gap-3">
                   <span className="flex size-10 items-center justify-center rounded-full bg-lime text-[#141414]">
                     <Check className="size-5" aria-hidden />
@@ -560,7 +560,7 @@ export default function Home() {
 
         {/* FINAL CTA */}
         <section className="p-2 sm:p-3">
-          <div className="grain relative overflow-hidden rounded-[28px] bg-[#171717] px-6 py-20 sm:rounded-[36px] sm:px-10 sm:py-28 lg:px-14">
+          <div className="grain relative overflow-hidden rounded-[28px] bg-[#2F322F] px-6 py-20 sm:rounded-[36px] sm:px-10 sm:py-28 lg:px-14">
             <div className="calm-bg" aria-hidden>
               <span className="calm-blob b2" />
               <span className="calm-blob b3" />
@@ -602,7 +602,7 @@ export default function Home() {
 
 function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-[#101010]">
+    <footer className="mt-24 border-t border-border bg-[#222422]">
       <div className="mx-auto w-full max-w-[1400px] px-6 pb-32 pt-16 sm:px-10 sm:pb-28 lg:px-14">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
           <div>
