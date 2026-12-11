@@ -390,13 +390,12 @@
     left: 50%;
     top: 50%;
     display: block;
-    width: 30%;
+    width: 66%;
     height: auto;
     overflow: visible;
     translate: -50% -50%;
-    color: var(--brand-lime);
-    filter: drop-shadow(0 0 10px rgb(110 232 39 / 0.9));
-    animation: globe-pulse 3.2s ease-in-out infinite;
+    color: #F4F4F0;
+    filter: drop-shadow(0 0 6px rgb(110 232 39 / 0.85)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
   }
   .orbit {
     position: absolute;
@@ -467,8 +466,7 @@
   @keyframes orbit-spin { to { transform: rotate(360deg); } }
   @keyframes orbit-unspin { to { transform: rotate(-360deg); } }
   @keyframes globe-spin { to { background-position: -180px 0, -112px 0, 0 0; } }
-  @keyframes globe-pulse { 0%, 100% { opacity: 0.85; scale: 1; } 50% { opacity: 1; scale: 1.08; } }
   @media (prefers-reduced-motion: reduce) {
-    .orbit-float, .orbit-shadow, .orbit-spin, .orbit-unspin, .globe-grid, .globe-mark { animation: none !important; }
+    .orbit-float, .orbit-shadow, .orbit-spin, .orbit-unspin, .globe-grid { animation: none !important; }
   }
 }
