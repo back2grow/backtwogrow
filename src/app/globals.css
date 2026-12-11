@@ -327,7 +327,7 @@
 @layer components {
   .orbit-scene {
     --size: 300px;
-    --globe: 140px;
+    --globe: 100px;
     --r1: 118px;
     --r2: 150px;
     --chip: 40px;
@@ -337,7 +337,7 @@
     margin-inline: auto;
   }
   @media (min-width: 640px) {
-    .orbit-scene { --size: 360px; --globe: 168px; --r1: 140px; --r2: 180px; --chip: 46px; }
+    .orbit-scene { --size: 360px; --globe: 120px; --r1: 140px; --r2: 180px; --chip: 46px; }
   }
   .orbit-float {
     position: absolute;
@@ -389,7 +389,7 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 30%;
+    width: 24%;
     translate: -50% -50%;
     color: var(--brand-lime);
     filter: drop-shadow(0 0 10px rgb(110 232 39 / 0.9));
