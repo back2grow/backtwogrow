@@ -389,7 +389,10 @@
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 24%;
+    display: block;
+    width: 30%;
+    height: auto;
+    overflow: visible;
     translate: -50% -50%;
     color: var(--brand-lime);
     filter: drop-shadow(0 0 10px rgb(110 232 39 / 0.9));
