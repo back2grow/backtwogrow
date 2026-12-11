@@ -390,12 +390,13 @@
     left: 50%;
     top: 50%;
     display: block;
-    width: 66%;
+    width: 44%;
     height: auto;
     overflow: visible;
     translate: -50% -50%;
     color: #F4F4F0;
-    filter: drop-shadow(0 0 6px rgb(110 232 39 / 0.85)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+    opacity: 0.8;
+    filter: drop-shadow(0 0 4px rgb(110 232 39 / 0.5));
   }
   .orbit {
     position: absolute;
